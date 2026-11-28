@@ -1,0 +1,64 @@
+# Every gate threshold lives HERE, in one file, for same-day retuning after the repo drop.
+# Values are v1.1 planning defaults; ledger-measured values replace slide numbers, never this file.
+
+s1_sourcing:
+  excision_min_yield: 5          # Engine A+B viable candidates below this => router falls back to Engine C (if flagged)
+  cluster_jaccard: 0.6           # union-find threshold over per-test function footprints
+  ubiquity_fraction: 0.20        # functions covered by > this fraction of ALL tests are shared
+                                 # infrastructure: excluded from similarity footprints (IDF-style)
+                                 # to stop mixin/base methods chaining every cluster into one blob
+  min_excised_loc: 30
+  max_excised_loc: 400
+  min_f2p_tests: 3
+  yield_mode:                    # go/no-go #1 fallback thresholds
+    min_excised_loc: 15
+    min_f2p_tests: 2
+  pr_mirror:                     # Engine B: mine feature commits from git history
+    max_commits: 300             # newest-first scan window (first-parent)
+    max_candidates: 10           # stop after this many verification attempts
+    min_added_src_loc: 20        # commit must add at least this much non-test code
+    min_added_test_loc: 5        # ...and touch tests meaningfully
+    message_feature: "\\b(add|implement|support|introduce|feat)\\w*\\b"
+    message_exclude: "\\b(fix|typo|docs?|chore|bump|release|changelog|copyright)\\w*\\b"
+
+s2_chairs:
+  oracle_runs: 18                # 3 seeds x 3 reps x {base, gold} - suite-level smoke
+  noop_score_exact: 0.0
+  min_p2p_tests: 15              # v1.2 hard floor on the regression suite; published practice
+  target_p2p_tests: 100          # reported target (not gated); use the full relevant suite when fast
+
+timing:                          # v1.2 timeout fairness: difficulty from the problem, not the harness
+  max_suite_wall_s: 600
+  max_test_p95_s: 30
+
+determinism:                     # flake_power.py - warm-container subprocess runs, NOT 300 cold containers
+  bulk_runs: 30                  # randomized order + randomized PYTHONHASHSEED, --network=none container
+  hero_runs: 100                 # configurable for the Hero Demo Task
+  # rule-of-three 95% bound = 3/N: bulk => <=0.10 (disclosed), hero => <=0.03
+  max_flake_bound_bulk: 0.10
+  max_flake_bound_hero: 0.03
+
+s3_spec:
+  leakage_ngram: 6               # normalized-token n-gram overlap spec vs gold patch must be ZERO
+  max_regenerations: 1
+
+s4_gym:
+  hidden_split_fraction: 0.40    # 60/40 visible/hidden F2P split
+  hardcoder_max_overall: 0.25    # C2 must score 0.0 hidden and <= this overall
+  mutation_min_kill: 0.60        # non-equivalent, diff-scoped, executable denominator
+  max_mutants: 60
+  semantic_mutants: 5
+  fuzz_budget: 300               # equiv_fuzz.py: differential inputs per mutant (--fuzz-budget overrides)
+  rescue_ladder_max_rounds: 2
+
+s5_calibration:
+  path_recall_max: 0.50
+  gold_similarity_max: 0.60      # Tier-2 regurgitation probe: >= this on any passing transcript => reject
+
+portfolio:
+  max_pairwise_jaccard: 0.30
+  min_signature_distance: 0.40
+  max_per_requirement_class: 0.40
+  min_nonlocal_fraction: 0.20
+  staged_sibling_cap: 0.30
+  target_tasks: [15, 25]

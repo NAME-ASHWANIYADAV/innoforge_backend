@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 30,
+ "text": "## Feature\nA pure function that serializes a mapping of parameter names to values into a compact, sorted, stable JSON string for deterministic caching, logging, or identification.\n\n## Requirements\nR1. Accept a mapping of string keys to JSON-serializable values and return a JSON string with keys sorted alphabetically.\nR2. Produce byte-identical output for identical input across all runs (deterministic key order, no whitespace variation).\nR3. Support standard JSON types: str, int, float, bool, None, list, dict (nested).\nR4. Raise TypeError with a clear message when a value is not JSON-serializable.\n\n## Interface\ntarget_file: src/click/_serialization.py\ndef serialize_params(params: cabc.Mapping[str, t.Any]) -> str\n\n## Examples\n>>> serialize_params({\"b\": 2, \"a\": 1})\n'{\"a\":1,\"b\":2}'\n>>> serialize_params({\"z\": \"hello\", \"a\": [1, 2], \"m\": {\"nested\": True}})\n'{\"a\":[1,2],\"m\":{\"nested\":true},\"z\":\"hello\"}'\n>>> serialize_params({})\n'{}'\n>>> serialize_params({\"flag\": True, \"count\": 0, \"name\": None})\n'{\"count\":0,\"flag\":true,\"name\":null}'\n>>> serialize_params({\"x\": {1, 2, 3}})\nTraceback (most recent call last):\n    ...\nTypeError: Value for key 'x' is not JSON serializable: {1, 2, 3}\n\n## Out of scope\nNo support for custom encoders, pretty-printing, or non-string keys.",
+ "prompt_tokens": 3143,
+ "completion_tokens": 1491
+}

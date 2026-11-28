@@ -1,0 +1,178 @@
+{
+ "block": {
+  "mutants": 16,
+  "nonequiv": 16,
+  "denominator_method": "executable",
+  "killed": 12,
+  "rate": 0.75,
+  "rescues": 0
+ },
+ "survivors": [
+  "m000-const_int:fifo_cache",
+  "m004-const_int:lfu_cache",
+  "m008-const_int:lru_cache",
+  "m012-const_int:rr_cache"
+ ],
+ "per_mutant": [
+  {
+   "id": "m000-const_int",
+   "fn": "fifo_cache",
+   "op": "const_int",
+   "compiled": true,
+   "killed": false,
+   "killers": []
+  },
+  {
+   "id": "m001-const_bool",
+   "fn": "fifo_cache",
+   "op": "const_bool",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_func.py::FIFODecoratorTest::test_decorator",
+    "tests/test_func.py::FIFODecoratorTest::test_decorator_clear",
+    "tests/test_func.py::FIFODecoratorTest::test_decorator_nocache"
+   ]
+  },
+  {
+   "id": "m002-const_int",
+   "fn": "fifo_cache",
+   "op": "const_int",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_func.py::FIFODecoratorTest::test_decorator_user_function"
+   ]
+  },
+  {
+   "id": "m003-const_int",
+   "fn": "fifo_cache",
+   "op": "const_int",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_func.py::FIFODecoratorTest::test_decorator_user_function"
+   ]
+  },
+  {
+   "id": "m004-const_int",
+   "fn": "lfu_cache",
+   "op": "const_int",
+   "compiled": true,
+   "killed": false,
+   "killers": []
+  },
+  {
+   "id": "m005-const_bool",
+   "fn": "lfu_cache",
+   "op": "const_bool",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_func.py::LFUDecoratorTest::test_decorator",
+    "tests/test_func.py::LFUDecoratorTest::test_decorator_clear",
+    "tests/test_func.py::LFUDecoratorTest::test_decorator_nocache"
+   ]
+  },
+  {
+   "id": "m006-const_int",
+   "fn": "lfu_cache",
+   "op": "const_int",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_func.py::LFUDecoratorTest::test_decorator_user_function"
+   ]
+  },
+  {
+   "id": "m007-const_int",
+   "fn": "lfu_cache",
+   "op": "const_int",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_func.py::LFUDecoratorTest::test_decorator_user_function"
+   ]
+  },
+  {
+   "id": "m008-const_int",
+   "fn": "lru_cache",
+   "op": "const_int",
+   "compiled": true,
+   "killed": false,
+   "killers": []
+  },
+  {
+   "id": "m009-const_bool",
+   "fn": "lru_cache",
+   "op": "const_bool",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_func.py::LRUDecoratorTest::test_decorator",
+    "tests/test_func.py::LRUDecoratorTest::test_decorator_clear",
+    "tests/test_func.py::LRUDecoratorTest::test_decorator_nocache"
+   ]
+  },
+  {
+   "id": "m010-const_int",
+   "fn": "lru_cache",
+   "op": "const_int",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_func.py::LRUDecoratorTest::test_decorator_user_function"
+   ]
+  },
+  {
+   "id": "m011-const_int",
+   "fn": "lru_cache",
+   "op": "const_int",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_func.py::LRUDecoratorTest::test_decorator_user_function"
+   ]
+  },
+  {
+   "id": "m012-const_int",
+   "fn": "rr_cache",
+   "op": "const_int",
+   "compiled": true,
+   "killed": false,
+   "killers": []
+  },
+  {
+   "id": "m013-const_bool",
+   "fn": "rr_cache",
+   "op": "const_bool",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_func.py::RRDecoratorTest::test_decorator",
+    "tests/test_func.py::RRDecoratorTest::test_decorator_clear",
+    "tests/test_func.py::RRDecoratorTest::test_decorator_nocache"
+   ]
+  },
+  {
+   "id": "m014-const_int",
+   "fn": "rr_cache",
+   "op": "const_int",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_func.py::RRDecoratorTest::test_decorator_user_function"
+   ]
+  },
+  {
+   "id": "m015-const_int",
+   "fn": "rr_cache",
+   "op": "const_int",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_func.py::RRDecoratorTest::test_decorator_user_function"
+   ]
+  }
+ ]
+}

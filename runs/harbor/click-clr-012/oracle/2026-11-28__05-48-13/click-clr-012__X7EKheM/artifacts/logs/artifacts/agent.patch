@@ -1,0 +1,98 @@
+diff --git a/src/click/duration.py b/src/click/duration.py
+new file mode 100644
+index 0000000..4a56fec
+--- /dev/null
++++ b/src/click/duration.py
+@@ -0,0 +1,92 @@
++from __future__ import annotations
++import re
++
++
++def parse_duration(value: str) -> float:
++    """Parse a duration string into total seconds.
++
++    Args:
++        value: Duration string like '1h30m', '90s', '1.5h'.
++
++    Returns:
++        Total duration in seconds as a float.
++
++    Raises:
++        ValueError: If the string is empty, has unknown unit, missing unit,
++            or malformed number.
++    """
++    original = value
++    stripped = value.strip()
++    if not stripped:
++        raise ValueError(f"Invalid duration '{original}': empty string")
++
++    # Remove all internal whitespace
++    compact = re.sub(r"\s+", "", stripped)
++
++    i = 0
++    total = 0.0
++    seen_units: set[str] = set()
++    multipliers = {"d": 86400, "h": 3600, "m": 60, "s": 1}
++    pair_count = 0
++
++    while i < len(compact):
++        # Parse number
++        num_start = i
++        dot_count = 0
++        while i < len(compact) and (compact[i].isdigit() or compact[i] == "."):
++            if compact[i] == ".":
++                dot_count += 1
++            i += 1
++        num_str = compact[num_start:i]
++
++        # Validate number
++        if not num_str:
++            # No number found at this position
++            if i < len(compact):
++                bad_char = compact[i]
++                if bad_char in multipliers:
++                    raise ValueError(f"Invalid duration '{original}': malformed number ''")
++                else:
++                    raise ValueError(
++                        f"Invalid duration '{original}': unknown unit '{bad_char}' (expected d, h, m, or s)"
++                    )
++            else:
++                raise ValueError(f"Invalid duration '{original}': malformed number ''")
++
++        if dot_count > 1 or num_str == "." or not any(c.isdigit() for c in num_str):
++            raise ValueError(f"Invalid duration '{original}': malformed number '{num_str}'")
++
++        try:
++            num_value = float(num_str)
++        except ValueError:
++            raise ValueError(f"Invalid duration '{original}': malformed number '{num_str}'")
++
++        # Parse unit
++        if i >= len(compact):
++            if pair_count > 0:
++                raise ValueError(
++                    f"Invalid duration '{original}': missing unit after '{num_str}' (expected d, h, m, or s)"
++                )
++            else:
++                raise ValueError(
++                    f"Invalid duration '{original}': missing unit (expected d, h, m, or s)"
++                )
++
++        unit = compact[i]
++        i += 1
++
++        if unit not in multipliers:
++            raise ValueError(
++                f"Invalid duration '{original}': unknown unit '{unit}' (expected d, h, m, or s)"
++            )
++
++        # If unit repeats, reset accumulated total and seen units
++        if unit in seen_units:
++            total = 0.0
++            seen_units.clear()
++
++        total += num_value * multipliers[unit]
++        seen_units.add(unit)
++        pair_count += 1
++
++    return total

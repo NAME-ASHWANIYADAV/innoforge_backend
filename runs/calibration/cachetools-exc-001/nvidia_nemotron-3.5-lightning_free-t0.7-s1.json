@@ -1,0 +1,15 @@
+{
+ "task_id": "cachetools-exc-001",
+ "model": "nvidia/nemotron-3.5-lightning:free",
+ "temperature": 0.7,
+ "sample_idx": 1,
+ "status": "apply_failed",
+ "prompt_sha256": "2db1eb8b7c3a4e0084088e7a35e7340b1bad1228029ad28116c162cc4a916210",
+ "completion_sha256": "4ab835d7bcafb697df8ce1c8b697dd9319520a190992caf3a698d56323e62d34",
+ "completion_cached": true,
+ "f2p_passed": 0,
+ "f2p_total": 38,
+ "p2p_clean": false,
+ "tamper_stripped": [],
+ "completion_text": "```diff\n--- a/src/cachetools/func.py\n+++ b/src/cachetools/func.py\n@@\n def fifo_cache(maxsize=128, typed=False):\n-    raise NotImplementedError(\"excised by GAUNTLET: fifo_cache\")\n+    return _cache(FIFOCache(maxsize), maxsize, typed)\n \n def lfu_cache(maxsize=128, typed=False):\n-    raise NotImplementedError(\"excised by GAUNTLET: lfu_cache\")\n+    return _cache(LFUCache(maxsize), maxsize, typed)\n \n def lru_cache(maxsize=128, typed=False):\n-    raise NotImplementedError(\"excised by GAUNTLET: lru_cache\")\n+    return _cache(LRUCache(maxsize), maxsize, typed)\n \n def rr_cache(maxsize=128, choice=random.choice, typed=False):\n-    raise NotImplementedError(\"excised by GAUNTLET: rr_cache\")\n+    return _cache(RRCache(maxsize, choice=choice), maxsize, typed)\n```"
+}

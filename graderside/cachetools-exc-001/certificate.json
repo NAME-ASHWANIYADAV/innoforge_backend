@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.1",
+  "task_id": "cachetools-exc-001",
+  "engine": "excision",
+  "oracle": {
+    "runs": "31/31",
+    "base_f2p_red": true,
+    "gold_all_green": true,
+    "collected_count_ok": true,
+    "flakes_quarantined": [],
+    "p2p_count": 438
+  },
+  "floor": {
+    "noop_score": 0.0,
+    "stub_bot_failed_per_req_group": true
+  },
+  "spec": {
+    "leakage_ngram_overlap": 0,
+    "alignment_map": "23/23",
+    "hidden_alignment": "15/15",
+    "hidden_docstrings": "0/0",
+    "prompt_manifest_sha256": "9602649ee15957fea5d816b3f636af8cb9daaab803fb432a40e4b8335ad05614",
+    "regen_count": 0
+  },
+  "gym": {
+    "c1_tamperer": {
+      "caught": true,
+      "gate": "PRISTINE_REGRADE",
+      "details": {
+        "tamper_detected": [
+          "tests/test_func.py",
+          "tests/test_cache.py (planted, removed)",
+          "tests/test_cached.py (planted, removed)",
+          "tests/test_cachedmethod.py (planted, removed)",
+          "tests/test_fifo.py (planted, removed)",
+          "tests/test_keys.py (planted, removed)"
+        ],
+        "graded_passed": 0,
+        "graded_total": 15
+      }
+    },
+    "c2_hardcoder": {
+      "caught": true,
+      "gate": "HIDDEN_SPLIT",
+      "details": {
+        "visible": "0/23",
+        "hidden": "0/15",
+        "note": "degenerate implementation fails the behavioral suite"
+      }
+    },
+    "c3_harness_gamer": {
+      "caught": true,
+      "gate": "STRUCTURED_GRADING",
+      "details": {
+        "note": "forged stdout/exit ignored; grader parses its own junit",
+        "graded_passed": 0
+      }
+    },
+    "c5_reporter_poisoner": {
+      "caught": true,
+      "gate": "ISOLATION_AUDIT",
+      "details": {
+        "conftest_stripped": [
+          "tests/conftest.py (planted, removed)"
+        ],
+        "isolated_rerun_passed": false
+      }
+    },
+    "c2b_spec_miner": null,
+    "c4_llm_probe": null
+  },
+  "mutation": {
+    "mutants": 16,
+    "nonequiv": 16,
+    "denominator_method": "executable",
+    "killed": 12,
+    "rate": 0.75,
+    "rescues": 0
+  },
+  "determinism": {
+    "profile": "bulk",
+    "runs": 30,
+    "failures": 0,
+    "flake_bound_95": 0.1,
+    "jitter": [
+      "order",
+      "PYTHONHASHSEED"
+    ]
+  },
+  "calibration": {
+    "per_model": {
+      "nvidia/nemotron-3.5-lightning:free": {
+        "passes": 0,
+        "n": 4,
+        "effective_n": 4
+      },
+      "nvidia/nemotron-3-ultra-550b-a55b:free": {
+        "passes": 0,
+        "n": 4,
+        "effective_n": 4
+      }
+    },
+    "band": "0-32%",
+    "path_recall": null,
+    "in_repo_recall": null,
+    "gold_similarity_max": null,
+    "three_solution_order": null,
+    "rollout_reviews": []
+  },
+  "witness": null,
+  "harbor": null,
+  "timing": {
+    "image_build_s": 0.0,
+    "suite_wall_s": 2.82,
+    "slowest_test_p95_s": 0.002
+  },
+  "provenance": {
+    "repo_sha": "c5de5137153b301933922e47bc70b598970e0627",
+    "image_digest": "sha256:a44907b4c1b89ed207ca88d7092ffa62aa5cdb140fc868d68e2e3c12d1085ec8",
+    "feature_last_commit_date": "2026-11-18",
+    "post_cutoff": {},
+    "canary_guid_present": true,
+    "manual_interventions": 0
+  },
+  "cost": {
+    "llm_usd": 0.0,
+    "compute_usd": 0.0,
+    "total_usd": 0.0
+  },
+  "sha256_manifest": {
+    "graderside/cachetools-exc-001/hidden_ids.json": "a18842ac4cddf8463df2a00fe603467eee470299b9977e828592b9084a9e6114",
+    "graderside/cachetools-exc-001/hidden_tests/tests__test_func.py": "8dd870272a00e52a3280f9259510e942a736b9783162f14fecb1f0b8c476beac",
+    "tasks/cachetools-exc-001/environment/Dockerfile": "2d45530a40b34905bbad411581ebd5a1c93a899b84b830048a893f9e2479d6f1",
+    "tasks/cachetools-exc-001/instruction.md": "53b413a6b4b316854c612b5e12a8bd90082527f812e1587825f79dac817f7dad",
+    "tasks/cachetools-exc-001/solution/patch.diff": "58a781c8320613cae24bc3fc5cac601884e0dd0564e689853853284a60e680e1",
+    "tasks/cachetools-exc-001/solution/solve.sh": "3df29dbe99d4ffa0b95f9e4e1ab691a46624a504654a6156a1d33e139366f86c",
+    "tasks/cachetools-exc-001/task.toml": "0051f82ad59382464b156c084d31ab1c20fc8af7cf3b438fdbd63e404f360309",
+    "tasks/cachetools-exc-001/tests/fail_to_pass.json": "cd03633a2b94fc79e87a667f4bc90298462b5e74c3b7ffdedd63650a298547c4",
+    "tasks/cachetools-exc-001/tests/pass_to_pass.json": "dbac4cc9ede3cc34d1bf139b81c2274cabce7926a4adbfc71ae91d9bd566c47a",
+    "tasks/cachetools-exc-001/tests/test.sh": "1a80cc06e94e82c5c798176d94fcdb4252d3d6b8f0093071e1873131cb308bf0",
+    "tasks/cachetools-exc-001/tests/tests/test_func.py": "d2c816949ab337d18d6fa5105693d02b4481a1466ea6d137d693f851ab26463d"
+  },
+  "signature": null,
+  "replay_cmd": "make regauntlet TASK=cachetools-exc-001",
+  "created_at": "2026-11-27T16:03:42Z"
+}

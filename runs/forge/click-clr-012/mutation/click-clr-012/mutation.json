@@ -1,0 +1,287 @@
+{
+ "block": {
+  "mutants": 25,
+  "nonequiv": 25,
+  "denominator_method": "executable",
+  "killed": 21,
+  "rate": 0.84,
+  "rescues": 0
+ },
+ "survivors": [
+  "m014-cmp_flip:parse_duration",
+  "m015-bool_flip:parse_duration",
+  "m017-const_int:parse_duration",
+  "m024-const_int:parse_duration"
+ ],
+ "per_mutant": [
+  {
+   "id": "m000-early_return",
+   "fn": "parse_duration",
+   "op": "early_return",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_decimal_numbers",
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_duplicate_units_last_wins",
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_units_any_order"
+   ]
+  },
+  {
+   "id": "m001-const_int",
+   "fn": "parse_duration",
+   "op": "const_int",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_decimal_numbers",
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_duplicate_units_last_wins",
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_malformed_number_raises"
+   ]
+  },
+  {
+   "id": "m002-const_int",
+   "fn": "parse_duration",
+   "op": "const_int",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_decimal_numbers",
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_units_any_order",
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_with_whitespace"
+   ]
+  },
+  {
+   "id": "m003-const_int",
+   "fn": "parse_duration",
+   "op": "const_int",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_decimal_numbers",
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_units_any_order"
+   ]
+  },
+  {
+   "id": "m004-const_int",
+   "fn": "parse_duration",
+   "op": "const_int",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_missing_unit_raises"
+   ]
+  },
+  {
+   "id": "m005-cmp_flip",
+   "fn": "parse_duration",
+   "op": "cmp_flip",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_decimal_numbers",
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_duplicate_units_last_wins",
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_units_any_order"
+   ]
+  },
+  {
+   "id": "m006-const_int",
+   "fn": "parse_duration",
+   "op": "const_int",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_decimal_numbers"
+   ]
+  },
+  {
+   "id": "m007-bool_flip",
+   "fn": "parse_duration",
+   "op": "bool_flip",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_case_sensitive_units",
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_decimal_numbers",
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_duplicate_units_last_wins"
+   ]
+  },
+  {
+   "id": "m008-cmp_flip",
+   "fn": "parse_duration",
+   "op": "cmp_flip",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_missing_unit_after_number_raises",
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_missing_unit_raises"
+   ]
+  },
+  {
+   "id": "m009-bool_flip",
+   "fn": "parse_duration",
+   "op": "bool_flip",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_case_sensitive_units",
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_decimal_numbers",
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_duplicate_units_last_wins"
+   ]
+  },
+  {
+   "id": "m010-cmp_flip",
+   "fn": "parse_duration",
+   "op": "cmp_flip",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_case_sensitive_units",
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_decimal_numbers",
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_duplicate_units_last_wins"
+   ]
+  },
+  {
+   "id": "m011-cmp_flip",
+   "fn": "parse_duration",
+   "op": "cmp_flip",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_decimal_numbers",
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_duplicate_units_last_wins",
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_missing_unit_after_number_raises"
+   ]
+  },
+  {
+   "id": "m012-const_int",
+   "fn": "parse_duration",
+   "op": "const_int",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_decimal_numbers"
+   ]
+  },
+  {
+   "id": "m013-const_int",
+   "fn": "parse_duration",
+   "op": "const_int",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_case_sensitive_units",
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_decimal_numbers",
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_duplicate_units_last_wins"
+   ]
+  },
+  {
+   "id": "m014-cmp_flip",
+   "fn": "parse_duration",
+   "op": "cmp_flip",
+   "compiled": true,
+   "killed": false,
+   "killers": []
+  },
+  {
+   "id": "m015-bool_flip",
+   "fn": "parse_duration",
+   "op": "bool_flip",
+   "compiled": true,
+   "killed": false,
+   "killers": []
+  },
+  {
+   "id": "m016-cmp_flip",
+   "fn": "parse_duration",
+   "op": "cmp_flip",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_decimal_numbers"
+   ]
+  },
+  {
+   "id": "m017-const_int",
+   "fn": "parse_duration",
+   "op": "const_int",
+   "compiled": true,
+   "killed": false,
+   "killers": []
+  },
+  {
+   "id": "m018-cmp_flip",
+   "fn": "parse_duration",
+   "op": "cmp_flip",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_case_sensitive_units",
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_decimal_numbers",
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_duplicate_units_last_wins"
+   ]
+  },
+  {
+   "id": "m019-cmp_flip",
+   "fn": "parse_duration",
+   "op": "cmp_flip",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_missing_unit_after_number_raises",
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_missing_unit_raises"
+   ]
+  },
+  {
+   "id": "m020-cmp_flip",
+   "fn": "parse_duration",
+   "op": "cmp_flip",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_missing_unit_raises"
+   ]
+  },
+  {
+   "id": "m021-const_int",
+   "fn": "parse_duration",
+   "op": "const_int",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_missing_unit_after_number_raises"
+   ]
+  },
+  {
+   "id": "m022-const_int",
+   "fn": "parse_duration",
+   "op": "const_int",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_decimal_numbers",
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_duplicate_units_last_wins",
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_missing_unit_after_number_raises"
+   ]
+  },
+  {
+   "id": "m023-arith_swap",
+   "fn": "parse_duration",
+   "op": "arith_swap",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_decimal_numbers",
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_duplicate_units_last_wins",
+    "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_units_any_order"
+   ]
+  },
+  {
+   "id": "m024-const_int",
+   "fn": "parse_duration",
+   "op": "const_int",
+   "compiled": true,
+   "killed": false,
+   "killers": []
+  }
+ ]
+}

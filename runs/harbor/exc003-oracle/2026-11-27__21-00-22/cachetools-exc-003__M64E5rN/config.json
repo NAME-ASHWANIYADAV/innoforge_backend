@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks\\cachetools-exc-003"
+    },
+    "trial_name": "cachetools-exc-003__M64E5rN",
+    "trials_dir": "runs\\harbor\\exc003-oracle\\2026-11-27__21-00-22",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "1f8b478e-9566-407e-9216-30706f451355"
+}

@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 9,
+ "text": "## Feature\nA context-manager-based spinner for indeterminate progress indication in terminals.\n\n## Requirements\nR1. Provide a `spinner()` context manager that displays an animated spinner with optional text message.\nR2. Support customizable spinner character sequence, update interval, and output stream.\nR3. Allow updating the spinner text dynamically during long-running operations.\nR4. Cleanly stop and clear the spinner line on context exit (success or exception).\n\n## Interface\ntarget_file: src/click/_spinner.py\ndef spinner(text: str = \"\", *, chars: str = \"\u280b\u2819\u2839\u2838\u283c\u2834\u2826\u2827\u2807\u280f\", interval: float = 0.1, stream: t.TextIO | None = None) -> t.ContextManager[Spinner]\nclass Spinner:\n    def __init__(self, text: str, chars: str, interval: float, stream: t.TextIO) -> None\n    def update(self, text: str | None = None) -> None\n    def stop(self) -> None\n    def __enter__(self) -> Spinner\n    def __exit__(self, exc_type: type | None, exc_val: BaseException | None, exc_tb: types.TracebackType | None) -> None\n\n## Out of scope\nDeterminate progress bars (use ProgressBar), persistent spinners across multiple nested contexts, or Windows-specific animations beyond ANSI escape handling.",
+ "prompt_tokens": 2948,
+ "completion_tokens": 2036
+}

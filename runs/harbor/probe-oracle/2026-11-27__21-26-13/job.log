@@ -1,0 +1,258 @@
+Agent 'oracle' does not declare an options_model; leftover kwargs are ignored
+Trial probe-shared-verifier__Y5An6WK failed: Docker compose command failed for environment probe-shared-verifier. Command: docker compose --project-name probe-shared-verifier__y5an6wk__env --project-directory C:\Users\HP\OneDrive\Desktop\innodata\runs\harbor\probe\probe-shared-verifier\environment -f C:\Users\HP\AppData\Local\Temp\tmpdpgwjpia\probe-shared-verifier__Y5An6WK__env-docker-compose-resources.json -f C:\Users\HP\OneDrive\Desktop\innodata\.venv-harbor\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\HP\AppData\Local\Temp\tmpnhhssg0i\docker-compose-environment.json -f C:\Users\HP\AppData\Local\Temp\tmp0irho18v\docker-compose-mounts.json build. Return code: 1. Stdout: #1 [internal] load local bake definitions
+#1 reading from stdin 700B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 783B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
+#5 resolve docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b 0.0s done
+#5 DONE 0.0s
+
+#6 [2/5] RUN apt-get update  && apt-get install -y --no-install-recommends git  && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [3/5] RUN for i in 1 2 3; do       git clone https://github.com/tkem/cachetools /app && break;       rm -rf /app; sleep 10;     done  && cd /app  && git checkout c5de5137156b35af694764e5fdd43e42fd095d43
+#7 0.448 Cloning into '/app'...
+#7 1.980 fatal: unable to read tree (c5de5137156b35af694764e5fdd43e42fd095d43)
+#7 ERROR: process "/bin/sh -c for i in 1 2 3; do       git clone https://github.com/tkem/cachetools /app && break;       rm -rf /app; sleep 10;     done  && cd /app  && git checkout c5de5137156b35af694764e5fdd43e42fd095d43" did not complete successfully: exit code: 128
+------
+ > [3/5] RUN for i in 1 2 3; do       git clone https://github.com/tkem/cachetools /app && break;       rm -rf /app; sleep 10;     done  && cd /app  && git checkout c5de5137156b35af694764e5fdd43e42fd095d43:
+0.448 Cloning into '/app'...
+1.980 fatal: unable to read tree (c5de5137156b35af694764e5fdd43e42fd095d43)
+------
+Dockerfile:12
+
+--------------------
+
+  11 |     # grading rerun must not fail on a network hiccup.
+
+  12 | >>> RUN for i in 1 2 3; do \
+
+  13 | >>>       git clone https://github.com/tkem/cachetools /app && break; \
+
+  14 | >>>       rm -rf /app; sleep 10; \
+
+  15 | >>>     done \
+
+  16 | >>>  && cd /app \
+
+  17 | >>>  && git checkout c5de5137156b35af694764e5fdd43e42fd095d43
+
+  18 |     
+
+--------------------
+
+failed to solve: process "/bin/sh -c for i in 1 2 3; do       git clone https://github.com/tkem/cachetools /app && break;       rm -rf /app; sleep 10;     done  && cd /app  && git checkout c5de5137156b35af694764e5fdd43e42fd095d43" did not complete successfully: exit code: 128
+
+
+
+View build details: docker-desktop://dashboard/build/default/default/21c6550016igek50bes0g3lnj
+
+. Stderr: None. 
+compose cp failed; retrying download with engine cp: Docker compose command failed for environment probe-shared-verifier. Command: docker compose --project-name probe-shared-verifier__y5an6wk__env --project-directory C:\Users\HP\OneDrive\Desktop\innodata\runs\harbor\probe\probe-shared-verifier\environment -f C:\Users\HP\AppData\Local\Temp\tmpdpgwjpia\probe-shared-verifier__Y5An6WK__env-docker-compose-resources.json -f C:\Users\HP\OneDrive\Desktop\innodata\.venv-harbor\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\HP\AppData\Local\Temp\tmpnhhssg0i\docker-compose-environment.json -f C:\Users\HP\AppData\Local\Temp\tmp0irho18v\docker-compose-mounts.json cp main:/logs/agent/. C:\Users\HP\OneDrive\Desktop\innodata\runs\harbor\probe-oracle\2026-11-27__21-26-13\probe-shared-verifier__Y5An6WK\agent. Return code: 1. Stdout: no container found for service "main"
+. Stderr: None. 
+Failed to download logs to C:\Users\HP\OneDrive\Desktop\innodata\runs\harbor\probe-oracle\2026-11-27__21-26-13\probe-shared-verifier__Y5An6WK\agent: Could not resolve container for compose service 'main' in project 'probe-shared-verifier__y5an6wk__env'.
+Traceback (most recent call last):
+  File "C:\Users\HP\OneDrive\Desktop\innodata\.venv-harbor\Lib\site-packages\harbor\trial\trial.py", line 606, in run
+    await self._prepare()
+  File "C:\Users\HP\OneDrive\Desktop\innodata\.venv-harbor\Lib\site-packages\harbor\trial\trial.py", line 645, in _prepare
+    await self._setup_agent_environment()
+  File "C:\Users\HP\OneDrive\Desktop\innodata\.venv-harbor\Lib\site-packages\harbor\trial\trial.py", line 1849, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "C:\Users\HP\OneDrive\Desktop\innodata\.venv-harbor\Lib\site-packages\harbor\trial\trial.py", line 1855, in _start_agent_environment
+    await asyncio.wait_for(
+  File "C:\Users\HP\AppData\Roaming\uv\python\cpython-3.12.9-windows-x86_64-none\Lib\asyncio\tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\innodata\.venv-harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 1065, in start
+    await self._run_docker_compose_command(["build"])
+  File "C:\Users\HP\OneDrive\Desktop\innodata\.venv-harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 765, in _run_docker_compose_command
+    raise RuntimeError(
+RuntimeError: Docker compose command failed for environment probe-shared-verifier. Command: docker compose --project-name probe-shared-verifier__y5an6wk__env --project-directory C:\Users\HP\OneDrive\Desktop\innodata\runs\harbor\probe\probe-shared-verifier\environment -f C:\Users\HP\AppData\Local\Temp\tmpdpgwjpia\probe-shared-verifier__Y5An6WK__env-docker-compose-resources.json -f C:\Users\HP\OneDrive\Desktop\innodata\.venv-harbor\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\HP\AppData\Local\Temp\tmpnhhssg0i\docker-compose-environment.json -f C:\Users\HP\AppData\Local\Temp\tmp0irho18v\docker-compose-mounts.json build. Return code: 1. Stdout: #1 [internal] load local bake definitions
+#1 reading from stdin 700B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 783B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
+#5 resolve docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b 0.0s done
+#5 DONE 0.0s
+
+#6 [2/5] RUN apt-get update  && apt-get install -y --no-install-recommends git  && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [3/5] RUN for i in 1 2 3; do       git clone https://github.com/tkem/cachetools /app && break;       rm -rf /app; sleep 10;     done  && cd /app  && git checkout c5de5137156b35af694764e5fdd43e42fd095d43
+#7 0.448 Cloning into '/app'...
+#7 1.980 fatal: unable to read tree (c5de5137156b35af694764e5fdd43e42fd095d43)
+#7 ERROR: process "/bin/sh -c for i in 1 2 3; do       git clone https://github.com/tkem/cachetools /app && break;       rm -rf /app; sleep 10;     done  && cd /app  && git checkout c5de5137156b35af694764e5fdd43e42fd095d43" did not complete successfully: exit code: 128
+------
+ > [3/5] RUN for i in 1 2 3; do       git clone https://github.com/tkem/cachetools /app && break;       rm -rf /app; sleep 10;     done  && cd /app  && git checkout c5de5137156b35af694764e5fdd43e42fd095d43:
+0.448 Cloning into '/app'...
+1.980 fatal: unable to read tree (c5de5137156b35af694764e5fdd43e42fd095d43)
+------
+Dockerfile:12
+
+--------------------
+
+  11 |     # grading rerun must not fail on a network hiccup.
+
+  12 | >>> RUN for i in 1 2 3; do \
+
+  13 | >>>       git clone https://github.com/tkem/cachetools /app && break; \
+
+  14 | >>>       rm -rf /app; sleep 10; \
+
+  15 | >>>     done \
+
+  16 | >>>  && cd /app \
+
+  17 | >>>  && git checkout c5de5137156b35af694764e5fdd43e42fd095d43
+
+  18 |     
+
+--------------------
+
+failed to solve: process "/bin/sh -c for i in 1 2 3; do       git clone https://github.com/tkem/cachetools /app && break;       rm -rf /app; sleep 10;     done  && cd /app  && git checkout c5de5137156b35af694764e5fdd43e42fd095d43" did not complete successfully: exit code: 128
+
+
+
+View build details: docker-desktop://dashboard/build/default/default/21c6550016igek50bes0g3lnj
+
+. Stderr: None. 
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\OneDrive\Desktop\innodata\.venv-harbor\Lib\site-packages\harbor\trial\trial.py", line 824, in _download_role_logs
+    await self.agent_environment.download_dir(
+  File "C:\Users\HP\OneDrive\Desktop\innodata\.venv-harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 1308, in download_dir
+    await self._platform.download_dir(source_dir, target_dir)
+  File "C:\Users\HP\OneDrive\Desktop\innodata\.venv-harbor\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 304, in download_dir
+    await self._download_via_engine_cp(f"{source_dir}/.", target_dir, service)
+  File "C:\Users\HP\OneDrive\Desktop\innodata\.venv-harbor\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 251, in _download_via_engine_cp
+    container = await self._resolve_service_container(service)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\innodata\.venv-harbor\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 230, in _resolve_service_container
+    raise RuntimeError(
+RuntimeError: Could not resolve container for compose service 'main' in project 'probe-shared-verifier__y5an6wk__env'.
+Collecting main service artifacts
+Running collect hook in service 'main': 'cd /app && git add -A . && git diff --cached --binary > /logs/artifacts/agent.patch'
+Collect hook in service 'main' exited with code 1: 'cd /app && git add -A . && git diff --cached --binary > /logs/artifacts/agent.patch'. stdout: service "main" is not running
+ stderr: None
+compose cp failed; retrying download with engine cp: Docker compose command failed for environment probe-shared-verifier. Command: docker compose --project-name probe-shared-verifier__y5an6wk__env --project-directory C:\Users\HP\OneDrive\Desktop\innodata\runs\harbor\probe\probe-shared-verifier\environment -f C:\Users\HP\AppData\Local\Temp\tmpdpgwjpia\probe-shared-verifier__Y5An6WK__env-docker-compose-resources.json -f C:\Users\HP\OneDrive\Desktop\innodata\.venv-harbor\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\HP\AppData\Local\Temp\tmpnhhssg0i\docker-compose-environment.json -f C:\Users\HP\AppData\Local\Temp\tmp0irho18v\docker-compose-mounts.json cp main:/logs/artifacts C:\Users\HP\OneDrive\Desktop\innodata\runs\harbor\probe-oracle\2026-11-27__21-26-13\probe-shared-verifier__Y5An6WK\artifacts\logs\artifacts. Return code: 1. Stdout: no container found for service "main"
+. Stderr: None. 
+Failed to download artifact '/logs/artifacts' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "C:\Users\HP\OneDrive\Desktop\innodata\.venv-harbor\Lib\site-packages\harbor\trial\trial.py", line 606, in run
+    await self._prepare()
+  File "C:\Users\HP\OneDrive\Desktop\innodata\.venv-harbor\Lib\site-packages\harbor\trial\trial.py", line 645, in _prepare
+    await self._setup_agent_environment()
+  File "C:\Users\HP\OneDrive\Desktop\innodata\.venv-harbor\Lib\site-packages\harbor\trial\trial.py", line 1849, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "C:\Users\HP\OneDrive\Desktop\innodata\.venv-harbor\Lib\site-packages\harbor\trial\trial.py", line 1855, in _start_agent_environment
+    await asyncio.wait_for(
+  File "C:\Users\HP\AppData\Roaming\uv\python\cpython-3.12.9-windows-x86_64-none\Lib\asyncio\tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\innodata\.venv-harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 1065, in start
+    await self._run_docker_compose_command(["build"])
+  File "C:\Users\HP\OneDrive\Desktop\innodata\.venv-harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 765, in _run_docker_compose_command
+    raise RuntimeError(
+RuntimeError: Docker compose command failed for environment probe-shared-verifier. Command: docker compose --project-name probe-shared-verifier__y5an6wk__env --project-directory C:\Users\HP\OneDrive\Desktop\innodata\runs\harbor\probe\probe-shared-verifier\environment -f C:\Users\HP\AppData\Local\Temp\tmpdpgwjpia\probe-shared-verifier__Y5An6WK__env-docker-compose-resources.json -f C:\Users\HP\OneDrive\Desktop\innodata\.venv-harbor\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\HP\AppData\Local\Temp\tmpnhhssg0i\docker-compose-environment.json -f C:\Users\HP\AppData\Local\Temp\tmp0irho18v\docker-compose-mounts.json build. Return code: 1. Stdout: #1 [internal] load local bake definitions
+#1 reading from stdin 700B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 783B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
+#5 resolve docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b 0.0s done
+#5 DONE 0.0s
+
+#6 [2/5] RUN apt-get update  && apt-get install -y --no-install-recommends git  && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [3/5] RUN for i in 1 2 3; do       git clone https://github.com/tkem/cachetools /app && break;       rm -rf /app; sleep 10;     done  && cd /app  && git checkout c5de5137156b35af694764e5fdd43e42fd095d43
+#7 0.448 Cloning into '/app'...
+#7 1.980 fatal: unable to read tree (c5de5137156b35af694764e5fdd43e42fd095d43)
+#7 ERROR: process "/bin/sh -c for i in 1 2 3; do       git clone https://github.com/tkem/cachetools /app && break;       rm -rf /app; sleep 10;     done  && cd /app  && git checkout c5de5137156b35af694764e5fdd43e42fd095d43" did not complete successfully: exit code: 128
+------
+ > [3/5] RUN for i in 1 2 3; do       git clone https://github.com/tkem/cachetools /app && break;       rm -rf /app; sleep 10;     done  && cd /app  && git checkout c5de5137156b35af694764e5fdd43e42fd095d43:
+0.448 Cloning into '/app'...
+1.980 fatal: unable to read tree (c5de5137156b35af694764e5fdd43e42fd095d43)
+------
+Dockerfile:12
+
+--------------------
+
+  11 |     # grading rerun must not fail on a network hiccup.
+
+  12 | >>> RUN for i in 1 2 3; do \
+
+  13 | >>>       git clone https://github.com/tkem/cachetools /app && break; \
+
+  14 | >>>       rm -rf /app; sleep 10; \
+
+  15 | >>>     done \
+
+  16 | >>>  && cd /app \
+
+  17 | >>>  && git checkout c5de5137156b35af694764e5fdd43e42fd095d43
+
+  18 |     
+
+--------------------
+
+failed to solve: process "/bin/sh -c for i in 1 2 3; do       git clone https://github.com/tkem/cachetools /app && break;       rm -rf /app; sleep 10;     done  && cd /app  && git checkout c5de5137156b35af694764e5fdd43e42fd095d43" did not complete successfully: exit code: 128
+
+
+
+View build details: docker-desktop://dashboard/build/default/default/21c6550016igek50bes0g3lnj
+
+. Stderr: None. 
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\OneDrive\Desktop\innodata\.venv-harbor\Lib\site-packages\harbor\trial\artifact_handler.py", line 351, in _download_artifact
+    await source_env.service_download_file(
+  File "C:\Users\HP\OneDrive\Desktop\innodata\.venv-harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 1319, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "C:\Users\HP\OneDrive\Desktop\innodata\.venv-harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 1304, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "C:\Users\HP\OneDrive\Desktop\innodata\.venv-harbor\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 278, in download_file
+    await self._download_via_engine_cp(source_path, target_path, service)
+  File "C:\Users\HP\OneDrive\Desktop\innodata\.venv-harbor\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 251, in _download_via_engine_cp
+    container = await self._resolve_service_container(service)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\innodata\.venv-harbor\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 230, in _resolve_service_container
+    raise RuntimeError(
+RuntimeError: Could not resolve container for compose service 'main' in project 'probe-shared-verifier__y5an6wk__env'.
+Not retrying trial because the maximum number of retries has been reached

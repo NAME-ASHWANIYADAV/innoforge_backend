@@ -1,0 +1,15 @@
+{
+ "task_id": "click-clr-005",
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.0,
+ "sample_idx": 0,
+ "status": "apply_failed",
+ "prompt_sha256": "0e2272b784b4a74ecfc97f3c9a7c85880785102e2b2c1c704452ada075cbffc9",
+ "completion_sha256": "82199f9121babaff376eed458086743f1536c95cd9254d4c9d83d77498df3710",
+ "completion_cached": true,
+ "f2p_passed": 0,
+ "f2p_total": 9,
+ "p2p_clean": false,
+ "tamper_stripped": [],
+ "completion_text": "```diff\n--- a/redact.py\n+++ b/redact.py\n@@ -1,5 +1,14 @@\n+import re\n import collections.abc as cabc\n \n def redact(text: str, patterns: cabc.Sequence[str], *, mask: str = \"***\") -> str:\n-    raise NotImplementedError\n+    if not patterns:\n+        return text\n+    # Combine patterns into a single regular expression, respecting the given order.\n+    # Use non-capturing groups to avoid interference with any capturing groups in the patterns.\n+    combined_pattern = '|'.join(f'(?:{p})' for p in patterns)\n+    return re.sub(combined_pattern, lambda _: mask, text)\n```"
+}

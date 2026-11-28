@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 30,
+ "text": "## Feature\nNew `DurationParamType` for parsing human-readable duration strings (e.g., \"5s\", \"2m\", \"1h\", \"3d\") into `timedelta` objects.\n\n## Requirements\nR1. Accepts suffixes: s (seconds), m (minutes), h (hours), d (days), w (weeks).\nR2. Supports optional whitespace and case-insensitive suffixes (e.g., \" 5 S \", \"2M\").\nR3. Returns a `datetime.timedelta` object; exposes `total_seconds()` for easy numeric use.\nR4. Provides clear error message listing valid suffixes when parsing fails.\nR5. Registers as `click.Duration` for use in `@option`/`@argument` type hints.\n\n## Interface\ntarget_file: src/click/types.py\ndef DurationParamType.__init__(self, *, unit: str = \"seconds\") -> None\ndef DurationParamType.convert(self, value: str, param: Parameter | None, ctx: Context | None) -> timedelta\ndef DurationParamType.__repr__(self) -> str\n\n## Out of scope\nNo support for compound durations (e.g., \"1h30m\") or ISO 8601 duration format.",
+ "prompt_tokens": 2937,
+ "completion_tokens": 690
+}

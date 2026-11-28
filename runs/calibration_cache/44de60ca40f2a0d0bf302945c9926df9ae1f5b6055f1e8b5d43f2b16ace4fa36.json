@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 15,
+ "text": "## Feature\nAdd a `click.shell` module with `quote()` and `unquote()` functions for safe shell argument escaping/unescaping, supporting POSIX and Windows rules.\n\n## Requirements\nR1. Provide `quote(arg: str, *, windows: bool = False) -> str` to safely escape a single argument for shell consumption.\nR2. Provide `unquote(arg: str, *, windows: bool = False) -> str` to reverse the quoting (best-effort).\nR3. Implement POSIX rules (shlex-compatible) and Windows rules (CommandLineToArgvW-compatible) without external dependencies.\nR4. Keep the module under 80 lines with no click-internal imports\u2014only `stdlib` (`shlex`, `subprocess`, `sys`).\n\n## Interface\ntarget_file: src/click/_shell.py\ndef quote(arg: str, *, windows: bool = False) -> str\ndef unquote(arg: str, *, windows: bool = False) -> str\ndef join_args(args: list[str], *, windows: bool = False) -> str\n\n## Out of scope\nFull command-line parsing, subprocess invocation, or cross-platform command substitution.",
+ "prompt_tokens": 2948,
+ "completion_tokens": 946
+}

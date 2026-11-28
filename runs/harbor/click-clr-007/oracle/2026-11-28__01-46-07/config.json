@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-11-28__01-46-07",
+    "jobs_dir": "C:\\Users\\HP\\OneDrive\\Desktop\\innodata\\runs\\harbor\\click-clr-007\\oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "C:\\Users\\HP\\OneDrive\\Desktop\\innodata\\tasks\\click-clr-007"
+        }
+    ]
+}

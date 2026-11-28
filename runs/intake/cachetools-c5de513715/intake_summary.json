@@ -1,0 +1,7 @@
+{
+  "collected": 476,
+  "quarantined": 0,
+  "functions_indexed": 158,
+  "functions_covered": 157,
+  "tests_with_footprint": 476
+}

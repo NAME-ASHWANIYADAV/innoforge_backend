@@ -1,0 +1,11 @@
+candidate_id,repo,engine,stage_died,reason_code,accepted,nearest_dup,cost_usd,wall_seconds,created_at
+cachetools-exc-001,cachetools,excision,,ACCEPTED,1,,0.0,0.0,2026-11-26T13:40:09Z
+cachetools-exc-002,cachetools,excision,,ACCEPTED,1,,0.0,0.0,2026-11-26T13:40:38Z
+cachetools-exc-003,cachetools,excision,,ACCEPTED,1,,0.0,0.0,2026-11-26T13:41:15Z
+cachetools-exc-004,cachetools,excision,,ACCEPTED,1,,0.0,0.0,2026-11-26T13:41:55Z
+cachetools-exc-005,cachetools,excision,,ACCEPTED,1,,0.0,0.0,2026-11-26T13:42:38Z
+cachetools-exc-006,cachetools,excision,,ACCEPTED,1,,0.0,0.0,2026-11-26T13:43:41Z
+cachetools-prm-001,cachetools,pr_mirror,S1-verify,FLAKY,0,,0.0,0.0,2026-11-26T14:14:04Z
+cachetools-prm-002,cachetools,pr_mirror,,ACCEPTED,1,,0.0,0.0,2026-11-26T14:14:10Z
+cachetools-prm-003,cachetools,pr_mirror,S1-verify,SEAM_OVERFLOW,0,,0.0,0.0,2026-11-26T14:14:13Z
+cachetools-prm-004,cachetools,pr_mirror,S1-verify,BUILD_FAIL,0,,0.0,0.0,2026-11-26T14:14:17Z

@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3.5-lightning:free",
+ "temperature": 0.7,
+ "sample_idx": 0,
+ "text": "",
+ "prompt_tokens": 2442,
+ "completion_tokens": 16384
+}

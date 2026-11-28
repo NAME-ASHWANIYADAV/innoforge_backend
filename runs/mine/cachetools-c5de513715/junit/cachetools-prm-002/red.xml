@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="12" skipped="0" tests="60" time="0.860" timestamp="2026-11-26T14:14:06.520888+00:00" hostname="USER"><testcase classname="tests.test_cachedmethod.CachedMethodTest" name="test_nospace" time="0.002" /><testcase classname="tests.test_cachedmethod.CachedMethodTest" name="test_weakref" time="0.024" /><testcase classname="tests.test_cachedmethod.CachedMethodTest" name="test_dict" time="0.001" /><testcase classname="tests.test_cachedmethod.CachedMethodTest" name="test_clear_condition" time="0.001" /><testcase classname="tests.test_cachedmethod.CachedMethodTest" name="test_attributes_cond" time="0.001"><failure message="TypeError: 'NoneType' object is not callable">self = &lt;tests.test_cachedmethod.CachedMethodTest testMethod=test_attributes_cond&gt;
+
+    def test_attributes_cond(self):
+        cache = {}
+        cached = Conditioned(cache)
+    
+        self.assertIs(Conditioned.get.cache(cached), cache)
+        self.assertIs(Conditioned.get.cache_key, keys.methodkey)
+&gt;       self.assertIs(Conditioned.get.cache_lock(cached), cached)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not callable
+
+tests\test_cachedmethod.py:351: TypeError</failure></testcase><testcase classname="tests.test_cachedmethod.CachedMethodTest" name="test_locked_nocache" time="0.001"><failure message="AssertionError: 0 != 5">self = &lt;tests.test_cachedmethod.CachedMethodTest testMethod=test_locked_nocache&gt;
+
+    def test_locked_nocache(self):
+        cached = Locked(None)
+    
+        with warnings.catch_warnings(record=True) as w:
+            warnings.simplefilter("always")
+    
+            self.assertEqual(cached.get(0), 0)
+            self.assertEqual(cached.get(1), 1)
+            self.assertEqual(cached.get(1), 2)
+            self.assertEqual(cached.get(1.0), 3)
+            self.assertEqual(cached.get(1.0), 4)
+            self.assertEqual(cached.lock_count, 0)
+    
+&gt;       self.assertEqual(len(w), 5)
+E       AssertionError: 0 != 5
+
+tests\test_cachedmethod.py:231: AssertionError</failure></testcase><testcase classname="tests.test_cachedmethod.CachedMethodTest" name="test_typedmethod_lru" time="0.002" /><testcase classname="tests.test_cachedmethod.CachedMethodTest" name="test_condition_dict" time="0.001" /><testcase classname="tests.test_cachedmethod.CachedMethodTest" name="test_locked_nospace" time="0.001" /><testcase classname="tests.test_cachedmethod.CachedMethodTest" name="test_attributes_lock" time="0.001"><failure message="AttributeError: 'function' object has no attribute 'cache_condition'">self = &lt;tests.test_cachedmethod.CachedMethodTest testMethod=test_attributes_lock&gt;
+
+    def test_attributes_lock(self):
+        cache = {}
+        cached = Locked(cache)
+    
+        self.assertIs(Locked.get.cache(cached), cache)
+        self.assertIs(Locked.get.cache_key, keys.methodkey)
+        self.assertIs(Locked.get.cache_lock(cached), cached)
+&gt;       self.assertIs(Locked.get.cache_condition, None)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'function' object has no attribute 'cache_condition'
+
+tests\test_cachedmethod.py:343: AttributeError</failure></testcase><testcase classname="tests.test_cachedmethod.CachedMethodTest" name="test_nocache" time="0.001"><failure message="AssertionError: 0 != 5">self = &lt;tests.test_cachedmethod.CachedMethodTest testMethod=test_nocache&gt;
+
+    def test_nocache(self):
+        cached = Cached(None)
+    
+        with warnings.catch_warnings(record=True) as w:
+            warnings.simplefilter("always")
+    
+            self.assertEqual(cached.get(0), 0)
+            self.assertEqual(cached.get(1), 1)
+            self.assertEqual(cached.get(1), 2)
+            self.assertEqual(cached.get(1.0), 3)
+            self.assertEqual(cached.get(1.0), 4)
+    
+&gt;       self.assertEqual(len(w), 5)
+E       AssertionError: 0 != 5
+
+tests\test_cachedmethod.py:153: AssertionError</failure></testcase><testcase classname="tests.test_cachedmethod.CachedMethodTest" name="test_wrapped" time="0.002" /><testcase classname="tests.test_cachedmethod.CachedMethodTest" name="test_condition_nocache" time="0.001"><failure message="AssertionError: 0 != 5">self = &lt;tests.test_cachedmethod.CachedMethodTest testMethod=test_condition_nocache&gt;
+
+    def test_condition_nocache(self):
+        cached = Conditioned(None)
+    
+        with warnings.catch_warnings(record=True) as w:
+            warnings.simplefilter("always")
+    
+            self.assertEqual(cached.get(0), 0)
+            self.assertEqual(cached.get(1), 1)
+            self.assertEqual(cached.get(1), 2)
+            self.assertEqual(cached.get(1.0), 3)
+            self.assertEqual(cached.get(1.0), 4)
+            self.assertEqual(cached.lock_count, 0)
+            self.assertEqual(cached.wait_count, 0)
+            self.assertEqual(cached.notify_count, 0)
+    
+&gt;       self.assertEqual(len(w), 5)
+E       AssertionError: 0 != 5
+
+tests\test_cachedmethod.py:303: AssertionError</failure></testcase><testcase classname="tests.test_cachedmethod.CachedMethodTest" name="test_attributes" time="0.001"><failure message="AttributeError: 'function' object has no attribute 'cache_condition'">self = &lt;tests.test_cachedmethod.CachedMethodTest testMethod=test_attributes&gt;
+
+    def test_attributes(self):
+        cache = {}
+        cached = Cached(cache)
+    
+        self.assertIs(Cached.get.cache(cached), cache)
+        self.assertIs(Cached.get.cache_key, keys.methodkey)
+        self.assertIs(Cached.get.cache_lock, None)
+&gt;       self.assertIs(Cached.get.cache_condition, None)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'function' object has no attribute 'cache_condition'
+
+tests\test_cachedmethod.py:334: AttributeError</failure></testcase><testcase classname="tests.test_cachedmethod.CachedMethodTest" name="test_clear" time="0.001" /><testcase classname="tests.test_cachedmethod.CachedMethodTest" name="test_unhashable" time="0.001" /><testcase classname="tests.test_cachedmethod.CachedMethodTest" name="test_typedmethod_dict" time="0.001" /><testcase classname="tests.test_cachedmethod.CachedMethodTest" name="test_locked_dict" time="0.001" /><testcase classname="tests.test_cachedmethod.CachedMethodTest" name="test_lru" time="0.001" /><testcase classname="tests.test_cachedmethod.CachedMethodTest" name="test_condition_nospace" time="0.001" /><testcase classname="tests.test_cachedmethod.CachedMethodTest" name="test_clear_locked" time="0.001" /><testcase classname="tests.test_cached.DictWrapperTest" name="test_decorator_wrapped" time="0.001" /><testcase classname="tests.test_cached.DictWrapperTest" name="test_decorator_attributes" time="0.001"><failure message="AttributeError: 'function' object has no attribute 'cache_condition'">self = &lt;tests.test_cached.DictWrapperTest testMethod=test_decorator_attributes&gt;
+
+    def test_decorator_attributes(self):
+        cache = self.cache(2)
+        wrapper = cachetools.cached(cache)(self.func)
+    
+        self.assertIs(wrapper.cache, cache)
+        self.assertIs(wrapper.cache_key, cachetools.keys.hashkey)
+        self.assertIs(wrapper.cache_lock, None)
+&gt;       self.assertIs(wrapper.cache_condition, None)
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'function' object has no attribute 'cache_condition'
+
+tests\test_cached.py:172: AttributeError</failure></testcase><testcase classname="tests.test_cached.DictWrapperTest" name="test_decorator_typed" time="0.001" /><testcase classname="tests.test_cached.DictWrapperTest" name="test_decorator_lock_condition" time="0.001" /><testcase classname="tests.test_cached.DictWrapperTest" name="test_decorator_clear" time="0.001" /><testcase classname="tests.test_cached.DictWrapperTest" name="test_decorator" time="0.001" /><testcase classname="tests.test_cached.DictWrapperTest" name="test_decorator_clear_lock" time="0.001" /><testcase classname="tests.test_cached.DictWrapperTest" name="test_decorator_info" time="0.001" /><testcase classname="tests.test_cached.DictWrapperTest" name="test_decorator_attributes_lock" time="0.001"><failure message="AttributeError: 'function' object has no attribute 'cache_condition'">self = &lt;tests.test_cached.DictWrapperTest testMethod=test_decorator_attributes_lock&gt;
+
+    def test_decorator_attributes_lock(self):
+        cache = self.cache(2)
+        lock = CountedLock()
+        wrapper = cachetools.cached(cache, lock=lock)(self.func)
+    
+        self.assertIs(wrapper.cache, cache)
+        self.assertIs(wrapper.cache_key, cachetools.keys.hashkey)
+        self.assertIs(wrapper.cache_lock, lock)
+&gt;       self.assertIs(wrapper.cache_condition, None)
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'function' object has no attribute 'cache_condition'
+
+tests\test_cached.py:182: AttributeError</failure></testcase><testcase classname="tests.test_cached.DictWrapperTest" name="test_decorator_condition" time="0.001" /><testcase classname="tests.test_cached.DictWrapperTest" name="test_decorator_lock" time="0.001" /><testcase classname="tests.test_cached.DictWrapperTest" name="test_decorator_clear_condition" time="0.001" /><testcase classname="tests.test_cached.DictWrapperTest" name="test_decorator_attributes_condition" time="0.001"><failure message="AssertionError: None is not &lt;tests.test_cached.CountedCondition object at 0x000001EE03271A60&gt;">self = &lt;tests.test_cached.DictWrapperTest testMethod=test_decorator_attributes_condition&gt;
+
+    def test_decorator_attributes_condition(self):
+        cache = self.cache(2)
+        lock = cond = CountedCondition()
+        wrapper = cachetools.cached(cache, condition=cond)(self.func)
+    
+        self.assertIs(wrapper.cache, cache)
+        self.assertIs(wrapper.cache_key, cachetools.keys.hashkey)
+&gt;       self.assertIs(wrapper.cache_lock, lock)
+E       AssertionError: None is not &lt;tests.test_cached.CountedCondition object at 0x000001EE03271A60&gt;
+
+tests\test_cached.py:191: AssertionError</failure></testcase><testcase classname="tests.test_cached.CacheWrapperTest" name="test_decorator_lock" time="0.001" /><testcase classname="tests.test_cached.CacheWrapperTest" name="test_zero_size_cache_decorator" time="0.001" /><testcase classname="tests.test_cached.CacheWrapperTest" name="test_decorator_lock_condition_info" time="0.001" /><testcase classname="tests.test_cached.CacheWrapperTest" name="test_zero_size_cache_decorator_info" time="0.001" /><testcase classname="tests.test_cached.CacheWrapperTest" name="test_decorator_attributes" time="0.001"><failure message="AttributeError: 'function' object has no attribute 'cache_condition'">self = &lt;tests.test_cached.CacheWrapperTest testMethod=test_decorator_attributes&gt;
+
+    def test_decorator_attributes(self):
+        cache = self.cache(2)
+        wrapper = cachetools.cached(cache)(self.func)
+    
+        self.assertIs(wrapper.cache, cache)
+        self.assertIs(wrapper.cache_key, cachetools.keys.hashkey)
+        self.assertIs(wrapper.cache_lock, None)
+&gt;       self.assertIs(wrapper.cache_condition, None)
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'function' object has no attribute 'cache_condition'
+
+tests\test_cached.py:172: AttributeError</failure></testcase><testcase classname="tests.test_cached.CacheWrapperTest" name="test_decorator_info" time="0.001" /><testcase classname="tests.test_cached.CacheWrapperTest" name="test_decorator" time="0.001" /><testcase classname="tests.test_cached.CacheWrapperTest" name="test_zero_size_cache_decorator_lock" time="0.001" /><testcase classname="tests.test_cached.CacheWrapperTest" name="test_decorator_lock_info" time="0.001" /><testcase classname="tests.test_cached.CacheWrapperTest" name="test_decorator_clear_lock" time="0.001" /><testcase classname="tests.test_cached.CacheWrapperTest" name="test_decorator_attributes_condition" time="0.001"><failure message="AssertionError: None is not &lt;tests.test_cached.CountedCondition object at 0x000001EE03272E10&gt;">self = &lt;tests.test_cached.CacheWrapperTest testMethod=test_decorator_attributes_condition&gt;
+
+    def test_decorator_attributes_condition(self):
+        cache = self.cache(2)
+        lock = cond = CountedCondition()
+        wrapper = cachetools.cached(cache, condition=cond)(self.func)
+    
+        self.assertIs(wrapper.cache, cache)
+        self.assertIs(wrapper.cache_key, cachetools.keys.hashkey)
+&gt;       self.assertIs(wrapper.cache_lock, lock)
+E       AssertionError: None is not &lt;tests.test_cached.CountedCondition object at 0x000001EE03272E10&gt;
+
+tests\test_cached.py:191: AssertionError</failure></testcase><testcase classname="tests.test_cached.CacheWrapperTest" name="test_decorator_wrapped" time="0.001" /><testcase classname="tests.test_cached.CacheWrapperTest" name="test_decorator_attributes_lock" time="0.001"><failure message="AttributeError: 'function' object has no attribute 'cache_condition'">self = &lt;tests.test_cached.CacheWrapperTest testMethod=test_decorator_attributes_lock&gt;
+
+    def test_decorator_attributes_lock(self):
+        cache = self.cache(2)
+        lock = CountedLock()
+        wrapper = cachetools.cached(cache, lock=lock)(self.func)
+    
+        self.assertIs(wrapper.cache, cache)
+        self.assertIs(wrapper.cache_key, cachetools.keys.hashkey)
+        self.assertIs(wrapper.cache_lock, lock)
+&gt;       self.assertIs(wrapper.cache_condition, None)
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'function' object has no attribute 'cache_condition'
+
+tests\test_cached.py:182: AttributeError</failure></testcase><testcase classname="tests.test_cached.CacheWrapperTest" name="test_zero_size_cache_decorator_lock_info" time="0.001" /><testcase classname="tests.test_cached.CacheWrapperTest" name="test_decorator_typed" time="0.001" /><testcase classname="tests.test_cached.CacheWrapperTest" name="test_zero_size_cache_decorator_condition" time="0.001" /><testcase classname="tests.test_cached.CacheWrapperTest" name="test_decorator_lock_info_deprecated" time="0.001" /><testcase classname="tests.test_cached.CacheWrapperTest" name="test_decorator_clear_condition" time="0.001" /><testcase classname="tests.test_cached.CacheWrapperTest" name="test_decorator_condition" time="0.001" /><testcase classname="tests.test_cached.CacheWrapperTest" name="test_decorator_lock_condition" time="0.001" /><testcase classname="tests.test_cached.CacheWrapperTest" name="test_decorator_clear" time="0.001" /><testcase classname="tests.test_cached.CacheWrapperTest" name="test_decorator_condition_info" time="0.001" /><testcase classname="tests.test_cached.NoneWrapperTest" name="test_decorator" time="0.001" /><testcase classname="tests.test_cached.NoneWrapperTest" name="test_decorator_clear" time="0.001" /><testcase classname="tests.test_cached.NoneWrapperTest" name="test_decorator_info" time="0.001" /><testcase classname="tests.test_cached.NoneWrapperTest" name="test_decorator_attributes" time="0.001" /></testsuite></testsuites>

@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\HP\\OneDrive\\Desktop\\innodata\\tasks\\click-clr-017"
+    },
+    "trial_name": "click-clr-017__PtLBrJU",
+    "trials_dir": "C:\\Users\\HP\\OneDrive\\Desktop\\innodata\\runs\\harbor\\click-clr-017\\nop\\2026-11-28__13-20-06",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "9c803c9f-4c28-400c-bb97-964eabfb41d4"
+}

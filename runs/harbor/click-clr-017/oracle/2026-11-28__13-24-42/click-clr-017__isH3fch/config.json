@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\HP\\OneDrive\\Desktop\\innodata\\tasks\\click-clr-017"
+    },
+    "trial_name": "click-clr-017__isH3fch",
+    "trials_dir": "C:\\Users\\HP\\OneDrive\\Desktop\\innodata\\runs\\harbor\\click-clr-017\\oracle\\2026-11-28__13-24-42",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "9cdc2d56-2b7c-4060-90f2-656e59524038"
+}

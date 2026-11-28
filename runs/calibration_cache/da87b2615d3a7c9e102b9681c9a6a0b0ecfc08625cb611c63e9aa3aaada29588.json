@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3.5-lightning:free",
+ "temperature": 0.0,
+ "sample_idx": 0,
+ "text": "```diff\n--- a/redact.py\n+++ b/redact.py\n@@ -1,4 +1,4 @@\n import collections.abc as cabc\n \n-\n-def redact(text: str, patterns: cabc.Sequence[str], *, mask: str = \"***\") -> str:\n-    raise NotImplementedError\n+def redact(text: str, patterns: cabc.Sequence[str], *, mask: str = \"***\") -> str:\n+    for pattern in patterns:\n+        text = text.replace(pattern, mask)\n+    return text\n```",
+ "prompt_tokens": 99,
+ "completion_tokens": 4134
+}

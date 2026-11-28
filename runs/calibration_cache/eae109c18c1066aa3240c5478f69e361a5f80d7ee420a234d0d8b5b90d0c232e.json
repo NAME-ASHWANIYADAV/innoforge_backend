@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 27,
+ "text": "## Feature\nAdd a public `format_table` function for rendering aligned tabular data in terminal output with proper wide-character support.\n\n## Requirements\nR1. Format a list of rows into aligned columns with a configurable separator string.\nR2. Support an optional header row with an automatic separator line of dashes matching column widths.\nR3. Calculate column widths using visible character width (accounting for wide/CJK characters) so columns align visually in terminals.\n\n## Interface\ntarget_file: src/click/table.py\ndef format_table(rows: list[list[str]], headers: list[str] | None = None, sep: str = \"  \") -> str:\n\n## Examples\n>>> from click.table import format_table\n>>> rows = [[\"Alice\", \"30\", \"Engineer\"], [\"Bob\", \"25\", \"Designer\"]]\n>>> print(format_table(rows, headers=[\"Name\", \"Age\", \"Role\"]))\nName   Age  Role\n-----  ---  --------\nAlice  30   Engineer\nBob    25   Designer\n>>> print(format_table([[\"A\", \"B\"], [\"C\", \"D\"]], sep=\" | \"))\nA | B\nC | D\n>>> print(format_table([[\"\u4e2d\u6587\", \"English\"], [\"\u65e5\u672c\u8a9e\", \"Spanish\"]], headers=[\"Col1\", \"Col2\"]))\nCol1    Col2\n------  -------\n\u4e2d\u6587      English\n\u65e5\u672c\u8a9e    Spanish\n\n## Out of scope\nComplex table features like cell spanning, borders, HTML/Markdown output, or per-column alignment options.",
+ "prompt_tokens": 2962,
+ "completion_tokens": 6849
+}

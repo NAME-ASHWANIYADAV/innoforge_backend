@@ -1,0 +1,49 @@
+from __future__ import annotations
+
+import re
+import unicodedata
+
+
+def slugify_command(path: str, *, max_length: int = 200) -> str:
+    """Convert a command path to a filesystem-safe slug.
+
+    Args:
+        path: Input string to slugify.
+        max_length: Maximum length of the returned slug (default 200).
+
+    Returns:
+        A slug containing only ASCII letters, digits, hyphens, and underscores.
+        Returns "empty" if no alphanumeric characters remain after sanitization.
+    """
+    # Step 1: Normalize Unicode and transliterate to ASCII
+    normalized = unicodedata.normalize("NFKD", path)
+    ascii_str = normalized.encode("ascii", "ignore").decode("ascii")
+
+    # Step 2: Convert to lowercase
+    lower = ascii_str.lower()
+
+    # Step 3: Replace non-alphanumeric (except hyphen and underscore) with hyphen
+    # Keep letters, digits, hyphens, underscores; replace everything else with hyphen
+    replaced = re.sub(r"[^a-z0-9_-]+", "-", lower)
+
+    # Step 4: Collapse consecutive separators (hyphens and underscores) into single hyphen
+    collapsed = re.sub(r"[-_]+", "-", replaced)
+
+    # Step 5: Strip leading/trailing separators
+    stripped = collapsed.strip("-_")
+
+    # Step 6: Check if any alphanumeric characters remain
+    if not re.search(r"[a-z0-9]", stripped):
+        return "empty"
+
+    # Step 7: Truncate to max_length, preserving trailing alphanumerics
+    if len(stripped) > max_length:
+        truncated = stripped[:max_length]
+        # Strip any trailing non-alphanumeric characters introduced by truncation
+        truncated = truncated.rstrip("-_")
+        # If truncation removed everything (unlikely but possible), return "empty"
+        if not truncated or not re.search(r"[a-z0-9]", truncated):
+            return "empty"
+        return truncated
+
+    return stripped

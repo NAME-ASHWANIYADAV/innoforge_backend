@@ -1,0 +1,20 @@
+from __future__ import annotations
+
+def resolve_command_prefix(prefix: str, commands: list[str]) -> str:
+    # R4: Exact match takes priority even if it's a prefix of other commands
+    if prefix in commands:
+        return prefix
+
+    # R5: Case-sensitive startswith matching
+    matches = [cmd for cmd in commands if cmd.startswith(prefix)]
+
+    if not matches:
+        # R2: No matches
+        raise ValueError(f"No such command: {prefix}")
+    elif len(matches) == 1:
+        # R1: Unique match
+        return matches[0]
+    else:
+        # R3: Ambiguous - sort matches for deterministic error message
+        sorted_matches = ", ".join(sorted(matches))
+        raise ValueError(f"Ambiguous command: {prefix} (could be: {sorted_matches})")

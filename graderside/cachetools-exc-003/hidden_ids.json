@@ -1,0 +1,18 @@
+{
+ "visible": [
+  "tests/test_func.py::TTLDecoratorTest::test_decorator_needs_rlock",
+  "tests/test_func.py::TTLDecoratorTest::test_decorator_typed",
+  "tests/test_func.py::TTLDecoratorTest::test_decorator_unbound",
+  "tests/test_func.py::TTLDecoratorTest::test_stacked_decorators",
+  "tests/test_func.py::TTLDecoratorTest::test_ttl_datetime",
+  "tests/test_func.py::TTLDecoratorTest::test_ttl_expire",
+  "tests/test_func.py::TTLDecoratorTest::test_ttl_expire_unbound"
+ ],
+ "hidden": [
+  "tests/test_func.py::TTLDecoratorTest::test_decorator",
+  "tests/test_func.py::TTLDecoratorTest::test_decorator_clear",
+  "tests/test_func.py::TTLDecoratorTest::test_decorator_method",
+  "tests/test_func.py::TTLDecoratorTest::test_decorator_nocache",
+  "tests/test_func.py::TTLDecoratorTest::test_decorator_user_function"
+ ]
+}

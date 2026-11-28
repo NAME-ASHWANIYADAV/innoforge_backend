@@ -1,0 +1,5 @@
+Skipping image OS validation for hb__3d671e43a0fb0f3792676b04059bc431: docker inspect returned 1
+Collecting main service artifacts
+Running collect hook in service 'main': 'cd /app && git add -A . && git diff --cached --binary > /logs/artifacts/agent.patch'
+Collect hook in service 'main' completed
+Skipping image OS validation for hb__3d671e43a0fb0f3792676b04059bc431: docker inspect returned 1

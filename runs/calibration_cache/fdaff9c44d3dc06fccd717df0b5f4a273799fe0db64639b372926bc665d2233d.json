@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 0,
+ "text": "```diff\n--- a/redact.py\n+++ b/redact.py\n@@ -1,5 +1,16 @@\n import collections.abc as cabc\n+import re\n \n \n def redact(text: str, patterns: cabc.Sequence[str], *, mask: str = \"***\") -> str:\n-    raise NotImplementedError\n+    if not patterns:\n+        return text\n+    non_empty_patterns = [p for p in patterns if p]\n+    if not non_empty_patterns:\n+        return text\n+    escaped = [re.escape(p) for p in non_empty_patterns]\n+    pattern = '|'.join(escaped)\n+    regex = re.compile(pattern)\n+    return regex.sub(mask, text)\n```",
+ "prompt_tokens": 99,
+ "completion_tokens": 5987
+}

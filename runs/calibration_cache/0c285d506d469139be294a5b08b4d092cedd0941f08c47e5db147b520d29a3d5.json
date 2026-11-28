@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3.5-lightning:free",
+ "temperature": 0.7,
+ "sample_idx": 1,
+ "text": "```diff\n--- a/redact.py\n+++ b/redact.py\n@@ -1,8 +1,13 @@\n import collections.abc as cabc\n from typing import Any, Mapping, Sequence\n \n \n-def redact_mapping(\n-    data: cabc.Mapping[str, Any],\n-    *,\n-    sensitive_keys: cabc.Sequence[str] = (\"password\", \"token\", \"secret\", \"api_key\", \"apikey\", \"auth\", \"credential\", \"key\", \"private\"),\n-    mask: str = \"***\",\n-    case_sensitive: bool = False,\n-) -> dict[str, Any]:\n-    raise NotImplementedError\n+def redact_mapping(\n+    data: cabc.Mapping[str, Any],\n+    *,\n+    sensitive_keys: cabc.Sequence[str] = (\"password\", \"token\", \"secret\", \"api_key\", \"apikey\", \"auth\", \"credential\", \"key\", \"private\"),\n+    mask: str = \"***\",\n+    case_sensitive: bool = False,\n+) -> dict[str, Any]:\n+    if case_sensitive:\n+        sensitive_set = set(sensitive_keys)\n+        return {\n+            key: mask if key in sensitive_set else value\n+            for key, value in data.items()\n+        }\n+    else:\n+        sensitive_set = {k.lower() for k in sensitive_keys}\n+        return {\n+            key: mask if key.lower() in sensitive_set else value\n+            for key, value in data.items()\n+        }\n```",
+ "prompt_tokens": 152,
+ "completion_tokens": 3135
+}

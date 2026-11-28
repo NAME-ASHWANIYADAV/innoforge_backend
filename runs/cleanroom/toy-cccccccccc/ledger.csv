@@ -1,0 +1,2 @@
+candidate_id,repo,engine,stage_died,reason_code,accepted,nearest_dup,cost_usd,wall_seconds,created_at
+toy-clr-001,toy,cleanroom,S1-cleanroom,UNDERSPECIFIED,0,,0.0,0.0,2026-11-27T12:47:13Z

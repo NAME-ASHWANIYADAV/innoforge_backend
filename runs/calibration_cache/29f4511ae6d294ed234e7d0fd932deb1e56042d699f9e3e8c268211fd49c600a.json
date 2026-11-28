@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.0,
+ "sample_idx": 0,
+ "text": "I need more context to implement this feature. The prompt appears to be incomplete - it cuts off at `def parse_envvar_mapping(` and doesn't show:\n\n1. The full function signature with parameters and return type\n2. The existing code that raises `NotImplementedError`\n3. The test file(s) that define the expected behavior\n4. Any related types or helper functions\n\nCould you please provide:\n- The complete source file(s) containing the `NotImplementedError` implementations\n- The test file(s) that should pass after implementation\n- Any relevant type definitions or interfaces\n\nOnce I have the full context, I can provide a proper unified diff with the implementation.",
+ "prompt_tokens": 80,
+ "completion_tokens": 421
+}

@@ -1,0 +1,14 @@
+# Per-repo config (~20 lines). Copy to config/repos/<name>.repo.yaml.
+# `gauntlet intake --repo config/repos/<name>.repo.yaml` auto-fills what it can detect.
+name: example
+url: https://github.com/example/example
+commit: PINNED_SHA_HERE
+language: python
+install_cmd: "pip install -e .[dev]"     # autodetected across pip/poetry/uv/setuptools if omitted
+test_cmd: "pytest"
+source_roots: ["src", "example"]
+test_roots: ["tests"]
+excision_blocklist: ["__init__.py", "conftest.py", "settings*", "migrations/*"]
+markers_skip: []                          # pytest markers to exclude (e.g. ["network", "slow"])
+per_test_timeout_s: 30
+suite_timeout_s: 1800

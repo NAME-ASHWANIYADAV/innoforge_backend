@@ -1,0 +1,15 @@
+{
+ "task_id": "click-clr-017",
+ "model": "nvidia/nemotron-3.5-lightning:free",
+ "temperature": 0.0,
+ "sample_idx": 0,
+ "status": "apply_failed",
+ "prompt_sha256": "ee750d1a272bc01c8859b1a6eaf3abf39169ebbc91f2c929885136965c8c2ea0",
+ "completion_sha256": "89a613014540ddfd23dda631effdc2aadc18711ea55b501f6cc67c497ec12d5f",
+ "completion_cached": false,
+ "f2p_passed": 0,
+ "f2p_total": 8,
+ "p2p_clean": false,
+ "tamper_stripped": [],
+ "completion_text": "```diff\n--- a/redact.py\n+++ b/redact.py\n@@ -1,6 +1,13 @@\n  from typing import Any, Mapping, Sequence\n  import collections.abc as cabc\n \n  def redact_mapping(data: cabc.Mapping[str, Any], *, sensitive_keys: cabc.Sequence[str] = (\"password\", \"token\", \"secret\", \"api_key\", \"apikey\", \"auth\", \"credential\", \"key\", \"private\"), mask: str = \"***\", case_sensitive: bool = False) -> dict[str, Any]:\n-        raise NotImplementedError\n+        if not case_sensitive:\n+            sensitive_keys = {k.lower() for k in sensitive_keys}\n+        result = {}\n+        for key, value in data.items():\n+            check_key = key if case_sensitive else key.lower()\n+            if check_key in sensitive_keys:\n+                result[key] = mask\n+            else:\n+                result[key] = value\n+        return result\n```"
+}

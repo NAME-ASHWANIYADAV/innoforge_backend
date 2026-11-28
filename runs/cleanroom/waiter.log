@@ -1,0 +1,53 @@
+[2026-11-27 20:54:17] waiter up; sleeping 8.63h until quota reset
+[2026-11-27 22:20:02] waiter up (poll 300s): waiting for quota on any .env key
+[2026-11-27 22:20:02] keys on file: 1 (OPENROUTER_API_KEY)
+[2026-11-27 22:20:02] key #1 (OPENROUTER_API_KEY): capped
+[2026-11-27 22:25:03] keys on file: 3 (OPENROUTER_API_KEY+OPENROUTER_API_KEY_2+OPENROUTER_API_KEY_3)
+[2026-11-27 22:25:03] key #1 (OPENROUTER_API_KEY): capped
+[2026-11-27 22:25:04] quota available on key #2 (OPENROUTER_API_KEY_2) - launching round
+[2026-11-27 22:25:04] launching round: cleanroom --n 12
+[2026-11-27 23:08:38] round exited 1
+[2026-11-27 23:15:36] waiter up (poll 300s): waiting for quota on any .env key
+[2026-11-27 23:15:36] keys on file: 3 (OPENROUTER_API_KEY+OPENROUTER_API_KEY_2+OPENROUTER_API_KEY_3)
+[2026-11-27 23:15:37] key #1 (OPENROUTER_API_KEY): capped
+[2026-11-27 23:16:37] key #2 (OPENROUTER_API_KEY_2): error
+[2026-11-27 23:17:37] key #3 (OPENROUTER_API_KEY_3): error
+[2026-11-27 23:22:37] key #1 (OPENROUTER_API_KEY): capped
+[2026-11-27 23:23:37] key #2 (OPENROUTER_API_KEY_2): error
+[2026-11-27 23:24:37] key #3 (OPENROUTER_API_KEY_3): error
+[2026-11-27 23:29:38] key #1 (OPENROUTER_API_KEY): capped
+[2026-11-27 23:29:56] quota available on key #2 (OPENROUTER_API_KEY_2) - launching round
+[2026-11-27 23:29:56] launching round: cleanroom --n 12
+[2026-11-27 23:49:53] round exited 0
+[2026-11-27 23:50:38] waiter up (poll 300s): waiting for quota on any .env key
+[2026-11-27 23:50:38] keys on file: 3 (OPENROUTER_API_KEY+OPENROUTER_API_KEY_2+OPENROUTER_API_KEY_3)
+[2026-11-27 23:50:38] key #1 (OPENROUTER_API_KEY): capped
+[2026-11-27 23:50:40] quota available on key #2 (OPENROUTER_API_KEY_2) - launching round
+[2026-11-27 23:50:40] launching round: cleanroom --n 12
+[2026-11-27 23:51:24] round exited 0
+[2026-11-27 23:53:47] waiter up (poll 300s): waiting for quota on any .env key
+[2026-11-27 23:53:47] keys on file: 3 (OPENROUTER_API_KEY+OPENROUTER_API_KEY_2+OPENROUTER_API_KEY_3)
+[2026-11-27 23:53:47] key #1 (OPENROUTER_API_KEY): capped
+[2026-11-27 23:53:47] key #2 (OPENROUTER_API_KEY_2): capped
+[2026-11-27 23:53:53] quota available on key #3 (OPENROUTER_API_KEY_3) - launching round
+[2026-11-27 23:53:53] launching round: cleanroom --n 12
+[2026-11-27 23:59:10] round exited 1
+[2026-11-28 00:02:38] waiter up (poll 300s): waiting for quota on any .env key
+[2026-11-28 00:02:38] keys on file: 3 (OPENROUTER_API_KEY+OPENROUTER_API_KEY_2+OPENROUTER_API_KEY_3)
+[2026-11-28 00:02:38] key #1 (OPENROUTER_API_KEY): capped
+[2026-11-28 00:02:39] key #2 (OPENROUTER_API_KEY_2): capped
+[2026-11-28 00:02:39] quota available on key #3 (OPENROUTER_API_KEY_3) - launching round
+[2026-11-28 00:02:39] launching round: cleanroom --n 12
+[2026-11-28 00:26:12] round exited 0
+[2026-11-28 00:27:22] waiter up (poll 300s): waiting for quota on any .env key
+[2026-11-28 00:27:22] keys on file: 3 (OPENROUTER_API_KEY+OPENROUTER_API_KEY_2+OPENROUTER_API_KEY_3)
+[2026-11-28 00:27:23] key #1 (OPENROUTER_API_KEY): capped
+[2026-11-28 00:27:24] key #2 (OPENROUTER_API_KEY_2): capped
+[2026-11-28 00:27:24] quota available on key #3 (OPENROUTER_API_KEY_3) - launching round
+[2026-11-28 00:27:24] launching round: cleanroom --n 12
+[2026-11-28 00:52:16] round exited 0
+[2026-11-28 05:51:03] waiter up (poll 300s): waiting for quota on any .env key
+[2026-11-28 05:51:03] keys on file: 3 (OPENROUTER_API_KEY+OPENROUTER_API_KEY_2+OPENROUTER_API_KEY_3)
+[2026-11-28 05:51:04] quota available on key #1 (OPENROUTER_API_KEY) - launching round
+[2026-11-28 05:51:04] launching round: cleanroom --n 6
+[2026-11-28 06:00:53] round exited 0

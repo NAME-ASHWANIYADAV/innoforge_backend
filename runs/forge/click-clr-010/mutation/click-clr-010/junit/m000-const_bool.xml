@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="5" time="5.704" timestamp="2026-11-27T20:04:18.216384+00:00" hostname="USER"><testcase classname="tests.test_cleanroom_hidden_4274d2.TestSerializeParams" name="test_raises_typeerror_for_non_serializable_value" time="0.002" /><testcase classname="tests.test_cleanroom_hidden_4274d2.TestSerializeParams" name="test_supports_standard_json_types" time="0.006"><failure message="assert '{&quot;string&quot;:&quot;v...ue&quot;,&quot;num&quot;:0}}' == '{&quot;boolean&quot;:t...ing&quot;:&quot;value&quot;}'&#10;  &#10;  #x1B[0m#x1B[91m- {&quot;boolean&quot;:true,&quot;float&quot;:3.14,&quot;integer&quot;:42,&quot;list&quot;:[1,&quot;two&quot;,false],&quot;nested&quot;:{&quot;key&quot;:&quot;value&quot;,&quot;num&quot;:0},&quot;null&quot;:null,&quot;string&quot;:&quot;value&quot;}#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ {&quot;string&quot;:&quot;value&quot;,&quot;integer&quot;:42,&quot;float&quot;:3.14,&quot;boolean&quot;:true,&quot;null&quot;:null,&quot;list&quot;:[1,&quot;two&quot;,false],&quot;nested&quot;:{&quot;key&quot;:&quot;value&quot;,&quot;num&quot;:0}}#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_4274d2.TestSerializeParams object at 0x0000020B6978EB10&gt;
+
+    def test_supports_standard_json_types(self):
+        """What: All standard JSON types serialize correctly.
+        How: Pass mapping with str, int, float, bool, None, list, nested dict.
+        Why: R3 requires support for all standard JSON-serializable types."""
+        params = {
+            "string": "value",
+            "integer": 42,
+            "float": 3.14,
+            "boolean": True,
+            "null": None,
+            "list": [1, "two", False],
+            "nested": {"key": "value", "num": 0},
+        }
+        result = serialize_params(params)
+        # Keys sorted: boolean, float, integer, list, nested, null, string
+        expected = (
+            '{"boolean":true,"float":3.14,"integer":42,"list":[1,"two",false],'
+            '"nested":{"key":"value","num":0},"null":null,"string":"value"}'
+        )
+&gt;       assert result == expected
+E       assert '{"string":"v...ue","num":0}}' == '{"boolean":t...ing":"value"}'
+E         
+E         #x1B[0m#x1B[91m- {"boolean":true,"float":3.14,"integer":42,"list":[1,"two",false],"nested":{"key":"value","num":0},"null":null,"string":"value"}#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[92m+ {"string":"value","integer":42,"float":3.14,"boolean":true,"null":null,"list":[1,"two",false],"nested":{"key":"value","num":0}}#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_4274d2.py:47: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_4274d2.TestSerializeParams" name="test_deterministic_output_across_runs" time="0.007"><failure message="assert '{&quot;z&quot;:&quot;hello&quot;...ested&quot;:true}}' == '{&quot;a&quot;:[1,2],&quot;...,&quot;z&quot;:&quot;hello&quot;}'&#10;  &#10;  #x1B[0m#x1B[91m- {&quot;a&quot;:[1,2],&quot;m&quot;:{&quot;nested&quot;:true},&quot;z&quot;:&quot;hello&quot;}#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ {&quot;z&quot;:&quot;hello&quot;,&quot;a&quot;:[1,2],&quot;m&quot;:{&quot;nested&quot;:true}}#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_4274d2.TestSerializeParams object at 0x000001EFB708BE30&gt;
+
+    def test_deterministic_output_across_runs(self):
+        """What: Identical input produces byte-identical output.
+        How: Call function twice with same input, compare results.
+        Why: R2 requires deterministic serialization for caching."""
+        params = {"z": "hello", "a": [1, 2], "m": {"nested": True}}
+        first = serialize_params(params)
+        second = serialize_params(params)
+        assert first == second
+&gt;       assert first == '{"a":[1,2],"m":{"nested":true},"z":"hello"}'
+E       assert '{"z":"hello"...ested":true}}' == '{"a":[1,2],"...,"z":"hello"}'
+E         
+E         #x1B[0m#x1B[91m- {"a":[1,2],"m":{"nested":true},"z":"hello"}#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[92m+ {"z":"hello","a":[1,2],"m":{"nested":true}}#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_4274d2.py:26: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_4274d2.TestSerializeParams" name="test_keys_sorted_alphabetically" time="0.008"><failure message="assert '{&quot;b&quot;:2,&quot;a&quot;:1,&quot;c&quot;:3}' == '{&quot;a&quot;:1,&quot;b&quot;:2,&quot;c&quot;:3}'&#10;  &#10;  #x1B[0m#x1B[91m- {&quot;a&quot;:1,&quot;b&quot;:2,&quot;c&quot;:3}#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ {&quot;b&quot;:2,&quot;a&quot;:1,&quot;c&quot;:3}#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_4274d2.TestSerializeParams object at 0x00000217F34B6A50&gt;
+
+    def test_keys_sorted_alphabetically(self):
+        """What: Output JSON has keys sorted alphabetically.
+        How: Pass mapping with unsorted keys, check output order.
+        Why: R1 requires sorted keys for deterministic caching keys."""
+        result = serialize_params({"b": 2, "a": 1, "c": 3})
+&gt;       assert result == '{"a":1,"b":2,"c":3}'
+E       assert '{"b":2,"a":1,"c":3}' == '{"a":1,"b":2,"c":3}'
+E         
+E         #x1B[0m#x1B[91m- {"a":1,"b":2,"c":3}#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[92m+ {"b":2,"a":1,"c":3}#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_4274d2.py:16: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_4274d2.TestSerializeParams" name="test_empty_mapping_returns_empty_object" time="0.003" /></testsuite></testsuites>

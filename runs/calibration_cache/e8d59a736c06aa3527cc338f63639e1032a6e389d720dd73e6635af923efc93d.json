@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 34,
+ "text": "from __future__ import annotations\nimport re\nimport unicodedata\nimport collections.abc as cabc\n\n\ndef slugify_command(cmd: str | cabc.Sequence[str], *, max_length: int = 200) -> str:\n    \"\"\"Convert a command into a filesystem-safe slug.\n\n    Args:\n        cmd: Command as string or sequence of strings.\n        max_length: Maximum length of the slug (default 200).\n\n    Returns:\n        Slug containing only lowercase ASCII letters, digits, and hyphens.\n    \"\"\"\n    # Normalize input to a single string\n    if isinstance(cmd, str):\n        text = cmd\n    else:\n        text = \" \".join(cmd)\n\n    # Normalize Unicode to ASCII (decompose and strip non-ASCII)\n    text = unicodedata.normalize(\"NFKD\", text)\n    text = text.encode(\"ascii\", \"ignore\").decode(\"ascii\")\n\n    # Lowercase\n    text = text.lower()\n\n    # Replace all non-alphanumeric characters with hyphens, collapsing runs\n    text = re.sub(r\"[^a-z0-9]+\", \"-\", text)\n\n    # Strip leading/trailing hyphens\n    text = text.strip(\"-\")\n\n    # Truncate at hyphen boundary if needed\n    if len(text) > max_length:\n        # Find the last hyphen at or before max_length\n        cut = text.rfind(\"-\", 0, max_length)\n        if cut != -1:\n            text = text[:cut]\n        else:\n            text = text[:max_length]\n\n    return text",
+ "prompt_tokens": 571,
+ "completion_tokens": 3845
+}

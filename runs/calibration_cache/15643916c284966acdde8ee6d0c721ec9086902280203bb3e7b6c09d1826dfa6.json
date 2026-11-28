@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 15,
+ "text": "## Feature\nDeterministic redaction helper for masking sensitive values in command output strings.\n\n## Requirements\nR1. The function accepts a text string and a sequence of literal substrings to redact, returning a new string with each occurrence replaced by a fixed mask token.\nR2. Redaction is case-sensitive, non-overlapping, and processes patterns in the order given; earlier patterns take precedence.\nR3. The mask token is configurable via a keyword argument and defaults to `\"***\"`; the function is pure and has no side effects.\n\n## Interface\ntarget_file: src/click/redact.py\ndef redact(text: str, patterns: cabc.Sequence[str], *, mask: str = \"***\") -> str:\n\n## Examples\n>>> redact(\"User password=secret123 logged in\", [\"secret123\"])\n'User password=*** logged in'\n>>> redact(\"api_key=abc123&token=xyz789\", [\"abc123\", \"xyz789\"])\n'api_key=***&token=***'\n>>> redact(\"password=secret password=secret\", [\"secret\"], mask=\"[REDACTED]\")\n'password=[REDACTED] password=[REDACTED]'\n>>> redact(\"overlap test\", [\"test\", \"overlap\"])\n'overlap ***'\n>>> redact(\"no match here\", [\"missing\"])\n'no match here'\n>>> redact(\"\", [\"anything\"])\n''\n>>> redact(\"case sensitive\", [\"CASE\"])\n'case sensitive'\n\n## Out of scope\nRegex patterns, streaming/chunked redaction, integration with Click's echo or progress bars.",
+ "prompt_tokens": 3095,
+ "completion_tokens": 706
+}

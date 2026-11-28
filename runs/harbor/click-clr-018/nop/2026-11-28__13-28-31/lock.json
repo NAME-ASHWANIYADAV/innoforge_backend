@@ -1,0 +1,67 @@
+{
+    "schema_version": 3,
+    "created_at": "2026-11-28T07:58:32.792494Z",
+    "harbor": {
+        "version": "0.25.0",
+        "is_editable": false
+    },
+    "n_concurrent_trials": 4,
+    "retry": {
+        "max_retries": 0,
+        "exclude_exceptions": [
+            "AgentSafetyRefusalError",
+            "UnsupportedModelParametersError",
+            "ApiUsageLimitError",
+            "VerifierOutputParseError",
+            "VerifierTimeoutError",
+            "AgentAuthenticationError",
+            "ModelNotFoundError",
+            "RewardFileNotFoundError",
+            "AgentTimeoutError",
+            "RewardFileEmptyError"
+        ],
+        "wait_multiplier": 1.0,
+        "min_wait_sec": 1.0,
+        "max_wait_sec": 60.0
+    },
+    "trials": [
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "click-clr-018",
+                "version": "1.0.0",
+                "type": "local",
+                "digest": "sha256:7a123331ed76627508389ec6cf9d49c7411f4213207394eab29a3027184d389f",
+                "path": "C:\\Users\\HP\\OneDrive\\Desktop\\innodata\\tasks\\click-clr-018"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "nop",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": false,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": false,
+                "environment_mode": "separate"
+            }
+        }
+    ]
+}

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="9" time="7.774" timestamp="2026-11-27T19:08:41.762113+00:00" hostname="USER"><testcase classname="tests.test_cleanroom_hidden_8a785f.TestDiffArgv" name="test_type_error_for_non_sequence_old_argument" time="0.004" /><testcase classname="tests.test_cleanroom_hidden_8a785f.TestDiffArgv" name="test_type_error_for_sequence_containing_non_strings" time="0.002" /><testcase classname="tests.test_cleanroom_hidden_8a785f.TestDiffArgv" name="test_header_uses_fixed_dummy_timestamp" time="0.023"><failure message="AssertionError: assert '--- old\t1970-01-01 00:00:00' in ''">self = &lt;test_cleanroom_hidden_8a785f.TestDiffArgv object at 0x0000023368045BB0&gt;
+
+    def test_header_uses_fixed_dummy_timestamp(self) -&gt; None:
+        """R4: Unified diff header contains the fixed timestamp '1970-01-01 00:00:00'.
+    
+        How: Check the header lines for the exact timestamp string.
+        Why: Confirms the timestamp is static and not the current time.
+        """
+        result = diff_argv([], [])
+&gt;       assert "--- old\t1970-01-01 00:00:00" in result
+E       AssertionError: assert '--- old\t1970-01-01 00:00:00' in ''
+
+tests\test_cleanroom_hidden_8a785f.py:104: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_8a785f.TestDiffArgv" name="test_type_error_for_non_sequence_new_argument" time="0.002" /><testcase classname="tests.test_cleanroom_hidden_8a785f.TestDiffArgv" name="test_different_sequences_show_changes_with_context" time="0.016"><failure message="AssertionError: assert '--- old\t197...quiet+new.txt' == '--- old\t197...t\n+new.txt\n'&#10;  &#10;  Skipping 66 identical leading characters in diff, use -v to show&#10;  #x1B[0m#x1B[90m #x1B[39;49;00m ,3 @@#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+  cmd---verbose-old.txt+--quiet+new.txt#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[91m-  cmd#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[91m- --- verbose#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[91m- +++ quiet#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[91m- -old.txt#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;[+1 more line; full report in element text]">self = &lt;test_cleanroom_hidden_8a785f.TestDiffArgv object at 0x00000188C7B533E0&gt;
+
+    def test_different_sequences_show_changes_with_context(self) -&gt; None:
+        """R1/R2/R4: Changes are shown with context lines and correct hunk header.
+    
+        How: Diff two lists with substitutions and verify the unified diff output.
+        Why: Confirms arguments are treated as atomic lines and the diff format
+        matches the specification exactly.
+        """
+        result = diff_argv(
+            ["cmd", "--verbose", "old.txt"], ["cmd", "--quiet", "new.txt"]
+        )
+        expected = (
+            "--- old\t1970-01-01 00:00:00\n"
+            "+++ new\t1970-01-01 00:00:00\n"
+            "@@ -1,3 +1,3 @@\n"
+            " cmd\n"
+            "--- verbose\n"
+            "+++ quiet\n"
+            "-old.txt\n"
+            "+new.txt\n"
+        )
+&gt;       assert result == expected
+E       AssertionError: assert '--- old\t197...quiet+new.txt' == '--- old\t197...t\n+new.txt\n'
+E         
+E         Skipping 66 identical leading characters in diff, use -v to show
+E         #x1B[0m#x1B[90m #x1B[39;49;00m ,3 @@#x1B[90m#x1B[39;49;00m
+E         #x1B[92m+  cmd---verbose-old.txt+--quiet+new.txt#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[91m-  cmd#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[91m- --- verbose#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[91m- +++ quiet#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[91m- -old.txt#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[91m- +new.txt#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_8a785f.py:48: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_8a785f.TestDiffArgv" name="test_output_is_deterministic_across_runs" time="0.004" /><testcase classname="tests.test_cleanroom_hidden_8a785f.TestDiffArgv" name="test_context_parameter_controls_context_lines" time="0.009"><failure message="AssertionError: assert '--- old\t197... @@\n b-c+x d' == '--- old\t197...n-c\n+x\n d\n'&#10;  &#10;  Skipping 64 identical leading characters in diff, use -v to show&#10;  #x1B[0m#x1B[90m #x1B[39;49;00m +2,3 @@#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+  b-c+x d#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[91m-  b#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[91m- -c#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[91m- +x#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[91m-  d#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_8a785f.TestDiffArgv object at 0x0000016154023050&gt;
+
+    def test_context_parameter_controls_context_lines(self) -&gt; None:
+        """R1: The context keyword argument controls lines of context shown.
+    
+        How: Diff with context=1 and verify only one context line appears.
+        Why: Ensures the context parameter is respected and not hardcoded.
+        """
+        result = diff_argv(
+            ["a", "b", "c", "d", "e"], ["a", "b", "x", "d", "e"], context=1
+        )
+        expected = (
+            "--- old\t1970-01-01 00:00:00\n"
+            "+++ new\t1970-01-01 00:00:00\n"
+            "@@ -2,3 +2,3 @@\n"
+            " b\n"
+            "-c\n"
+            "+x\n"
+            " d\n"
+        )
+&gt;       assert result == expected
+E       AssertionError: assert '--- old\t197... @@\n b-c+x d' == '--- old\t197...n-c\n+x\n d\n'
+E         
+E         Skipping 64 identical leading characters in diff, use -v to show
+E         #x1B[0m#x1B[90m #x1B[39;49;00m +2,3 @@#x1B[90m#x1B[39;49;00m
+E         #x1B[92m+  b-c+x d#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[91m-  b#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[91m- -c#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[91m- +x#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[91m-  d#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_8a785f.py:68: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_8a785f.TestDiffArgv" name="test_arguments_treated_as_atomic_lines_no_splitting" time="0.016"><failure message="AssertionError: assert 1 == 2&#10; +  where 1 = len([' cmd-arg with spaces+other arg'])">self = &lt;test_cleanroom_hidden_8a785f.TestDiffArgv object at 0x00000151A3FE4530&gt;
+
+    def test_arguments_treated_as_atomic_lines_no_splitting(self) -&gt; None:
+        """R2: Each argument is a single diff line; embedded spaces are not split.
+    
+        How: Diff arguments containing spaces and verify they appear as single lines.
+        Why: Guarantees the function does not split arguments on whitespace.
+        """
+        result = diff_argv(["cmd", "arg with spaces"], ["cmd", "other arg"])
+        assert "arg with spaces" in result
+        assert "other arg" in result
+        # Each argument appears on its own line (prefixed by space/-/+)
+        lines = result.splitlines()
+        arg_lines = [ln for ln in lines if ln.startswith((" ", "-", "+")) and "arg" in ln]
+&gt;       assert len(arg_lines) == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = len([' cmd-arg with spaces+other arg'])
+
+tests\test_cleanroom_hidden_8a785f.py:82: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_8a785f.TestDiffArgv" name="test_identical_sequences_return_empty_diff_with_header" time="0.003"><failure message="AssertionError: assert '' == '--- old\t197...-flag\n arg\n'&#10;  &#10;  #x1B[0m#x1B[91m- --- old&#09;1970-01-01 00:00:00#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[91m- +++ new&#09;1970-01-01 00:00:00#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[91m- @@ -1,3 +1,3 @@#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[91m-  cmd#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[91m-  --flag#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[91m-  arg#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_8a785f.TestDiffArgv object at 0x00000188C7584F50&gt;
+
+    def test_identical_sequences_return_empty_diff_with_header(self) -&gt; None:
+        """R1/R4: Identical inputs yield a unified diff header with no changes.
+    
+        How: Call diff_argv with two equal lists and assert the exact header format.
+        Why: Verifies the function returns a proper unified diff structure even when
+        there are no differences, including the fixed timestamp.
+        """
+        result = diff_argv(["cmd", "--flag", "arg"], ["cmd", "--flag", "arg"])
+        expected = (
+            "--- old\t1970-01-01 00:00:00\n"
+            "+++ new\t1970-01-01 00:00:00\n"
+            "@@ -1,3 +1,3 @@\n"
+            " cmd\n"
+            " --flag\n"
+            " arg\n"
+        )
+&gt;       assert result == expected
+E       AssertionError: assert '' == '--- old\t197...-flag\n arg\n'
+E         
+E         #x1B[0m#x1B[91m- --- old	1970-01-01 00:00:00#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[91m- +++ new	1970-01-01 00:00:00#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[91m- @@ -1,3 +1,3 @@#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[91m-  cmd#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[91m-  --flag#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[91m-  arg#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_8a785f.py:26: AssertionError</failure></testcase></testsuite></testsuites>

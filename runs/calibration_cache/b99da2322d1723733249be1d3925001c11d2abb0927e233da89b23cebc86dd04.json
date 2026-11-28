@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 30,
+ "text": "## Feature\nA deterministic JSON serializer for Click parameter mappings that produces sorted, stable output.\n\n## Requirements\nR1. Accept a mapping of parameter names to values and return a JSON string with keys sorted alphabetically.\nR2. Convert non-JSON-serializable values (e.g., pathlib.Path, click.File) to their string representations.\nR3. Produce byte-identical output for identical inputs across all Python runs.\n\n## Interface\ntarget_file: src/click/param_serializer.py\ndef serialize_params(params: dict[str, t.Any], *, sort_keys: bool = True, separators: tuple[str, str] = (\",\", \":\")) -> str\n\n## Examples\n>>> serialize_params({\"b\": 2, \"a\": 1})\n'{\"a\":1,\"b\":2}'\n>>> serialize_params({\"name\": \"test\", \"count\": 3, \"verbose\": False})\n'{\"count\":3,\"name\":\"test\",\"verbose\":false}'\n>>> from pathlib import Path\n>>> serialize_params({\"path\": Path(\"/tmp/file\"), \"flag\": True})\n'{\"flag\":true,\"path\":\"/tmp/file\"}'\n>>> serialize_params({\"items\": [\"z\", \"a\", \"m\"], \"key\": \"value\"})\n'{\"items\":[\"z\",\"a\",\"m\"],\"key\":\"value\"}'\n>>> serialize_params({})\n'{}'\n\n## Out of scope\nNo support for custom type adapters, streaming serialization, or preserving non-dict mapping types.",
+ "prompt_tokens": 3099,
+ "completion_tokens": 2717
+}

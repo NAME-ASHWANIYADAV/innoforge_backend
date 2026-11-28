@@ -1,0 +1,27 @@
+
+==================================== ERRORS ====================================
+_______________ ERROR collecting test_cleanroom_hidden_66ad93.py _______________
+ImportError while importing test module '/tests/tests/test_cleanroom_hidden_66ad93.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/tests/test_cleanroom_hidden_66ad93.py:3: in <module>
+    from click.validation import validate_choice
+E   ModuleNotFoundError: No module named 'click.validation'
+=========================== short test summary info ============================
+ERROR ../tests/tests/test_cleanroom_hidden_66ad93.py
+1 error in 0.06s
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_66ad93.py::TestValidateChoice::test_case_insensitive_match_preserves_mixed_case_choices
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_66ad93.py::TestValidateChoice::test_case_insensitive_match_returns_canonical_choice
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_66ad93.py::TestValidateChoice::test_case_sensitive_rejects_different_case
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_66ad93.py::TestValidateChoice::test_error_message_formats_choices_as_comma_separated_single_quoted
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_66ad93.py::TestValidateChoice::test_exact_match_returns_value_unchanged
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_66ad93.py::TestValidateChoice::test_invalid_value_raises_valueerror_with_formatted_message
+

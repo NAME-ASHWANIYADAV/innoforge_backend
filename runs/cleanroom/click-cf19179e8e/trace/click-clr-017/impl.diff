@@ -1,0 +1,53 @@
+--- /dev/null
++++ b/src/click/masking.py
+@@ -0,0 +1,50 @@
++from __future__ import annotations
++import collections.abc as cabc
++import typing as t
++
++
++def redact_mapping(
++    data: cabc.Mapping[str, t.Any],
++    *,
++    sensitive_keys: cabc.Sequence[str] = (
++        "password",
++        "token",
++        "secret",
++        "api_key",
++        "apikey",
++        "auth",
++        "credential",
++        "key",
++        "private",
++    ),
++    mask: str = "***",
++    case_sensitive: bool = False,
++) -> dict[str, t.Any]:
++    if case_sensitive:
++        sensitive_set = set(sensitive_keys)
++    else:
++        sensitive_set = {k.lower() for k in sensitive_keys}
++
++    def is_sensitive(key: str) -> bool:
++        if case_sensitive:
++            return key in sensitive_set
++        return key.lower() in sensitive_set
++
++    def process_value(value: t.Any) -> t.Any:
++        if isinstance(value, cabc.Mapping):
++            return process_mapping(value)
++        elif isinstance(value, (list, tuple)):
++            processed = [process_value(item) for item in value]
++            return type(value)(processed)
++        return value
++
++    def process_mapping(mapping: cabc.Mapping[str, t.Any]) -> dict[str, t.Any]:
++        result: dict[str, t.Any] = {}
++        for key, value in mapping.items():
++            if is_sensitive(key):
++                result[key] = mask
++            else:
++                result[key] = process_value(value)
++        return result
++
++    return process_mapping(data)

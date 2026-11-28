@@ -1,0 +1,32 @@
+from __future__ import annotations
+import collections.abc as cabc
+
+
+def redact(text: str, patterns: cabc.Sequence[str], *, mask: str = "***") -> str:
+    """Return a copy of *text* with each occurrence of any pattern replaced by *mask*.
+
+    Patterns are processed in the order given. For each pattern, all non-overlapping
+    occurrences are redacted in the portion of the string starting after the end of
+    the last match of the previous pattern (or from the beginning for the first pattern).
+    This ensures earlier patterns take precedence and matches never overlap.
+    """
+    if not text or not patterns:
+        return text
+
+    parts: list[str] = []
+    copy_from = 0
+    search_start = 0
+
+    for pat in patterns:
+        if not pat:
+            continue
+        pos = text.find(pat, search_start)
+        while pos != -1:
+            parts.append(text[copy_from:pos])
+            parts.append(mask)
+            copy_from = pos + len(pat)
+            search_start = pos + len(pat)
+            pos = text.find(pat, pos + len(pat))
+
+    parts.append(text[copy_from:])
+    return "".join(parts)

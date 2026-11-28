@@ -1,0 +1,35 @@
+{
+ "block": {
+  "mutants": 2,
+  "nonequiv": 2,
+  "denominator_method": "executable",
+  "killed": 1,
+  "rate": 0.5,
+  "rescues": 0
+ },
+ "survivors": [
+  "m001-const_bool:serialize_params"
+ ],
+ "per_mutant": [
+  {
+   "id": "m000-const_bool",
+   "fn": "serialize_params",
+   "op": "const_bool",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_4274d2.py::TestSerializeParams::test_deterministic_output_across_runs",
+    "tests/test_cleanroom_hidden_4274d2.py::TestSerializeParams::test_keys_sorted_alphabetically",
+    "tests/test_cleanroom_hidden_4274d2.py::TestSerializeParams::test_supports_standard_json_types"
+   ]
+  },
+  {
+   "id": "m001-const_bool",
+   "fn": "serialize_params",
+   "op": "const_bool",
+   "compiled": true,
+   "killed": false,
+   "killers": []
+  }
+ ]
+}

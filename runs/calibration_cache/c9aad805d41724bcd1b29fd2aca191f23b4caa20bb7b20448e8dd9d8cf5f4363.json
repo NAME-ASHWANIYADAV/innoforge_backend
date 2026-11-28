@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 1,
+ "text": "```diff\n--- a/duration.py\n+++ b/duration.py\n@@ -1,3 +1,25 @@\n+import re\n+\n+\n+def parse_duration(value: str) -> float:\n+    \"\"\"\n+    Parse a duration string into total seconds (float).\n+\n+    Supported units:\n+        s - seconds\n+        m - minutes\n+        h - hours\n+        d - days\n+        w - weeks\n+\n+    Examples:\n+        \"1h30m\" -> 5400.0\n+        \"1.5h\" -> 5400.0\n+        \"30m 45s\" -> 1845.0\n+    \"\"\"\n+    if not value:\n+        raise ValueError(\"Empty duration string\")\n+\n+    # Pattern to match number followed by unit (case-insensitive)\n+    pattern = re.compile(r'(\\d+(?:\\.\\d+)?)\\s*([smhdw])', re.IGNORECASE)\n+    matches = pattern.findall(value)\n+\n+    if not matches:\n+        raise ValueError(f\"Invalid duration format: {value}\")\n+\n+    # Check that the entire string was consumed (allowing whitespace)\n+    consumed = ''.join(f'{num}{unit}' for num, unit in matches)\n+    if re.sub(r'\\s+', '', value) != consumed:\n+        raise ValueError(f\"Invalid duration format: {value}\")\n+\n+    unit_to_seconds = {\n+        's': 1,\n+        'm': 60,\n+        'h': 3600,\n+        'd': 86400,\n+        'w': 604800,\n+    }\n+\n+    total = 0.0\n+    for num_str, unit in matches:\n+        num = float(num_str)\n+        unit_lower = unit.lower()\n+        total += num * unit_to_seconds[unit_lower]\n+\n+    return total\n```",
+ "prompt_tokens": 84,
+ "completion_tokens": 2270
+}

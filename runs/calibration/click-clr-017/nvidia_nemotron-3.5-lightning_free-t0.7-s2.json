@@ -1,0 +1,15 @@
+{
+ "task_id": "click-clr-017",
+ "model": "nvidia/nemotron-3.5-lightning:free",
+ "temperature": 0.7,
+ "sample_idx": 2,
+ "status": "apply_failed",
+ "prompt_sha256": "ee750d1a272bc01c8859b1a6eaf3abf39169ebbc91f2c929885136965c8c2ea0",
+ "completion_sha256": "dc171ea660af894035be8a9eb0bb7da423e910f8862f3b39a77eb05ec78556e1",
+ "completion_cached": false,
+ "f2p_passed": 0,
+ "f2p_total": 8,
+ "p2p_clean": false,
+ "tamper_stripped": [],
+ "completion_text": "```diff\n--- a/redact_mapping.py\n+++ b/redact_mapping.py\n@@ -1,10 +1,14 @@\n-def redact_mapping(\n-    data: cabc.Mapping[str, t.Any],\n-    *,\n-    sensitive_keys: cabc.Sequence[str] = (\"password\", \"token\", \"secret\", \"api_key\", \"apikey\", \"auth\", \"credential\", \"key\", \"private\"),\n-    mask: str = \"***\",\n-    case_sensitive: bool = False,\n-) -> dict[str, t.Any]:\n-    raise NotImplementedError\n+def redact_mapping(\n+    data: cabc.Mapping[str, t.Any],\n+    *,\n+    sensitive_keys: cabc.Sequence[str] = (\"password\", \"token\", \"secret\", \"api_key\", \"apikey\", \"auth\", \"credential\", \"key\", \"private\"),\n+    mask: str = \"***\",\n+    case_sensitive: bool = False,\n+) -> dict[str, t.Any]:\n+    result = {}\n+    for key, value in data.items():\n+        is_sensitive = key in sensitive_keys\n+        if not case_sensitive and isinstance(key, str):\n+            is_sensitive = any(key.lower() == sk.lower() for sk in sensitive_keys)\n+        if is_sensitive:\n+            result[key] = mask\n+        else:\n+            result[key] = value\n+    return result\n```"
+}

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="5" time="3.162" timestamp="2026-11-28T00:02:58.294950+00:00" hostname="USER"><testcase classname="tests.test_cleanroom_hidden_577d1d.TestSlugifyCommand" name="test_r3_truncates_at_hyphen_boundary_max_length" time="0.002"><failure message="AssertionError: assert None == ('a' * 50)">self = &lt;test_cleanroom_hidden_577d1d.TestSlugifyCommand object at 0x000002871C5491F0&gt;
+
+    def test_r3_truncates_at_hyphen_boundary_max_length(self):
+        """
+        What: R3 - Output length respects max_length (default 200) by truncating at a hyphen boundary.
+        How: Use a long repeating string with custom max_length; verify exact truncated length and boundary.
+        Why: Prevents mid-word cuts and enforces the hard length limit.
+        """
+        long_input = "a" * 250
+        result = slugify_command(long_input, max_length=50)
+&gt;       assert result == "a" * 50
+E       AssertionError: assert None == ('a' * 50)
+
+tests\test_cleanroom_hidden_577d1d.py:54: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_577d1d.TestSlugifyCommand" name="test_r4_semantic_equivalence_string_vs_argv" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_577d1d.TestSlugifyCommand" name="test_r3_strips_leading_trailing_hyphens" time="0.001"><failure message="AssertionError: assert None == 'leading-trailing'&#10; +  where None = slugify_command('  leading/trailing  ')">self = &lt;test_cleanroom_hidden_577d1d.TestSlugifyCommand object at 0x00000102968794F0&gt;
+
+    def test_r3_strips_leading_trailing_hyphens(self):
+        """
+        What: R3 - Leading and trailing hyphens are stripped from the result.
+        How: Provide inputs that would generate leading/trailing hyphens; assert stripped output.
+        Why: Guarantees clean slug boundaries without manual trimming.
+        """
+&gt;       assert slugify_command("  leading/trailing  ") == "leading-trailing"
+E       AssertionError: assert None == 'leading-trailing'
+E        +  where None = slugify_command('  leading/trailing  ')
+
+tests\test_cleanroom_hidden_577d1d.py:42: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_577d1d.TestSlugifyCommand" name="test_r1_accepts_string_or_sequence_returns_safe_chars" time="0.002"><failure message="assert None == 'git-commit-m-hello-world'&#10; +  where None = slugify_command(&quot;git commit -m 'hello world'&quot;)">self = &lt;test_cleanroom_hidden_577d1d.TestSlugifyCommand object at 0x000001CC4AA19BE0&gt;
+
+    def test_r1_accepts_string_or_sequence_returns_safe_chars(self):
+        """
+        What: R1 - Function accepts both string and sequence inputs, returns only ASCII letters, digits, hyphens, underscores.
+        How: Call with string and list forms of the same command; verify output charset and example pins.
+        Why: Validates the primary input contract and allowed output character set per spec.
+        """
+        # String input example
+&gt;       assert slugify_command("git commit -m 'hello world'") == "git-commit-m-hello-world"
+E       assert None == 'git-commit-m-hello-world'
+E        +  where None = slugify_command("git commit -m 'hello world'")
+
+tests\test_cleanroom_hidden_577d1d.py:15: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_577d1d.TestSlugifyCommand" name="test_r2_replaces_non_safe_chars_collapses_hyphens" time="0.002"><failure message="AssertionError: assert None == 'upper-lower-123'&#10; +  where None = slugify_command('UPPER lower 123 !@#$%^&amp;*()')">self = &lt;test_cleanroom_hidden_577d1d.TestSlugifyCommand object at 0x00000231486297C0&gt;
+
+    def test_r2_replaces_non_safe_chars_collapses_hyphens(self):
+        """
+        What: R2 - All non-safe chars (whitespace, punctuation, unicode, path separators) become single hyphen; consecutive hyphens collapse.
+        How: Feed strings with varied unsafe characters; assert exact example outputs.
+        Why: Ensures deterministic replacement and collapsing behavior per spec.
+        """
+        # Whitespace and punctuation
+&gt;       assert slugify_command("UPPER lower 123 !@#$%^&amp;*()") == "upper-lower-123"
+E       AssertionError: assert None == 'upper-lower-123'
+E        +  where None = slugify_command('UPPER lower 123 !@#$%^&amp;*()')
+
+tests\test_cleanroom_hidden_577d1d.py:30: AssertionError</failure></testcase></testsuite></testsuites>

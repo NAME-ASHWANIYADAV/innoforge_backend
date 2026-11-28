@@ -1,0 +1,15 @@
+{
+ "task_id": "click-clr-005",
+ "model": "nvidia/nemotron-3.5-lightning:free",
+ "temperature": 0.7,
+ "sample_idx": 0,
+ "status": "apply_failed",
+ "prompt_sha256": "0e2272b784b4a74ecfc97f3c9a7c85880785102e2b2c1c704452ada075cbffc9",
+ "completion_sha256": "cb458fa9f345ca767e9e2afd42ff217865bd76fddb75d3d6182e768fb3ec4900",
+ "completion_cached": true,
+ "f2p_passed": 0,
+ "f2p_total": 9,
+ "p2p_clean": false,
+ "tamper_stripped": [],
+ "completion_text": "```diff\n--- a/redact.py\n+++ b/redact.py\n@@ -1,4 +1,4 @@\n-def redact(text: str, patterns: cabc.Sequence[str], *, mask: str = \"***\") -> str:\n-    raise NotImplementedError\n+def redact(text: str, patterns: cabc.Sequence[str], *, mask: str = \"***\") -> str:\n+    for pattern in patterns:\n+        text = text.replace(pattern, mask)\n+    return text\n```"
+}

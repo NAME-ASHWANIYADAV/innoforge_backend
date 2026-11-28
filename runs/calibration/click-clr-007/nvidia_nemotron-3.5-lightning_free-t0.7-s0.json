@@ -1,0 +1,15 @@
+{
+ "task_id": "click-clr-007",
+ "model": "nvidia/nemotron-3.5-lightning:free",
+ "temperature": 0.7,
+ "sample_idx": 0,
+ "status": "apply_failed",
+ "prompt_sha256": "3384670ea7a60e0e3d515ade5324a42e94f0bffbf5de7a4eed207f9491bde1f3",
+ "completion_sha256": "ccb9b57b12dee2e797f02fe3d30fa203f67bdb0bff098b5e4db192585c12cf1a",
+ "completion_cached": false,
+ "f2p_passed": 0,
+ "f2p_total": 8,
+ "p2p_clean": false,
+ "tamper_stripped": [],
+ "completion_text": "```diff\n--- a/command.py\n+++ b/command.py\n@@ -1,5 +1,5 @@\n from typing import Sequence\n import shlex\n \n-\n- def quote_command(argv: cabc.Sequence[str]) -> str:\n-     raise NotImplementedError\n+ def quote_command(argv: cabc.Sequence[str]) -> str:\n+     return ' '.join(shlex.quote(arg) for arg in argv)\n```"
+}

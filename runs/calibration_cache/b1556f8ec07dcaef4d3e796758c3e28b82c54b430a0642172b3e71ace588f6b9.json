@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 1,
+ "text": "## Problem\nThe `serialize_params` function converts a mapping of parameters into a canonical string representation. The output must be deterministic, use alphabetical key ordering, and support all standard JSON-serializable value types. Invalid values that cannot be serialized must cause an explicit error.\n\n## Requirements\nR1. Calling the function multiple times with identical input produces exactly the same output string.\nR2. An empty mapping returns the string representation of an empty JSON object.\nR3. Keys in the output appear in ascending alphabetical order.\nR4. Providing a value that cannot be serialized to JSON raises a TypeError.\nR5. All standard JSON types (strings, numbers, booleans, null, arrays, objects) are correctly serialized.\n\n## Interface\n- `def serialize_params(params: cabc.Mapping[str, t.Any]) -> str` (in `cleanroom/serialization.py`)\n\n## Out of scope\nCustom serialization hooks, non-string keys, or streaming output are not supported.\n\n```json\n{\n  \"R1\": [\"tests/test_cleanroom_hidden_4274d2.py::TestSerializeParams::test_deterministic_output_across_runs\"],\n  \"R2\": [\"tests/test_cleanroom_hidden_4274d2.py::TestSerializeParams::test_empty_mapping_returns_empty_object\"],\n  \"R3\": [\"tests/test_cleanroom_hidden_4274d2.py::TestSerializeParams::test_keys_sorted_alphabetically\"],\n  \"R4\": [\"tests/test_cleanroom_hidden_4274d2.py::TestSerializeParams::test_raises_typeerror_for_non_serializable_value\"],\n  \"R5\": [\"tests/test_cleanroom_hidden_4274d2.py::TestSerializeParams::test_supports_standard_json_types\"]\n}\n```",
+ "prompt_tokens": 423,
+ "completion_tokens": 1219
+}

@@ -1,0 +1,101 @@
+from __future__ import annotations
+
+import typing as t
+import collections.abc as cabc
+
+import click
+
+
+def validate_range(
+    value: t.Any,
+    min_value: t.Optional[t.SupportsRichComparison] = None,
+    max_value: t.Optional[t.SupportsRichComparison] = None,
+    min_open: bool = False,
+    max_open: bool = False,
+) -> t.Any:
+    """Validate that a numeric value falls within optional bounds."""
+    has_min = min_value is not None
+    has_max = max_value is not None
+
+    if has_min and has_max:
+        min_ok = value > min_value if min_open else value >= min_value
+        max_ok = value < max_value if max_open else value <= max_value
+
+        if not (min_ok and max_ok):
+            if min_open and max_open:
+                raise click.BadParameter(f"Value must be between {min_value} and {max_value} (exclusive).")
+            else:
+                raise click.BadParameter(f"Value must be between {min_value} and {max_value}.")
+    elif has_min:
+        if min_open:
+            if not (value > min_value):
+                raise click.BadParameter(f"Value must be > {min_value}")
+        else:
+            if not (value >= min_value):
+                raise click.BadParameter(f"Value must be >= {min_value}")
+    elif has_max:
+        if max_open:
+            if not (value < max_value):
+                raise click.BadParameter(f"Value must be < {max_value}")
+        else:
+            if not (value <= max_value):
+                raise click.BadParameter(f"Value must be <= {max_value}")
+
+    return value
+
+
+def validate_choice(
+    value: t.Any,
+    choices: cabc.Sequence[t.Any],
+    case_sensitive: bool = True,
+) -> t.Any:
+    """Validate that a value is one of the allowed choices."""
+    if case_sensitive:
+        if value not in choices:
+            _raise_invalid_choice(value, choices)
+    else:
+        # Case-insensitive comparison for strings
+        if isinstance(value, str):
+            lower_choices = [c.lower() if isinstance(c, str) else c for c in choices]
+            if value.lower() not in lower_choices:
+                _raise_invalid_choice(value, choices)
+        else:
+            if value not in choices:
+                _raise_invalid_choice(value, choices)
+
+    return value
+
+
+def _raise_invalid_choice(value: t.Any, choices: cabc.Sequence[t.Any]) -> t.NoReturn:
+    """Raise BadParameter with formatted choices list."""
+    formatted_choices = []
+    for choice in choices:
+        if isinstance(choice, str):
+            formatted_choices.append(f"'{choice}'")
+        else:
+            formatted_choices.append(str(choice))
+    choices_str = ", ".join(formatted_choices)
+    raise click.BadParameter(f"Invalid choice: {value}. Choose from {choices_str}.")
+
+
+def validate_length(
+    value: t.Any,
+    min_len: t.Optional[int] = None,
+    max_len: t.Optional[int] = None,
+) -> t.Any:
+    """Validate that a sequence/string length falls within optional bounds."""
+    length = len(value)
+    has_min = min_len is not None
+    has_max = max_len is not None
+
+    if has_min and has_max:
+        if not (min_len <= length <= max_len):
+            raise click.BadParameter(f"Length must be between {min_len} and {max_len}.")
+    elif has_min:
+        if not (length >= min_len):
+            raise click.BadParameter(f"Length must be >= {min_len}")
+    elif has_max:
+        if not (length <= max_len):
+            raise click.BadParameter(f"Length must be <= {max_len}")
+
+    return value

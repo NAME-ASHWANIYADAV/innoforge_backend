@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 4,
+ "text": "```python\n\"\"\"Parameter types for parsing key=value pairs.\"\"\"\n\nimport click\nfrom click import BadParameter\n\n\nclass KeyValueParamType(click.ParamType):\n    \"\"\"Parse comma-separated key=value pairs into a dictionary.\n\n    Supports multiple key=value pairs in a single string, separated by commas.\n    When allow_empty_value is True, keys without a value are allowed and stored as None.\n    \"\"\"\n\n    name = \"key_value\"\n\n    def __init__(self, *, allow_empty_value: bool = False, case_sensitive: bool = True) -> None:\n        self.allow_empty_value = allow_empty_value\n        self.case_sensitive = case_sensitive\n\n    def get_metavar(self, param: click.Parameter | None) -> str:\n        return \"KEY=VALUE[,KEY=VALUE...]\"\n\n    def convert(self, value: str, param: click.Parameter | None, ctx: click.Context | None) -> dict[str, str | None]:\n        result: dict[str, str | None] = {}\n\n        if not value:\n            return result\n\n        pairs = value.split(\",\")\n        for pair in pairs:\n            if \"=\" in pair:\n                key, val = pair.split(\"=\", 1)\n            elif self.allow_empty_value:\n                key = pair\n                val = None\n            else:\n                self.fail(f\"expected KEY=VALUE, got {pair!r}\", param, ctx)\n\n            if not key:\n                self.fail(f\"expected KEY=VALUE, got {pair!r}\", param, ctx)\n\n            if not self.case_sensitive:\n                key = key.lower()\n\n            result[key] = val\n\n        return result\n```",
+ "prompt_tokens": 688,
+ "completion_tokens": 9665
+}

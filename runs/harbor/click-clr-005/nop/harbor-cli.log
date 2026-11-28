@@ -1,0 +1,27 @@
+  1/1 Mean: 0.000 ---------------------------------------- 0:02:20 0:00:00
+adhoc � nop
++-----------------------------+
+| Trials | Exceptions |  Mean |
+|--------+------------+-------|
+|      1 |          0 | 0.000 |
++-----------------------------+
+
++----------------+
+| Reward | Count |
+|--------+-------|
+| 0.0    |     1 |
++----------------+
+
+Job Info
+Total runtime: 2m 21s
+Results written to 
+C:\Users\HP\OneDrive\Desktop\innodata\runs\harbor\click-clr-005\nop\2026-11-28_
+_13-51-56\result.json
+Inspect results by running `harbor view 
+C:\Users\HP\OneDrive\Desktop\innodata\runs\harbor\click-clr-005\nop`
+Share results by running `harbor upload 
+C:\Users\HP\OneDrive\Desktop\innodata\runs\harbor\click-clr-005\nop\2026-11-28_
+_13-51-56`
+
+
+--- stderr ---

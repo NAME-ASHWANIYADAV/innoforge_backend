@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 22,
+ "text": "from __future__ import annotations\nimport collections.abc as cabc\nimport re\n\n_SAFE_ARG_RE = re.compile(r'^[A-Za-z0-9@%+=:,./_-]+$')\n\ndef quote_command(argv: cabc.Sequence[str]) -> str:\n    def _quote(arg: str) -> str:\n        if _SAFE_ARG_RE.match(arg):\n            return arg\n        # Escape embedded single quotes: ' -> '\\''\n        escaped = arg.replace(\"'\", \"'\\\\''\")\n        return f\"'{escaped}'\"\n\n    return ' '.join(_quote(arg) for arg in argv)",
+ "prompt_tokens": 471,
+ "completion_tokens": 1166
+}

@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 28,
+ "text": "```python\nfrom __future__ import annotations\n\nimport difflib\nimport collections.abc as cabc\n\n\ndef diff_argv(old: cabc.Sequence[str], new: cabc.Sequence[str]) -> str:\n    \"\"\"Return a line-oriented diff of two argument vectors.\n\n    Unchanged lines are prefixed with two spaces, removed with '- ', added with '+ '.\n    \"\"\"\n    matcher = difflib.SequenceMatcher(None, old, new)\n    lines: list[str] = []\n    for tag, i1, i2, j1, j2 in matcher.get_opcodes():\n        if tag == \"equal\":\n            for item in old[i1:i2]:\n                lines.append(f\"  {item}\")\n        elif tag == \"delete\":\n            for item in old[i1:i2]:\n                lines.append(f\"- {item}\")\n        elif tag == \"insert\":\n            for item in new[j1:j2]:\n                lines.append(f\"+ {item}\")\n        elif tag == \"replace\":\n            for item in old[i1:i2]:\n                lines.append(f\"- {item}\")\n            for item in new[j1:j2]:\n                lines.append(f\"+ {item}\")\n    return \"\\n\".join(lines)\n```",
+ "prompt_tokens": 450,
+ "completion_tokens": 12001
+}

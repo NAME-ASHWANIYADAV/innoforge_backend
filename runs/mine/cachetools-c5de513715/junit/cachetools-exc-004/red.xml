@@ -1,0 +1,818 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="25" skipped="0" tests="29" time="6.703" timestamp="2026-11-26T13:41:25.829532+00:00" hostname="9399c9b3651b"><testcase classname="tests.test_lfu.LFUCacheTest" name="test_getsizeof_replace_shrink" time="0.046" /><testcase classname="tests.test_lfu.LFUCacheTest" name="test_lfu" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__">self = &lt;tests.test_lfu.LFUCacheTest testMethod=test_lfu&gt;
+
+    def test_lfu(self):
+        cache = LFUCache[int, int](maxsize=2)
+    
+        cache[1] = 1
+        cache[1]
+        cache[2] = 2
+&gt;       cache[3] = 3
+        ^^^^^^^^
+
+tests/test_lfu.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cachetools/__init__.py:263: in __setitem__
+    cache_setitem(self, key, value)
+src/cachetools/__init__.py:71: in __setitem__
+    self.popitem()
+src/cachetools/__init__.py:294: in popitem
+    del self[key]
+        ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = LFUCache({1: 1, 2: 2}, maxsize=2, currsize=2), key = 2
+cache_delitem = &lt;function Cache.__delitem__ at 0x7b32818b5bc0&gt;
+
+    def __delitem__(self, key, cache_delitem=Cache.__delitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: LFUCache.__delitem__")
+E       NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__
+
+src/cachetools/__init__.py:278: NotImplementedError</failure></testcase><testcase classname="tests.test_lfu.LFUCacheTest" name="test_popitem" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__">self = &lt;tests.test_lfu.LFUCacheTest testMethod=test_popitem&gt;
+
+    def test_popitem(self):
+        cache = self.Cache(maxsize=2)
+    
+        cache.update({1: 1, 2: 2})
+    
+&gt;       key, _ = cache.popitem()
+                 ^^^^^^^^^^^^^^^
+
+tests/__init__.py:186: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cachetools/__init__.py:294: in popitem
+    del self[key]
+        ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = LFUCache({1: 1, 2: 2}, maxsize=2, currsize=2), key = 1
+cache_delitem = &lt;function Cache.__delitem__ at 0x7b32818b5bc0&gt;
+
+    def __delitem__(self, key, cache_delitem=Cache.__delitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: LFUCache.__delitem__")
+E       NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__
+
+src/cachetools/__init__.py:278: NotImplementedError</failure></testcase><testcase classname="tests.test_lfu.LFUCacheTest" name="test_deepcopy_maxsize" time="0.002"><failure message="NotImplementedError: excised by GAUNTLET: LFUCache.__setstate__">self = &lt;tests.test_lfu.LFUCacheTest testMethod=test_deepcopy_maxsize&gt;
+
+    def test_deepcopy_maxsize(self):
+        import copy
+        import sys
+    
+        # test empty cache, single element, large cache (recursion limit)
+        for n in [0, 1, sys.getrecursionlimit() * 2]:
+            source = self.Cache(maxsize=n)
+            source.update((i, i) for i in range(n))
+&gt;           cache = copy.deepcopy(source)
+                    ^^^^^^^^^^^^^^^^^^^^^
+
+tests/__init__.py:649: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/copy.py:162: in deepcopy
+    y = _reconstruct(x, memo, *rv)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/copy.py:261: in _reconstruct
+    y.__setstate__(state)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'LFUCache' object has no attribute '_Cache__data'") raised in repr()] LFUCache object at 0x7b3282231fa0&gt;
+state = {'_Cache__data': {}, '_Cache__currsize': 0, '_Cache__maxsize': 0, '_LFUCache__root': &lt;cachetools.LFUCache._Link object at 0x7b328217b3c0&gt;, ...}
+
+    def __setstate__(self, state):
+&gt;       raise NotImplementedError("excised by GAUNTLET: LFUCache.__setstate__")
+E       NotImplementedError: excised by GAUNTLET: LFUCache.__setstate__
+
+src/cachetools/__init__.py:284: NotImplementedError</failure></testcase><testcase classname="tests.test_lfu.LFUCacheTest" name="test_lfu_tie" time="0.002"><failure message="NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__">self = &lt;tests.test_lfu.LFUCacheTest testMethod=test_lfu_tie&gt;
+
+    def test_lfu_tie(self):
+        cache = LFUCache[int, int](maxsize=3)
+    
+        cache[1] = 1
+        cache[2] = 2
+        cache[3] = 3
+    
+        cache[3]
+        cache[2]
+        cache[1]
+    
+        # do not use self.assertEqual(cache[1], 1) here, since that
+        # would mess up usage counts
+        self.assertEqual(len(cache), 3)
+        self.assertIn(1, cache)
+        self.assertIn(2, cache)
+        self.assertIn(3, cache)
+    
+&gt;       cache[4] = 4
+        ^^^^^^^^
+
+tests/test_lfu.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cachetools/__init__.py:263: in __setitem__
+    cache_setitem(self, key, value)
+src/cachetools/__init__.py:71: in __setitem__
+    self.popitem()
+src/cachetools/__init__.py:294: in popitem
+    del self[key]
+        ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = LFUCache({1: 1, 2: 2, 3: 3}, maxsize=3, currsize=3), key = 3
+cache_delitem = &lt;function Cache.__delitem__ at 0x7b32818b5bc0&gt;
+
+    def __delitem__(self, key, cache_delitem=Cache.__delitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: LFUCache.__delitem__")
+E       NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__
+
+src/cachetools/__init__.py:278: NotImplementedError</failure></testcase><testcase classname="tests.test_lfu.LFUCacheTest" name="test_delete" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__">self = &lt;tests.test_lfu.LFUCacheTest testMethod=test_delete&gt;
+
+    def test_delete(self):
+        cache = self.Cache(maxsize=2)
+    
+        cache.update({1: 1, 2: 2})
+        self.assertEqual(2, len(cache))
+        self.assertEqual(1, cache[1])
+        self.assertEqual(2, cache[2])
+    
+&gt;       del cache[2]
+            ^^^^^^^^
+
+tests/__init__.py:145: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = LFUCache({1: 1, 2: 2}, maxsize=2, currsize=2), key = 2
+cache_delitem = &lt;function Cache.__delitem__ at 0x7b32818b5bc0&gt;
+
+    def __delitem__(self, key, cache_delitem=Cache.__delitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: LFUCache.__delitem__")
+E       NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__
+
+src/cachetools/__init__.py:278: NotImplementedError</failure></testcase><testcase classname="tests.test_lfu.LFUCacheTest" name="test_getsizeof_replace_same_size" time="0.001" /><testcase classname="tests.test_lfu.LFUCacheTest" name="test_getsizeof_replace_grow" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__">self = &lt;tests.test_lfu.LFUCacheTest testMethod=test_getsizeof_replace_grow&gt;
+
+    def test_getsizeof_replace_grow(self):
+        cache = self.Cache(maxsize=10, getsizeof=lambda x: x)
+    
+        cache[3] = 3
+        cache[4] = 4
+        self.assertEqual(2, len(cache))
+        self.assertEqual(7, cache.currsize)
+    
+        # growing an existing entry must only reserve the additional size
+        cache[4] = 7
+        self.assertEqual(2, len(cache))
+        self.assertEqual(10, cache.currsize)
+        self.assertEqual(3, cache[3])
+        self.assertEqual(7, cache[4])
+    
+        # growing an existing entry may have to evict other entries
+&gt;       cache[4] = 9
+        ^^^^^^^^
+
+tests/__init__.py:360: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cachetools/__init__.py:263: in __setitem__
+    cache_setitem(self, key, value)
+src/cachetools/__init__.py:87: in __setitem__
+    self.popitem()
+src/cachetools/__init__.py:294: in popitem
+    del self[key]
+        ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = LFUCache({3: 3, 4: 7}, maxsize=10, currsize=10), key = 3
+cache_delitem = &lt;function Cache.__delitem__ at 0x7b32818b5bc0&gt;
+
+    def __delitem__(self, key, cache_delitem=Cache.__delitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: LFUCache.__delitem__")
+E       NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__
+
+src/cachetools/__init__.py:278: NotImplementedError</failure></testcase><testcase classname="tests.test_lfu.LFUCacheTest" name="test_lfu_copy_use_counts" time="0.533"><failure message="NotImplementedError: excised by GAUNTLET: LFUCache.__copy__">self = &lt;tests.test_lfu.LFUCacheTest testMethod=test_lfu_copy_use_counts&gt;
+
+    def test_lfu_copy_use_counts(self):
+        """Regression test for recursion errors from copying and
+        pickling LFUCache with many use counts."""
+        import copy
+        import pickle
+        import sys
+    
+        n = sys.getrecursionlimit()
+        source = LFUCache[int, int](maxsize=n + 1)
+        for key in range(n):
+            source[key] = key
+            for _ in range(key):
+                source[key]  # key ends up with use count key + 1
+        source[n] = n  # tied with key 0 at use count 1
+    
+        for cache in (
+&gt;           copy.copy(source),
+            ^^^^^^^^^^^^^^^^^
+            copy.deepcopy(source),
+            pickle.loads(pickle.dumps(source)),
+        ):
+
+tests/test_lfu.py:157: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/copy.py:79: in copy
+    return copier(x)
+           ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = LFUCache({0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, ...2: 992, 993: 993, 994: 994, 995: 995, 996: 996, 997: 997, 998: 998, 999: 999, 1000: 1000}, maxsize=1001, currsize=1001)
+
+    def __copy__(self):
+&gt;       raise NotImplementedError("excised by GAUNTLET: LFUCache.__copy__")
+E       NotImplementedError: excised by GAUNTLET: LFUCache.__copy__
+
+src/cachetools/__init__.py:281: NotImplementedError</failure></testcase><testcase classname="tests.test_lfu.LFUCacheTest" name="test_copy_getsizeof" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: LFUCache.__copy__">self = &lt;tests.test_lfu.LFUCacheTest testMethod=test_copy_getsizeof&gt;
+
+    def test_copy_getsizeof(self):
+        import copy
+    
+        class GetSizeOf:
+            def __call__(self, value):
+                return value
+    
+        source = self.Cache(maxsize=3, getsizeof=GetSizeOf())
+        source.update({1: 1, 2: 2})
+    
+&gt;       cache = copy.copy(source)
+                ^^^^^^^^^^^^^^^^^
+
+tests/__init__.py:597: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/copy.py:79: in copy
+    return copier(x)
+           ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = LFUCache({1: 1, 2: 2}, maxsize=3, currsize=3)
+
+    def __copy__(self):
+&gt;       raise NotImplementedError("excised by GAUNTLET: LFUCache.__copy__")
+E       NotImplementedError: excised by GAUNTLET: LFUCache.__copy__
+
+src/cachetools/__init__.py:281: NotImplementedError</failure></testcase><testcase classname="tests.test_lfu.LFUCacheTest" name="test_lfu_tie_insert_only" time="0.002"><failure message="NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__">self = &lt;tests.test_lfu.LFUCacheTest testMethod=test_lfu_tie_insert_only&gt;
+
+    def test_lfu_tie_insert_only(self):
+        cache = LFUCache[int, int](maxsize=3)
+    
+        cache[1] = 1
+        cache[2] = 2
+        cache[3] = 3
+    
+        # items never retrieved are tied at use count 1, so they are
+        # evicted in insertion order; the set-based implementation
+        # used up to v7.2 only fails this from key 17 on
+        for key in range(4, 20):
+&gt;           cache[key] = key
+            ^^^^^^^^^^
+
+tests/test_lfu.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cachetools/__init__.py:263: in __setitem__
+    cache_setitem(self, key, value)
+src/cachetools/__init__.py:71: in __setitem__
+    self.popitem()
+src/cachetools/__init__.py:294: in popitem
+    del self[key]
+        ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = LFUCache({1: 1, 2: 2, 3: 3}, maxsize=3, currsize=3), key = 1
+cache_delitem = &lt;function Cache.__delitem__ at 0x7b32818b5bc0&gt;
+
+    def __delitem__(self, key, cache_delitem=Cache.__delitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: LFUCache.__delitem__")
+E       NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__
+
+src/cachetools/__init__.py:278: NotImplementedError</failure></testcase><testcase classname="tests.test_lfu.LFUCacheTest" name="test_copy_attributes" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: LFUCache.__copy__">self = &lt;tests.test_lfu.LFUCacheTest testMethod=test_copy_attributes&gt;
+
+    def test_copy_attributes(self):
+        import copy
+        import threading
+    
+        class Cache(self.Cache):
+            def __init__(self, maxsize, **kwargs):
+                super().__init__(maxsize, **kwargs)
+                self.lock = threading.Lock()  # cannot be deep-copied
+                self.stats = {"hits": 0}
+    
+        source = Cache(maxsize=2)
+        source.update({1: [1], 2: [2]})
+    
+&gt;       cache = copy.copy(source)
+                ^^^^^^^^^^^^^^^^^
+
+tests/__init__.py:569: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/copy.py:79: in copy
+    return copier(x)
+           ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Cache({1: [1], 2: [2]}, maxsize=2, currsize=2)
+
+    def __copy__(self):
+&gt;       raise NotImplementedError("excised by GAUNTLET: LFUCache.__copy__")
+E       NotImplementedError: excised by GAUNTLET: LFUCache.__copy__
+
+src/cachetools/__init__.py:281: NotImplementedError</failure></testcase><testcase classname="tests.test_lfu.LFUCacheTest" name="test_lfu_getsizeof" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__">self = &lt;tests.test_lfu.LFUCacheTest testMethod=test_lfu_getsizeof&gt;
+
+    def test_lfu_getsizeof(self):
+        cache = LFUCache[int, int](maxsize=3, getsizeof=lambda x: x)
+    
+        cache[1] = 1
+        cache[2] = 2
+    
+        self.assertEqual(len(cache), 2)
+        self.assertEqual(cache[1], 1)
+        self.assertEqual(cache[2], 2)
+    
+&gt;       cache[3] = 3
+        ^^^^^^^^
+
+tests/test_lfu.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cachetools/__init__.py:263: in __setitem__
+    cache_setitem(self, key, value)
+src/cachetools/__init__.py:83: in __setitem__
+    self.popitem()
+src/cachetools/__init__.py:294: in popitem
+    del self[key]
+        ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = LFUCache({1: 1, 2: 2}, maxsize=3, currsize=3), key = 1
+cache_delitem = &lt;function Cache.__delitem__ at 0x7b32818b5bc0&gt;
+
+    def __delitem__(self, key, cache_delitem=Cache.__delitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: LFUCache.__delitem__")
+E       NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__
+
+src/cachetools/__init__.py:278: NotImplementedError</failure></testcase><testcase classname="tests.test_lfu.LFUCacheTest" name="test_lfu_update_existing" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__">self = &lt;tests.test_lfu.LFUCacheTest testMethod=test_lfu_update_existing&gt;
+
+    def test_lfu_update_existing(self):
+        cache = LFUCache[int, int | str](maxsize=2)
+    
+        cache[1] = 1
+        cache[2] = 2
+        cache[1] = "updated"
+&gt;       cache[3] = 3
+        ^^^^^^^^
+
+tests/test_lfu.py:111: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cachetools/__init__.py:263: in __setitem__
+    cache_setitem(self, key, value)
+src/cachetools/__init__.py:71: in __setitem__
+    self.popitem()
+src/cachetools/__init__.py:294: in popitem
+    del self[key]
+        ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = LFUCache({1: 'updated', 2: 2}, maxsize=2, currsize=2), key = 2
+cache_delitem = &lt;function Cache.__delitem__ at 0x7b32818b5bc0&gt;
+
+    def __delitem__(self, key, cache_delitem=Cache.__delitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: LFUCache.__delitem__")
+E       NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__
+
+src/cachetools/__init__.py:278: NotImplementedError</failure></testcase><testcase classname="tests.test_lfu.LFUCacheTest" name="test_clear" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__">self = &lt;tests.test_lfu.LFUCacheTest testMethod=test_clear&gt;
+
+    def test_clear(self):
+        cache = self.Cache(maxsize=2)
+        cache.update({1: 1, 2: 2})
+    
+        self.assertEqual(2, len(cache))
+        self.assertEqual(2, cache.currsize)
+    
+        cache.clear()
+    
+        self.assertEqual(0, len(cache))
+        self.assertEqual(0, cache.currsize)
+        self.assertNotIn(1, cache)
+        self.assertNotIn(2, cache)
+    
+        # verify cache can be reused after clear
+        cache[3] = 3
+        cache[4] = 4
+        self.assertEqual(2, len(cache))
+        self.assertEqual(3, cache[3])
+        self.assertEqual(4, cache[4])
+    
+        # verify eviction still works after clear
+&gt;       cache[5] = 5
+        ^^^^^^^^
+
+tests/__init__.py:431: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cachetools/__init__.py:263: in __setitem__
+    cache_setitem(self, key, value)
+src/cachetools/__init__.py:71: in __setitem__
+    self.popitem()
+src/cachetools/__init__.py:294: in popitem
+    del self[key]
+        ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = LFUCache({3: 3, 4: 4}, maxsize=2, currsize=2), key = 3
+cache_delitem = &lt;function Cache.__delitem__ at 0x7b32818b5bc0&gt;
+
+    def __delitem__(self, key, cache_delitem=Cache.__delitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: LFUCache.__delitem__")
+E       NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__
+
+src/cachetools/__init__.py:278: NotImplementedError</failure></testcase><testcase classname="tests.test_lfu.LFUCacheTest" name="test_update" time="0.001" /><testcase classname="tests.test_lfu.LFUCacheTest" name="test_getsizeof_param" time="0.003"><failure message="NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__">self = &lt;tests.test_lfu.LFUCacheTest testMethod=test_getsizeof_param&gt;
+
+    def test_getsizeof_param(self):
+&gt;       self._test_getsizeof(self.Cache(maxsize=3, getsizeof=lambda x: x))
+
+tests/__init__.py:342: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/__init__.py:310: in _test_getsizeof
+    cache[1] = 2
+    ^^^^^^^^
+src/cachetools/__init__.py:263: in __setitem__
+    cache_setitem(self, key, value)
+src/cachetools/__init__.py:87: in __setitem__
+    self.popitem()
+src/cachetools/__init__.py:294: in popitem
+    del self[key]
+        ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = LFUCache({1: 1, 2: 2}, maxsize=3, currsize=3), key = 1
+cache_delitem = &lt;function Cache.__delitem__ at 0x7b32818b5bc0&gt;
+
+    def __delitem__(self, key, cache_delitem=Cache.__delitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: LFUCache.__delitem__")
+E       NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__
+
+src/cachetools/__init__.py:278: NotImplementedError</failure></testcase><testcase classname="tests.test_lfu.LFUCacheTest" name="test_lfu_clear" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__">self = &lt;tests.test_lfu.LFUCacheTest testMethod=test_lfu_clear&gt;
+
+    def test_lfu_clear(self):
+        cache = LFUCache[int, int](maxsize=2)
+    
+        cache[1] = 1
+        cache[1]  # increment frequency
+        cache[1]  # increment frequency again
+        cache[2] = 2
+    
+        cache.clear()
+    
+        self.assertEqual(0, len(cache))
+        self.assertEqual(0, cache.currsize)
+    
+        # verify LFU frequency tracking is reset after clear
+        cache[3] = 3
+        cache[4] = 4
+        cache[3]  # access 3 to increment frequency
+&gt;       cache[5] = 5  # should evict 4 (least frequently used)
+        ^^^^^^^^
+
+tests/test_lfu.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cachetools/__init__.py:263: in __setitem__
+    cache_setitem(self, key, value)
+src/cachetools/__init__.py:71: in __setitem__
+    self.popitem()
+src/cachetools/__init__.py:294: in popitem
+    del self[key]
+        ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = LFUCache({3: 3, 4: 4}, maxsize=2, currsize=2), key = 4
+cache_delitem = &lt;function Cache.__delitem__ at 0x7b32818b5bc0&gt;
+
+    def __delitem__(self, key, cache_delitem=Cache.__delitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: LFUCache.__delitem__")
+E       NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__
+
+src/cachetools/__init__.py:278: NotImplementedError</failure></testcase><testcase classname="tests.test_lfu.LFUCacheTest" name="test_missing" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__">self = DefaultCache({1: 1, 2: 2}, maxsize=2, currsize=2), key = 3
+
+    def __getitem__(self, key):
+        try:
+&gt;           return self.__data[key]
+                   ^^^^^^^^^^^^^^^^
+E           KeyError: 3
+
+src/cachetools/__init__.py:56: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = &lt;tests.test_lfu.LFUCacheTest testMethod=test_missing&gt;
+
+    def test_missing(self):
+        class DefaultCache(self.Cache):
+            def __missing__(self, key):
+                self[key] = key
+                return key
+    
+        cache = DefaultCache(maxsize=2)
+    
+        self.assertEqual(0, cache.currsize)
+        self.assertEqual(2, cache.maxsize)
+        self.assertEqual(0, len(cache))
+        self.assertEqual(1, cache[1])
+        self.assertEqual(2, cache[2])
+        self.assertEqual(2, len(cache))
+        self.assertTrue(1 in cache and 2 in cache)
+    
+&gt;       self.assertEqual(3, cache[3])
+                            ^^^^^^^^
+
+tests/__init__.py:221: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cachetools/__init__.py:257: in __getitem__
+    value = cache_getitem(self, key)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+src/cachetools/__init__.py:58: in __getitem__
+    return self.__missing__(key)
+           ^^^^^^^^^^^^^^^^^^^^^
+tests/__init__.py:208: in __missing__
+    self[key] = key
+    ^^^^^^^^^
+src/cachetools/__init__.py:263: in __setitem__
+    cache_setitem(self, key, value)
+src/cachetools/__init__.py:71: in __setitem__
+    self.popitem()
+src/cachetools/__init__.py:294: in popitem
+    del self[key]
+        ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = DefaultCache({1: 1, 2: 2}, maxsize=2, currsize=2), key = 1
+cache_delitem = &lt;function Cache.__delitem__ at 0x7b32818b5bc0&gt;
+
+    def __delitem__(self, key, cache_delitem=Cache.__delitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: LFUCache.__delitem__")
+E       NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__
+
+src/cachetools/__init__.py:278: NotImplementedError</failure></testcase><testcase classname="tests.test_lfu.LFUCacheTest" name="test_missing_getsizeof" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__">self = DefaultCache({1: 1}, maxsize=2, currsize=1), key = 2
+
+    def __getitem__(self, key):
+        try:
+&gt;           return self.__data[key]
+                   ^^^^^^^^^^^^^^^^
+E           KeyError: 2
+
+src/cachetools/__init__.py:56: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = &lt;tests.test_lfu.LFUCacheTest testMethod=test_missing_getsizeof&gt;
+
+    def test_missing_getsizeof(self):
+        class DefaultCache(self.Cache):
+            def __missing__(self, key):
+                try:
+                    self[key] = key
+                except ValueError:
+                    pass  # not stored
+                return key
+    
+        cache = DefaultCache(maxsize=2, getsizeof=lambda x: x)
+    
+        self.assertEqual(0, cache.currsize)
+        self.assertEqual(2, cache.maxsize)
+    
+        self.assertEqual(1, cache[1])
+        self.assertEqual(1, len(cache))
+        self.assertEqual(1, cache.currsize)
+        self.assertIn(1, cache)
+    
+&gt;       self.assertEqual(2, cache[2])
+                            ^^^^^^^^
+
+tests/__init__.py:283: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cachetools/__init__.py:257: in __getitem__
+    value = cache_getitem(self, key)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+src/cachetools/__init__.py:58: in __getitem__
+    return self.__missing__(key)
+           ^^^^^^^^^^^^^^^^^^^^^
+tests/__init__.py:268: in __missing__
+    self[key] = key
+    ^^^^^^^^^
+src/cachetools/__init__.py:263: in __setitem__
+    cache_setitem(self, key, value)
+src/cachetools/__init__.py:83: in __setitem__
+    self.popitem()
+src/cachetools/__init__.py:294: in popitem
+    del self[key]
+        ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = DefaultCache({1: 1}, maxsize=2, currsize=1), key = 1
+cache_delitem = &lt;function Cache.__delitem__ at 0x7b32818b5bc0&gt;
+
+    def __delitem__(self, key, cache_delitem=Cache.__delitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: LFUCache.__delitem__")
+E       NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__
+
+src/cachetools/__init__.py:278: NotImplementedError</failure></testcase><testcase classname="tests.test_lfu.LFUCacheTest" name="test_pickle" time="0.003"><failure message="NotImplementedError: excised by GAUNTLET: LFUCache.__setstate__">self = &lt;tests.test_lfu.LFUCacheTest testMethod=test_pickle&gt;
+
+    def test_pickle(self):
+        import pickle
+    
+        source = self.Cache(maxsize=2)
+        source.update({1: 1, 2: 2})
+    
+&gt;       cache = pickle.loads(pickle.dumps(source))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/__init__.py:478: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'LFUCache' object has no attribute '_Cache__data'") raised in repr()] LFUCache object at 0x7b32821d6360&gt;
+state = {'_Cache__data': {1: 1, 2: 2}, '_Cache__currsize': 2, '_Cache__maxsize': 2, '_LFUCache__root': &lt;cachetools.LFUCache._Link object at 0x7b3281461540&gt;, ...}
+
+    def __setstate__(self, state):
+&gt;       raise NotImplementedError("excised by GAUNTLET: LFUCache.__setstate__")
+E       NotImplementedError: excised by GAUNTLET: LFUCache.__setstate__
+
+src/cachetools/__init__.py:284: NotImplementedError</failure></testcase><testcase classname="tests.test_lfu.LFUCacheTest" name="test_pop" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__">self = &lt;tests.test_lfu.LFUCacheTest testMethod=test_pop&gt;
+
+    def test_pop(self):
+        cache = self.Cache(maxsize=2)
+    
+        cache.update({1: 1, 2: 2})
+&gt;       self.assertEqual(2, cache.pop(2))
+                            ^^^^^^^^^^^^
+
+tests/__init__.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cachetools/__init__.py:144: in pop
+    del self[key]
+        ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = LFUCache({1: 1, 2: 2}, maxsize=2, currsize=2), key = 2
+cache_delitem = &lt;function Cache.__delitem__ at 0x7b32818b5bc0&gt;
+
+    def __delitem__(self, key, cache_delitem=Cache.__delitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: LFUCache.__delitem__")
+E       NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__
+
+src/cachetools/__init__.py:278: NotImplementedError</failure></testcase><testcase classname="tests.test_lfu.LFUCacheTest" name="test_copy" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: LFUCache.__copy__">self = &lt;tests.test_lfu.LFUCacheTest testMethod=test_copy&gt;
+
+    def test_copy(self):
+        import copy
+    
+        source = self.Cache(maxsize=2)
+        source.update({1: 1, 2: 2})
+    
+&gt;       cache = copy.copy(source)
+                ^^^^^^^^^^^^^^^^^
+
+tests/__init__.py:520: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/copy.py:79: in copy
+    return copier(x)
+           ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = LFUCache({1: 1, 2: 2}, maxsize=2, currsize=2)
+
+    def __copy__(self):
+&gt;       raise NotImplementedError("excised by GAUNTLET: LFUCache.__copy__")
+E       NotImplementedError: excised by GAUNTLET: LFUCache.__copy__
+
+src/cachetools/__init__.py:281: NotImplementedError</failure></testcase><testcase classname="tests.test_lfu.LFUCacheTest" name="test_insert" time="0.004"><failure message="NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__">self = &lt;tests.test_lfu.LFUCacheTest testMethod=test_insert&gt;
+
+    def test_insert(self):
+        cache = self.Cache(maxsize=2)
+    
+        cache.update({1: 1, 2: 2})
+        self.assertEqual(2, len(cache))
+        self.assertEqual(1, cache[1])
+        self.assertEqual(2, cache[2])
+    
+&gt;       cache[3] = 3
+        ^^^^^^^^
+
+tests/__init__.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cachetools/__init__.py:263: in __setitem__
+    cache_setitem(self, key, value)
+src/cachetools/__init__.py:71: in __setitem__
+    self.popitem()
+src/cachetools/__init__.py:294: in popitem
+    del self[key]
+        ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = LFUCache({1: 1, 2: 2}, maxsize=2, currsize=2), key = 1
+cache_delitem = &lt;function Cache.__delitem__ at 0x7b32818b5bc0&gt;
+
+    def __delitem__(self, key, cache_delitem=Cache.__delitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: LFUCache.__delitem__")
+E       NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__
+
+src/cachetools/__init__.py:278: NotImplementedError</failure></testcase><testcase classname="tests.test_lfu.LFUCacheTest" name="test_copy_maxsize" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: LFUCache.__copy__">self = &lt;tests.test_lfu.LFUCacheTest testMethod=test_copy_maxsize&gt;
+
+    def test_copy_maxsize(self):
+        import copy
+        import sys
+    
+        # test empty cache, single element, large cache (recursion limit)
+        for n in [0, 1, sys.getrecursionlimit() * 2]:
+            source = self.Cache(maxsize=n)
+            source.update((i, i) for i in range(n))
+&gt;           cache = copy.copy(source)
+                    ^^^^^^^^^^^^^^^^^
+
+tests/__init__.py:552: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/copy.py:79: in copy
+    return copier(x)
+           ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = LFUCache({}, maxsize=0, currsize=0)
+
+    def __copy__(self):
+&gt;       raise NotImplementedError("excised by GAUNTLET: LFUCache.__copy__")
+E       NotImplementedError: excised by GAUNTLET: LFUCache.__copy__
+
+src/cachetools/__init__.py:281: NotImplementedError</failure></testcase><testcase classname="tests.test_lfu.LFUCacheTest" name="test_getsizeof_subclass" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__">self = &lt;tests.test_lfu.LFUCacheTest testMethod=test_getsizeof_subclass&gt;
+
+    def test_getsizeof_subclass(self):
+        class Cache(self.Cache):
+            @staticmethod
+            def getsizeof(value):
+                return value
+    
+&gt;       self._test_getsizeof(Cache(maxsize=3))
+
+tests/__init__.py:407: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/__init__.py:310: in _test_getsizeof
+    cache[1] = 2
+    ^^^^^^^^
+src/cachetools/__init__.py:263: in __setitem__
+    cache_setitem(self, key, value)
+src/cachetools/__init__.py:87: in __setitem__
+    self.popitem()
+src/cachetools/__init__.py:294: in popitem
+    del self[key]
+        ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Cache({1: 1, 2: 2}, maxsize=3, currsize=3), key = 1
+cache_delitem = &lt;function Cache.__delitem__ at 0x7b32818b5bc0&gt;
+
+    def __delitem__(self, key, cache_delitem=Cache.__delitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: LFUCache.__delitem__")
+E       NotImplementedError: excised by GAUNTLET: LFUCache.__delitem__
+
+src/cachetools/__init__.py:278: NotImplementedError</failure></testcase><testcase classname="tests.test_lfu.LFUCacheTest" name="test_deepcopy" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: LFUCache.__setstate__">self = &lt;tests.test_lfu.LFUCacheTest testMethod=test_deepcopy&gt;
+
+    def test_deepcopy(self):
+        import copy
+    
+        source = self.Cache(maxsize=2)
+        source.update({1: 1, 2: 2})
+    
+&gt;       cache = copy.deepcopy(source)
+                ^^^^^^^^^^^^^^^^^^^^^
+
+tests/__init__.py:617: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/copy.py:162: in deepcopy
+    y = _reconstruct(x, memo, *rv)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/copy.py:261: in _reconstruct
+    y.__setstate__(state)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'LFUCache' object has no attribute '_Cache__data'") raised in repr()] LFUCache object at 0x7b32819a8e00&gt;
+state = {'_Cache__data': {1: 1, 2: 2}, '_Cache__currsize': 2, '_Cache__maxsize': 2, '_LFUCache__root': &lt;cachetools.LFUCache._Link object at 0x7b32814e38c0&gt;, ...}
+
+    def __setstate__(self, state):
+&gt;       raise NotImplementedError("excised by GAUNTLET: LFUCache.__setstate__")
+E       NotImplementedError: excised by GAUNTLET: LFUCache.__setstate__
+
+src/cachetools/__init__.py:284: NotImplementedError</failure></testcase><testcase classname="tests.test_lfu.LFUCacheTest" name="test_pickle_maxsize" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: LFUCache.__setstate__">self = &lt;tests.test_lfu.LFUCacheTest testMethod=test_pickle_maxsize&gt;
+
+    def test_pickle_maxsize(self):
+        import pickle
+        import sys
+    
+        # test empty cache, single element, large cache (recursion limit)
+        for n in [0, 1, sys.getrecursionlimit() * 2]:
+            source = self.Cache(maxsize=n)
+            source.update((i, i) for i in range(n))
+&gt;           cache = pickle.loads(pickle.dumps(source))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/__init__.py:510: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'LFUCache' object has no attribute '_Cache__data'") raised in repr()] LFUCache object at 0x7b32819af680&gt;
+state = {'_Cache__data': {}, '_Cache__currsize': 0, '_Cache__maxsize': 0, '_LFUCache__root': &lt;cachetools.LFUCache._Link object at 0x7b32814df700&gt;, ...}
+
+    def __setstate__(self, state):
+&gt;       raise NotImplementedError("excised by GAUNTLET: LFUCache.__setstate__")
+E       NotImplementedError: excised by GAUNTLET: LFUCache.__setstate__
+
+src/cachetools/__init__.py:284: NotImplementedError</failure></testcase><testcase classname="tests.test_lfu.LFUCacheTest" name="test_iter_update" time="0.001" /></testsuite></testsuites>

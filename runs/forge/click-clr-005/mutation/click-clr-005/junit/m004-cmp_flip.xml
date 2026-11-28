@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="2" failures="5" skipped="0" tests="9" time="38.049" timestamp="2026-11-28T08:12:15.838496+00:00" hostname="USER"><testcase classname="tests.test_cleanroom_hidden_a16914.TestRedactBasicFunctionality" name="test_no_match_returns_original_text" time="0.000"><error message="failed on setup with &quot;worker 'gw3' crashed while running 'tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_no_match_returns_original_text'&quot;">worker 'gw3' crashed while running 'tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_no_match_returns_original_text'</error></testcase><testcase classname="tests.test_cleanroom_hidden_a16914.TestRedactConfigurableMask" name="test_function_is_pure_no_side_effects" time="0.002" /><testcase classname="tests.test_cleanroom_hidden_a16914.TestRedactOrderAndCaseSensitivity" name="test_earlier_pattern_takes_precedence_over_later" time="0.008"><failure message="AssertionError: assert 'overlap test' == 'overlap ***'&#10;  &#10;  #x1B[0m#x1B[91m- overlap ***#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ overlap test#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_a16914.TestRedactOrderAndCaseSensitivity object at 0x0000018B6058B350&gt;
+
+    def test_earlier_pattern_takes_precedence_over_later(self):
+        """What: Earlier pattern in sequence takes precedence when overlapping.
+        How: Call redact with overlapping patterns where first matches substring of second.
+        Why: Spec example 'overlap test' with ['test', 'overlap'] returns 'overlap ***'."""
+        result = redact("overlap test", ["test", "overlap"])
+&gt;       assert result == "overlap ***"
+E       AssertionError: assert 'overlap test' == 'overlap ***'
+E         
+E         #x1B[0m#x1B[91m- overlap ***#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[92m+ overlap test#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_a16914.py:46: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_a16914.TestRedactBasicFunctionality" name="test_multiple_patterns_each_replaced" time="0.009"><failure message="AssertionError: assert 'api_key=abc123&amp;token=xyz789' == 'api_key=***&amp;token=***'&#10;  &#10;  #x1B[0m#x1B[91m- api_key=***&amp;token=***#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ api_key=abc123&amp;token=xyz789#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_a16914.TestRedactBasicFunctionality object at 0x000001484CE09220&gt;
+
+    def test_multiple_patterns_each_replaced(self):
+        """What: Multiple distinct patterns each get redacted.
+        How: Call redact with text containing two different patterns.
+        Why: Spec shows each pattern replaced independently."""
+        result = redact("api_key=abc123&amp;token=xyz789", ["abc123", "xyz789"])
+&gt;       assert result == "api_key=***&amp;token=***"
+E       AssertionError: assert 'api_key=abc123&amp;token=xyz789' == 'api_key=***&amp;token=***'
+E         
+E         #x1B[0m#x1B[91m- api_key=***&amp;token=***#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[92m+ api_key=abc123&amp;token=xyz789#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_a16914.py:21: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_a16914.TestRedactBasicFunctionality" name="test_empty_text_returns_empty_string" time="0.002" /><testcase classname="tests.test_cleanroom_hidden_a16914.TestRedactConfigurableMask" name="test_custom_mask_token_used" time="0.008"><failure message="AssertionError: assert 'password=secret' == 'password=[REDACTED]'&#10;  &#10;  #x1B[0m#x1B[91m- password=[REDACTED]#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ password=secret#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_a16914.TestRedactConfigurableMask object at 0x0000029C88D4AE10&gt;
+
+    def test_custom_mask_token_used(self):
+        """What: Custom mask token replaces patterns when provided.
+        How: Call redact with mask='[REDACTED]' and verify replacement uses it.
+        Why: Spec example shows mask='[REDACTED]' produces that token."""
+        result = redact("password=secret", ["secret"], mask="[REDACTED]")
+&gt;       assert result == "password=[REDACTED]"
+E       AssertionError: assert 'password=secret' == 'password=[REDACTED]'
+E         
+E         #x1B[0m#x1B[91m- password=[REDACTED]#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[92m+ password=secret#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_a16914.py:71: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_a16914.TestRedactBasicFunctionality" name="test_single_pattern_replaces_all_occurrences" time="0.008"><failure message="AssertionError: assert 'password=sec...ssword=secret' == 'password=*** password=***'&#10;  &#10;  #x1B[0m#x1B[91m- password=*** password=***#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ password=secret password=secret#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_a16914.TestRedactBasicFunctionality object at 0x0000029BF651F140&gt;
+
+    def test_single_pattern_replaces_all_occurrences(self):
+        """What: Single pattern redacts all occurrences.
+        How: Call redact with text containing multiple instances of pattern.
+        Why: Spec requires each occurrence replaced by mask token."""
+        result = redact("password=secret password=secret", ["secret"])
+&gt;       assert result == "password=*** password=***"
+E       AssertionError: assert 'password=sec...ssword=secret' == 'password=*** password=***'
+E         
+E         #x1B[0m#x1B[91m- password=*** password=***#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[92m+ password=secret password=secret#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_a16914.py:14: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_a16914.TestRedactOrderAndCaseSensitivity" name="test_case_sensitive_matching" time="0.000"><error message="failed on setup with &quot;worker 'gw5' crashed while running 'tests/test_cleanroom_hidden_a16914.py::TestRedactOrderAndCaseSensitivity::test_case_sensitive_matching'&quot;">worker 'gw5' crashed while running 'tests/test_cleanroom_hidden_a16914.py::TestRedactOrderAndCaseSensitivity::test_case_sensitive_matching'</error></testcase><testcase classname="tests.test_cleanroom_hidden_a16914.TestRedactConfigurableMask" name="test_default_mask_is_three_asterisks" time="0.002"><failure message="AssertionError: assert 'secret value' == '*** value'&#10;  &#10;  #x1B[0m#x1B[91m- *** value#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ secret value#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_a16914.TestRedactConfigurableMask object at 0x0000029BF65AAB70&gt;
+
+    def test_default_mask_is_three_asterisks(self):
+        """What: Default mask token is '***'.
+        How: Call redact without mask argument and verify replacement uses '***'.
+        Why: Spec defines default mask as '***', shown in examples."""
+        result = redact("secret value", ["secret"])
+&gt;       assert result == "*** value"
+E       AssertionError: assert 'secret value' == '*** value'
+E         
+E         #x1B[0m#x1B[91m- *** value#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[92m+ secret value#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_a16914.py:64: AssertionError</failure></testcase></testsuite></testsuites>

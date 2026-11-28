@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 24,
+ "text": "## Feature\nTerminal table formatter for aligned column output with automatic width calculation\n\n## Requirements\nR1. Provide a `format_table(rows, headers=None, col_spacing=2, align=None)` function that returns a formatted multi-line string\nR2. Support per-column alignment (left, right, center) via `align` list matching column count\nR3. Handle wide characters (CJK, emoji) correctly using visual width calculation\nR4. Truncate cells exceeding terminal width with ellipsis when `max_width` is set\n\n## Interface\ntarget_file: src/click/_table.py\ndef format_table(rows: cabc.Iterable[cabc.Sequence[str]], headers: cabc.Sequence[str] | None = None, col_spacing: int = 2, align: cabc.Sequence[t.Literal[\"left\", \"right\", \"center\"]] | None = None, max_width: int | None = None) -> str\ndef _visible_width(text: str) -> int\ndef _truncate_visible(text: str, width: int) -> str\n\n## Out of scope\nNo interactive rendering, streaming, or ANSI styling \u2014 pure string formatting only",
+ "prompt_tokens": 2937,
+ "completion_tokens": 773
+}

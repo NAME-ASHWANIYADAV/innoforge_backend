@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 12,
+ "text": "## Feature\nTerminal spinner utility for indeterminate progress indication with customizable frames and message support.\n\n## Requirements\nR1. Provide a `Spinner` context manager that animates a spinning indicator in the terminal while a block executes.\nR2. Support custom frame sequences (default: Braille patterns) and configurable update interval.\nR3. Allow optional status message that updates dynamically alongside the spinner.\nR4. Cleanly handle terminal resize, non-TTY output (no animation), and context cancellation.\n\n## Interface\ntarget_file: src/click/spinner.py\ndef spinner(frames: cabc.Sequence[str] | None = None, interval: float = 0.1, message: str = \"\", stream: t.TextIO | None = None) -> AbstractContextManager[Spinner]:\nclass Spinner:\n    def __enter__(self) -> Spinner:\n    def __exit__(self, exc_type, exc_val, exc_tb) -> bool:\n    def update(self, message: str) -> None:\n    def stop(self, final_message: str = \"\") -> None:\n\n## Out of scope\nDeterminate progress bars (use click.ProgressBar), persistent spinners across multiple context blocks, or integration with click's echo styling beyond basic text output.",
+ "prompt_tokens": 2948,
+ "completion_tokens": 1069
+}

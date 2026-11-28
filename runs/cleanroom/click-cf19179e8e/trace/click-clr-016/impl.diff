@@ -1,0 +1,80 @@
+--- /dev/null
++++ b/src/click/markdown.py
+@@ -0,0 +1,77 @@
++from __future__ import annotations
++
++import click
++from click.core import Option, Parameter
++
++
++def render_options_markdown(
++    command: click.Command,
++    *,
++    heading_level: int = 2,
++    include_hidden: bool = False,
++) -> str:
++    """Render a Click command's options as a Markdown reference section."""
++    # Get all option parameters from the command
++    options = [param for param in command.params if isinstance(param, Option)]
++    
++    # Filter hidden options
++    if not include_hidden:
++        options = [opt for opt in options if not opt.hidden]
++    
++    # Sort deterministically by the first option name
++    options.sort(key=lambda opt: opt.opts[0] if opt.opts else opt.secondary_opts[0])
++    
++    lines: list[str] = []
++    
++    # Top-level heading
++    heading_prefix = "#" * heading_level
++    lines.append(f"{heading_prefix} Options")
++    lines.append("")
++    
++    sub_heading_prefix = "#" * (heading_level + 1)
++    
++    for option in options:
++        # Build option names display
++        all_names = list(option.opts) + list(option.secondary_opts)
++        names_display = " / ".join(f"`{name}`" for name in all_names)
++        
++        # Option heading
++        lines.append(f"{sub_heading_prefix} {names_display}")
++        lines.append("")
++        
++        # Help text
++        if option.help:
++            lines.append(option.help)
++            lines.append("")
++        
++        # Required status
++        if option.required:
++            lines.append("**Required:** Yes")
++            lines.append("")
++        
++        # Default value
++        if option.default is not None:
++            # Handle callable defaults
++            default_value = option.default() if callable(option.default) else option.default
++            # Format the default value for display
++            if isinstance(default_value, bool):
++                default_str = str(default_value)
++            elif isinstance(default_value, str):
++                default_str = default_value
++            else:
++                default_str = str(default_value)
++            lines.append(f"**Default:** `{default_str}`")
++            lines.append("")
++        
++        # Choices for Choice type
++        if isinstance(option.type, click.Choice):
++            choices = option.type.choices
++            choices_str = ", ".join(f"`{c}`" for c in choices)
++            lines.append(f"**Choices:** {choices_str}")
++            lines.append("")
++    
++    # Remove trailing empty lines
++    while lines and lines[-1] == "":
++        lines.pop()
++    
++    return "\n".join(lines) + "\n" if lines else ""

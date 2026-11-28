@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="7" skipped="0" tests="8" time="8.989" timestamp="2026-11-28T07:15:01.050470+00:00" hostname="USER"><testcase classname="tests.test_cleanroom_hidden_66abde.TestRedactMapping" name="test_custom_sensitive_keys_override_defaults" time="0.004"><failure message="AssertionError: assert 'cs' == '***'&#10;  &#10;  #x1B[0m#x1B[91m- ***#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ cs#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_66abde.TestRedactMapping object at 0x000001F6E3FBADB0&gt;
+
+    def test_custom_sensitive_keys_override_defaults(self):
+        """R2: Configurable sensitive_keys parameter replaces default patterns.
+    
+        What: Passing sensitive_keys uses only the provided patterns.
+        How: Provide a custom tuple and verify defaults are no longer matched.
+        Why: Ensures the parameter fully controls the pattern set.
+        """
+        data = {"password": "p", "custom_secret": "cs"}
+        result = redact_mapping(data, sensitive_keys=("custom_secret",))
+    
+        assert result["password"] == "p"
+&gt;       assert result["custom_secret"] == "***"
+E       AssertionError: assert 'cs' == '***'
+E         
+E         #x1B[0m#x1B[91m- ***#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[92m+ cs#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_66abde.py:68: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_66abde.TestRedactMapping" name="test_custom_mask_string_used_for_redaction" time="0.005"><failure message="AssertionError: assert 'secret' == '[REDACTED]'&#10;  &#10;  #x1B[0m#x1B[91m- [REDACTED]#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ secret#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_66abde.TestRedactMapping object at 0x000001CD3D2E9490&gt;
+
+    def test_custom_mask_string_used_for_redaction(self):
+        """R2: The mask parameter controls the replacement string.
+    
+        What: Custom mask value replaces sensitive values instead of default '***'.
+        How: Pass mask='[REDACTED]' and verify it appears in output.
+        Why: Allows callers to customize log output format.
+        """
+        data = {"password": "secret"}
+        result = redact_mapping(data, mask="[REDACTED]")
+    
+&gt;       assert result["password"] == "[REDACTED]"
+E       AssertionError: assert 'secret' == '[REDACTED]'
+E         
+E         #x1B[0m#x1B[91m- [REDACTED]#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[92m+ secret#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_66abde.py:146: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_66abde.TestRedactMapping" name="test_case_insensitive_matching_by_default" time="0.004"><failure message="AssertionError: assert 'p' == '***'&#10;  &#10;  #x1B[0m#x1B[91m- ***#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ p#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_66abde.TestRedactMapping object at 0x000001490585A840&gt;
+
+    def test_case_insensitive_matching_by_default(self):
+        """R3: Key matching is case-insensitive by default.
+    
+        What: Keys matching patterns in any case are redacted when case_sensitive=False.
+        How: Use varying case for default sensitive keys without enabling case_sensitive.
+        Why: Confirms the default behavior ignores case.
+        """
+        data = {"Password": "p", "TOKEN": "t", "Secret": "s", "Api_Key": "ak"}
+        result = redact_mapping(data)
+    
+&gt;       assert result["Password"] == "***"
+E       AssertionError: assert 'p' == '***'
+E         
+E         #x1B[0m#x1B[91m- ***#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[92m+ p#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_66abde.py:80: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_66abde.TestRedactMapping" name="test_case_sensitive_matching_when_enabled" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_66abde.TestRedactMapping" name="test_original_structure_preserved_and_input_immutable" time="0.003"><failure message="AssertionError: assert 'secret' == '***'&#10;  &#10;  #x1B[0m#x1B[91m- ***#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ secret#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_66abde.TestRedactMapping object at 0x00000275FF47A1E0&gt;
+
+    def test_original_structure_preserved_and_input_immutable(self):
+        """R4: Return a new data structure; preserve non-sensitive values exactly.
+    
+        What: Input is not mutated; output is a new dict with same structure and non-sensitive values.
+        How: Pass a dict, capture result, verify input unchanged and non-sensitive values identical.
+        Why: Guarantees safe logging without side effects on original data.
+        """
+        original = {"password": "secret", "username": "admin", "count": 42}
+        original_id = id(original)
+        result = redact_mapping(original)
+    
+        assert id(result) != original_id
+        assert original["password"] == "secret"
+&gt;       assert result["password"] == "***"
+E       AssertionError: assert 'secret' == '***'
+E         
+E         #x1B[0m#x1B[91m- ***#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[92m+ secret#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_66abde.py:112: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_66abde.TestRedactMapping" name="test_sequence_types_preserved_in_nested_structures" time="0.004"><failure message="AssertionError: assert 'a' == '***'&#10;  &#10;  #x1B[0m#x1B[91m- ***#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ a#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_66abde.TestRedactMapping object at 0x000001F7E9549E50&gt;
+
+    def test_sequence_types_preserved_in_nested_structures(self):
+        """R5: Lists and tuples are preserved as their original types when nested.
+    
+        What: Sequence containers (list, tuple) keep their type after redaction.
+        How: Nest mappings inside both list and tuple; check output types.
+        Why: Ensures structural fidelity for downstream consumers expecting specific types.
+        """
+        data = {
+            "list_items": [{"password": "a"}, {"token": "b"}],
+            "tuple_items": ({"secret": "x"}, {"api_key": "y"}),
+        }
+        result = redact_mapping(data)
+    
+        assert isinstance(result["list_items"], list)
+        assert isinstance(result["tuple_items"], tuple)
+&gt;       assert result["list_items"][0]["password"] == "***"
+E       AssertionError: assert 'a' == '***'
+E         
+E         #x1B[0m#x1B[91m- ***#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[92m+ a#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_66abde.py:131: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_66abde.TestRedactMapping" name="test_recursive_traversal_redacts_nested_sensitive_keys" time="0.003"><failure message="AssertionError: assert 'top' == '***'&#10;  &#10;  #x1B[0m#x1B[91m- ***#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ top#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_66abde.TestRedactMapping object at 0x000001CB8317A210&gt;
+
+    def test_recursive_traversal_redacts_nested_sensitive_keys(self):
+        """R1: Recursively traverse mappings and sequences, redacting matching keys.
+    
+        What: Nested mappings and sequences are traversed; sensitive keys at any depth are redacted.
+        How: Pass a deeply nested structure with sensitive keys at multiple levels.
+        Why: Ensures the function doesn't stop at the first level of nesting.
+        """
+        data = {
+            "password": "top",
+            "config": {
+                "api_key": "middle",
+                "servers": [
+                    {"token": "deep1"},
+                    {"secret": "deep2"},
+                ],
+            },
+        }
+        result = redact_mapping(data)
+    
+&gt;       assert result["password"] == "***"
+E       AssertionError: assert 'top' == '***'
+E         
+E         #x1B[0m#x1B[91m- ***#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[92m+ top#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_66abde.py:27: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_66abde.TestRedactMapping" name="test_default_sensitive_keys_redacted_without_configuration" time="0.003"><failure message="AssertionError: assert 'p' == '***'&#10;  &#10;  #x1B[0m#x1B[91m- ***#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ p#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_66abde.TestRedactMapping object at 0x0000024ED5CFA4E0&gt;
+
+    def test_default_sensitive_keys_redacted_without_configuration(self):
+        """R2: Sensible default sensitive key patterns are applied when not overridden.
+    
+        What: Default patterns (password, token, secret, api_key, etc.) redact matching keys.
+        How: Use keys from the default list without passing sensitive_keys.
+        Why: Verifies the built-in defaults work out of the box.
+        """
+        data = {
+            "password": "p",
+            "token": "t",
+            "secret": "s",
+            "api_key": "ak",
+            "apikey": "ak2",
+            "auth": "a",
+            "credential": "c",
+            "key": "k",
+            "private": "pr",
+            "public": "keep",
+        }
+        result = redact_mapping(data)
+    
+        for key in ("password", "token", "secret", "api_key", "apikey", "auth", "credential", "key", "private"):
+&gt;           assert result[key] == "***"
+E           AssertionError: assert 'p' == '***'
+E             
+E             #x1B[0m#x1B[91m- ***#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E             #x1B[92m+ p#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_66abde.py:54: AssertionError</failure></testcase></testsuite></testsuites>

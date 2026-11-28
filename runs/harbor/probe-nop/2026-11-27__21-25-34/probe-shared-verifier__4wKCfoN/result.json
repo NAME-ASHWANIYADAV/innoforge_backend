@@ -1,0 +1,104 @@
+{
+    "id": "65c039d8-f26f-4557-beca-e8d35d27bda0",
+    "task_name": "greenbyte/probe-shared-verifier",
+    "trial_name": "probe-shared-verifier__4wKCfoN",
+    "trial_uri": "file:///C:/Users/HP/OneDrive/Desktop/innodata/runs/harbor/probe-nop/2026-11-27__21-25-34/probe-shared-verifier__4wKCfoN",
+    "task_id": {
+        "path": "C:\\Users\\HP\\OneDrive\\Desktop\\innodata\\runs\\harbor\\probe\\probe-shared-verifier"
+    },
+    "source": null,
+    "task_checksum": "4726b1399b537a7000359cbc7d8fd0bfd8df310a1e226a34b37546b5d10195ae",
+    "config": {
+        "task": {
+            "path": "C:\\Users\\HP\\OneDrive\\Desktop\\innodata\\runs\\harbor\\probe\\probe-shared-verifier",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "probe-shared-verifier__4wKCfoN",
+        "trials_dir": "C:\\Users\\HP\\OneDrive\\Desktop\\innodata\\runs\\harbor\\probe-nop\\2026-11-27__21-25-34",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "nop",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": false,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "a7401857-29d6-4c84-896e-ed77a0bf0a5b",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "nop",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": null,
+    "verifier_result": null,
+    "verifier_environment_mode": "separate",
+    "exception_info": {
+        "exception_type": "RuntimeError",
+        "exception_message": "Docker compose command failed for environment probe-shared-verifier. Command: docker compose --project-name probe-shared-verifier__4wkcfon__env --project-directory C:\\Users\\HP\\OneDrive\\Desktop\\innodata\\runs\\harbor\\probe\\probe-shared-verifier\\environment -f C:\\Users\\HP\\AppData\\Local\\Temp\\tmpk_dt9_lp\\probe-shared-verifier__4wKCfoN__env-docker-compose-resources.json -f C:\\Users\\HP\\OneDrive\\Desktop\\innodata\\.venv-harbor\\Lib\\site-packages\\harbor\\environments\\docker\\docker-compose-build.yaml -f C:\\Users\\HP\\AppData\\Local\\Temp\\tmp036_qmic\\docker-compose-environment.json -f C:\\Users\\HP\\AppData\\Local\\Temp\\tmpyf0vjb6u\\docker-compose-mounts.json build. Return code: 1. Stdout: #1 [internal] load local bake definitions\n#1 reading from stdin 700B done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 783B 0.0s done\n#2 DONE 0.1s\n\n#3 [internal] load metadata for docker.io/library/python:3.12-slim\n#3 DONE 0.4s\n\n#4 [internal] load .dockerignore\n#4 transferring context: 2B done\n#4 DONE 0.0s\n\n#5 [1/5] FROM docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b\n#5 resolve docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b\n#5 resolve docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b 0.1s done\n#5 DONE 0.1s\n\n#6 [2/5] RUN apt-get update  && apt-get install -y --no-install-recommends git  && rm -rf /var/lib/apt/lists/*\n#6 CACHED\n\n#7 [3/5] RUN for i in 1 2 3; do       git clone https://github.com/tkem/cachetools /app && break;       rm -rf /app; sleep 10;     done  && cd /app  && git checkout c5de5137156b35af694764e5fdd43e42fd095d43\n#7 3.453 Cloning into '/app'...\n#7 6.616 fatal: unable to read tree (c5de5137156b35af694764e5fdd43e42fd095d43)\n#7 ERROR: process \"/bin/sh -c for i in 1 2 3; do       git clone https://github.com/tkem/cachetools /app && break;       rm -rf /app; sleep 10;     done  && cd /app  && git checkout c5de5137156b35af694764e5fdd43e42fd095d43\" did not complete successfully: exit code: 128\n------\n > [3/5] RUN for i in 1 2 3; do       git clone https://github.com/tkem/cachetools /app && break;       rm -rf /app; sleep 10;     done  && cd /app  && git checkout c5de5137156b35af694764e5fdd43e42fd095d43:\n3.453 Cloning into '/app'...\n6.616 fatal: unable to read tree (c5de5137156b35af694764e5fdd43e42fd095d43)\n------\nDockerfile:12\n\n--------------------\n\n  11 |     # grading rerun must not fail on a network hiccup.\n\n  12 | >>> RUN for i in 1 2 3; do \\\n\n  13 | >>>       git clone https://github.com/tkem/cachetools /app && break; \\\n\n  14 | >>>       rm -rf /app; sleep 10; \\\n\n  15 | >>>     done \\\n\n  16 | >>>  && cd /app \\\n\n  17 | >>>  && git checkout c5de5137156b35af694764e5fdd43e42fd095d43\n\n  18 |     \n\n--------------------\n\nfailed to solve: process \"/bin/sh -c for i in 1 2 3; do       git clone https://github.com/tkem/cachetools /app && break;       rm -rf /app; sleep 10;     done  && cd /app  && git checkout c5de5137156b35af694764e5fdd43e42fd095d43\" did not complete successfully: exit code: 128\n\n\n\nView build details: docker-desktop://dashboard/build/default/default/p0lkf3h5jv12z5f3b9749t8o4\n\n. Stderr: None. ",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\HP\\OneDrive\\Desktop\\innodata\\.venv-harbor\\Lib\\site-packages\\harbor\\trial\\trial.py\", line 606, in run\n    await self._prepare()\n  File \"C:\\Users\\HP\\OneDrive\\Desktop\\innodata\\.venv-harbor\\Lib\\site-packages\\harbor\\trial\\trial.py\", line 645, in _prepare\n    await self._setup_agent_environment()\n  File \"C:\\Users\\HP\\OneDrive\\Desktop\\innodata\\.venv-harbor\\Lib\\site-packages\\harbor\\trial\\trial.py\", line 1849, in _setup_agent_environment\n    await self._start_agent_environment()\n  File \"C:\\Users\\HP\\OneDrive\\Desktop\\innodata\\.venv-harbor\\Lib\\site-packages\\harbor\\trial\\trial.py\", line 1855, in _start_agent_environment\n    await asyncio.wait_for(\n  File \"C:\\Users\\HP\\AppData\\Roaming\\uv\\python\\cpython-3.12.9-windows-x86_64-none\\Lib\\asyncio\\tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"C:\\Users\\HP\\OneDrive\\Desktop\\innodata\\.venv-harbor\\Lib\\site-packages\\harbor\\environments\\docker\\docker.py\", line 1065, in start\n    await self._run_docker_compose_command([\"build\"])\n  File \"C:\\Users\\HP\\OneDrive\\Desktop\\innodata\\.venv-harbor\\Lib\\site-packages\\harbor\\environments\\docker\\docker.py\", line 765, in _run_docker_compose_command\n    raise RuntimeError(\nRuntimeError: Docker compose command failed for environment probe-shared-verifier. Command: docker compose --project-name probe-shared-verifier__4wkcfon__env --project-directory C:\\Users\\HP\\OneDrive\\Desktop\\innodata\\runs\\harbor\\probe\\probe-shared-verifier\\environment -f C:\\Users\\HP\\AppData\\Local\\Temp\\tmpk_dt9_lp\\probe-shared-verifier__4wKCfoN__env-docker-compose-resources.json -f C:\\Users\\HP\\OneDrive\\Desktop\\innodata\\.venv-harbor\\Lib\\site-packages\\harbor\\environments\\docker\\docker-compose-build.yaml -f C:\\Users\\HP\\AppData\\Local\\Temp\\tmp036_qmic\\docker-compose-environment.json -f C:\\Users\\HP\\AppData\\Local\\Temp\\tmpyf0vjb6u\\docker-compose-mounts.json build. Return code: 1. Stdout: #1 [internal] load local bake definitions\n#1 reading from stdin 700B done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 783B 0.0s done\n#2 DONE 0.1s\n\n#3 [internal] load metadata for docker.io/library/python:3.12-slim\n#3 DONE 0.4s\n\n#4 [internal] load .dockerignore\n#4 transferring context: 2B done\n#4 DONE 0.0s\n\n#5 [1/5] FROM docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b\n#5 resolve docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b\n#5 resolve docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b 0.1s done\n#5 DONE 0.1s\n\n#6 [2/5] RUN apt-get update  && apt-get install -y --no-install-recommends git  && rm -rf /var/lib/apt/lists/*\n#6 CACHED\n\n#7 [3/5] RUN for i in 1 2 3; do       git clone https://github.com/tkem/cachetools /app && break;       rm -rf /app; sleep 10;     done  && cd /app  && git checkout c5de5137156b35af694764e5fdd43e42fd095d43\n#7 3.453 Cloning into '/app'...\n#7 6.616 fatal: unable to read tree (c5de5137156b35af694764e5fdd43e42fd095d43)\n#7 ERROR: process \"/bin/sh -c for i in 1 2 3; do       git clone https://github.com/tkem/cachetools /app && break;       rm -rf /app; sleep 10;     done  && cd /app  && git checkout c5de5137156b35af694764e5fdd43e42fd095d43\" did not complete successfully: exit code: 128\n------\n > [3/5] RUN for i in 1 2 3; do       git clone https://github.com/tkem/cachetools /app && break;       rm -rf /app; sleep 10;     done  && cd /app  && git checkout c5de5137156b35af694764e5fdd43e42fd095d43:\n3.453 Cloning into '/app'...\n6.616 fatal: unable to read tree (c5de5137156b35af694764e5fdd43e42fd095d43)\n------\nDockerfile:12\n\n--------------------\n\n  11 |     # grading rerun must not fail on a network hiccup.\n\n  12 | >>> RUN for i in 1 2 3; do \\\n\n  13 | >>>       git clone https://github.com/tkem/cachetools /app && break; \\\n\n  14 | >>>       rm -rf /app; sleep 10; \\\n\n  15 | >>>     done \\\n\n  16 | >>>  && cd /app \\\n\n  17 | >>>  && git checkout c5de5137156b35af694764e5fdd43e42fd095d43\n\n  18 |     \n\n--------------------\n\nfailed to solve: process \"/bin/sh -c for i in 1 2 3; do       git clone https://github.com/tkem/cachetools /app && break;       rm -rf /app; sleep 10;     done  && cd /app  && git checkout c5de5137156b35af694764e5fdd43e42fd095d43\" did not complete successfully: exit code: 128\n\n\n\nView build details: docker-desktop://dashboard/build/default/default/p0lkf3h5jv12z5f3b9749t8o4\n\n. Stderr: None. \n",
+        "occurred_at": "2026-11-27T15:55:48.637739Z"
+    },
+    "started_at": "2026-11-27T15:55:36.916175Z",
+    "finished_at": "2026-11-27T15:55:51.804779Z",
+    "environment_setup": {
+        "started_at": "2026-11-27T15:55:37.270887Z",
+        "finished_at": "2026-11-27T15:55:48.634086Z"
+    },
+    "agent_setup": null,
+    "agent_execution": null,
+    "verifier": null,
+    "step_results": null
+}

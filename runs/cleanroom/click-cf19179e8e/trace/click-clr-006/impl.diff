@@ -1,0 +1,176 @@
+--- /dev/null
++++ b/src/click/envvar_mapping.py
+@@ -0,0 +1,173 @@
++from __future__ import annotations
++
++import re
++import typing as t
++
++
++def parse_declaration(decl: str, *, line: int = 1, column: int = 1) -> dict[str, t.Any]:
++    """Parse a single environment variable declaration.
++    
++    Args:
++        decl: The declaration string (e.g., "KEY=value" or "KEY=${VAR}")
++        line: Starting line number (1-based)
++        column: Starting column number (1-based)
++    
++    Returns:
++        Dict with keys: key, raw_value, references, errors
++    """
++    result: dict[str, t.Any] = {
++        "key": "",
++        "raw_value": "",
++        "references": [],
++        "errors": []
++    }
++    
++    # Find the first '=' to split key and value
++    eq_pos = decl.find("=")
++    if eq_pos == -1:
++        # No equals sign - treat entire string as key with empty value
++        key_part = decl
++        value_part = ""
++        value_start_col = column + len(decl)
++    else:
++        key_part = decl[:eq_pos]
++        value_part = decl[eq_pos + 1:]
++        value_start_col = column + eq_pos + 1
++    
++    result["key"] = key_part
++    result["raw_value"] = value_part
++    
++    # Validate key
++    key_errors = _validate_key(key_part, line, column)
++    result["errors"].extend(key_errors)
++    
++    # Parse value for references
++    refs, value_errors = _parse_references(value_part, line, value_start_col)
++    result["references"] = refs
++    result["errors"].extend(value_errors)
++    
++    return result
++
++
++def parse_declarations(text: str) -> list[dict[str, t.Any]]:
++    """Parse multiple declarations from a multi-line string.
++    
++    Args:
++        text: Multi-line string with one declaration per line
++    
++    Returns:
++        List of parsed declaration results with per-line error tracking
++    """
++    results = []
++    lines = text.splitlines()
++    
++    for line_num, line_text in enumerate(lines, start=1):
++        # Skip empty lines
++        if not line_text.strip():
++            continue
++        result = parse_declaration(line_text, line=line_num, column=1)
++        results.append(result)
++    
++    return results
++
++
++def _validate_key(key: str, line: int, column: int) -> list[dict[str, t.Any]]:
++    """Validate the key portion of a declaration."""
++    errors = []
++    
++    if not key:
++        errors.append({
++            "line": line,
++            "column": column,
++            "message": "empty key"
++        })
++        return errors
++    
++    # Check first character
++    first_char = key[0]
++    if not (first_char.isalpha() or first_char == "_"):
++        errors.append({
++            "line": line,
++            "column": column,
++            "message": "key must start with letter or underscore"
++        })
++        return errors
++    
++    # Check remaining characters
++    for i, char in enumerate(key):
++        if not (char.isalnum() or char == "_"):
++            errors.append({
++                "line": line,
++                "column": column + i,
++                "message": f"invalid character in key: '{char}'"
++            })
++    
++    return errors
++
++
++def _parse_references(value: str, line: int, start_column: int) -> tuple[list[str], list[dict[str, t.Any]]]:
++    """Parse variable references from a value string.
++    
++    Returns:
++        Tuple of (list of reference names, list of errors)
++    """
++    references = []
++    errors = []
++    
++    i = 0
++    while i < len(value):
++        # Look for ${ pattern
++        if value[i] == "$" and i + 1 < len(value) and value[i + 1] == "{":
++            ref_start = i
++            ref_start_col = start_column + i
++            i += 2  # Skip ${
++            
++            # Find closing }
++            brace_pos = value.find("}", i)
++            if brace_pos == -1:
++                errors.append({
++                    "line": line,
++                    "column": ref_start_col,
++                    "message": "unclosed variable reference"
++                })
++                break
++            
++            ref_name = value[i:brace_pos]
++            ref_end_col = start_column + brace_pos
++            
++            # Validate reference name
++            if not ref_name:
++                errors.append({
++                    "line": line,
++                    "column": ref_start_col,
++                    "message": "empty variable reference"
++                })
++            else:
++                # Check first character
++                first_char = ref_name[0]
++                if not (first_char.isalpha() or first_char == "_"):
++                    errors.append({
++                        "line": line,
++                        "column": ref_start_col + 2,  # Position of first char of ref name
++                        "message": "variable reference must start with letter or underscore"
++                    })
++                else:
++                    # Check remaining characters
++                    valid = True
++                    for j, char in enumerate(ref_name):
++                        if not (char.isalnum() or char == "_"):
++                            errors.append({
++                                "line": line,
++                                "column": ref_start_col + 2 + j,
++                                "message": f"invalid character in variable reference: '{char}'"
++                            })
++                            valid = False
++                            break
++                    if valid:
++                        references.append(ref_name)
++            
++            i = brace_pos + 1
++        else:
++            i += 1
++    
++    return references, errors

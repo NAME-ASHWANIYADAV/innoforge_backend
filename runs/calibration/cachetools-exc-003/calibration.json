@@ -1,0 +1,20 @@
+{
+  "per_model": {
+    "nvidia/nemotron-3.5-lightning:free": {
+      "passes": 0,
+      "n": 4,
+      "effective_n": 4
+    },
+    "nvidia/nemotron-3-ultra-550b-a55b:free": {
+      "passes": 0,
+      "n": 4,
+      "effective_n": 4
+    }
+  },
+  "band": "0-32%",
+  "path_recall": null,
+  "in_repo_recall": null,
+  "gold_similarity_max": null,
+  "three_solution_order": null,
+  "rollout_reviews": []
+}

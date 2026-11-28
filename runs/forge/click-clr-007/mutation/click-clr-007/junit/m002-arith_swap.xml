@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="8" time="5.950" timestamp="2026-11-28T06:51:59.366710+00:00" hostname="USER"><testcase classname="tests.test_cleanroom_hidden_464035.TestQuoteCommand" name="test_r2_empty_input_returns_empty_string" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_464035.TestQuoteCommand" name="test_r5_deterministic_pure_function" time="0.001"><failure message="TypeError: unsupported operand type(s) for -: 'str' and 'str'">self = &lt;test_cleanroom_hidden_464035.TestQuoteCommand object at 0x0000025B8D3D79B0&gt;
+
+    def test_r5_deterministic_pure_function(self):
+        """What: Identical inputs always produce byte-identical outputs.
+        How: Call quote_command twice with same input; assert results are identical.
+        Why: R5 requires determinism and purity.
+        """
+        argv = ["cmd", "arg with spaces", "another$arg", "'quotes'"]
+&gt;       out1 = quote_command(argv)
+               ^^^^^^^^^^^^^^^^^^^
+
+tests\test_cleanroom_hidden_464035.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\click\shelling.py:23: in quote_command
+    return ' '.join((_quote_arg(arg) for arg in argv))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\shelling.py:23: in &lt;genexpr&gt;
+    return ' '.join((_quote_arg(arg) for arg in argv))
+                     ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+arg = 'arg with spaces'
+
+    def _quote_arg(arg: str) -&gt; str:
+        if not arg:
+            return "''"
+        if _SIMPLE_PATTERN.match(arg):
+            return arg
+        escaped = arg.replace('\\', '\\\\').replace("'", "\\'").replace('$', '\\$').replace('`', '\\`')
+&gt;       return "'" + escaped - "'"
+               ^^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for -: 'str' and 'str'
+
+src\click\shelling.py:22: TypeError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_464035.TestQuoteCommand" name="test_r1_basic_quoting_and_simple_args_unquoted" time="0.001"><failure message="TypeError: unsupported operand type(s) for -: 'str' and 'str'">self = &lt;test_cleanroom_hidden_464035.TestQuoteCommand object at 0x00000170168D1040&gt;
+
+    def test_r1_basic_quoting_and_simple_args_unquoted(self):
+        """What: quote_command joins argv with spaces, quoting only when needed.
+        How: Call with a mix of simple and complex arguments; assert exact output.
+        Why: R1 requires proper POSIX quoting; R4 requires simple args stay unquoted.
+        """
+        assert quote_command(["echo", "hello"]) == "echo hello"
+&gt;       assert quote_command(["ls", "-la", "/path/with spaces"]) == "ls -la '/path/with spaces'"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_cleanroom_hidden_464035.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\click\shelling.py:23: in quote_command
+    return ' '.join((_quote_arg(arg) for arg in argv))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\shelling.py:23: in &lt;genexpr&gt;
+    return ' '.join((_quote_arg(arg) for arg in argv))
+                     ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+arg = '/path/with spaces'
+
+    def _quote_arg(arg: str) -&gt; str:
+        if not arg:
+            return "''"
+        if _SIMPLE_PATTERN.match(arg):
+            return arg
+        escaped = arg.replace('\\', '\\\\').replace("'", "\\'").replace('$', '\\$').replace('`', '\\`')
+&gt;       return "'" + escaped - "'"
+               ^^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for -: 'str' and 'str'
+
+src\click\shelling.py:22: TypeError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_464035.TestQuoteCommand" name="test_r3_glob_and_other_metacharacters_are_quoted" time="0.001"><failure message="TypeError: unsupported operand type(s) for -: 'str' and 'str'">self = &lt;test_cleanroom_hidden_464035.TestQuoteCommand object at 0x0000023FB60355E0&gt;
+
+    def test_r3_glob_and_other_metacharacters_are_quoted(self):
+        """What: Glob chars and other shell metacharacters trigger quoting.
+        How: Pass an arg with * ? [ ] { } ( ) | &amp; ; &lt; &gt;; assert single-quoted.
+        Why: R3 requires quoting for these characters.
+        """
+&gt;       assert quote_command(['special*?[]{}()|&amp;;&lt;&gt;']) == "'special*?[]{}()|&amp;;&lt;&gt;'"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_cleanroom_hidden_464035.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\click\shelling.py:23: in quote_command
+    return ' '.join((_quote_arg(arg) for arg in argv))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\shelling.py:23: in &lt;genexpr&gt;
+    return ' '.join((_quote_arg(arg) for arg in argv))
+                     ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+arg = 'special*?[]{}()|&amp;;&lt;&gt;'
+
+    def _quote_arg(arg: str) -&gt; str:
+        if not arg:
+            return "''"
+        if _SIMPLE_PATTERN.match(arg):
+            return arg
+        escaped = arg.replace('\\', '\\\\').replace("'", "\\'").replace('$', '\\$').replace('`', '\\`')
+&gt;       return "'" + escaped - "'"
+               ^^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for -: 'str' and 'str'
+
+src\click\shelling.py:22: TypeError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_464035.TestQuoteCommand" name="test_r3_backslash_dollar_backtick_are_escaped" time="0.001"><failure message="TypeError: unsupported operand type(s) for -: 'str' and 'str'">self = &lt;test_cleanroom_hidden_464035.TestQuoteCommand object at 0x0000021D0F5E5940&gt;
+
+    def test_r3_backslash_dollar_backtick_are_escaped(self):
+        """What: Backslashes, dollar signs, and backticks are escaped inside quotes.
+        How: Pass args containing each; assert they are escaped in output.
+        Why: R3 requires handling these shell metacharacters.
+        """
+        # Dollar sign -&gt; escaped as \$ inside single quotes
+&gt;       assert quote_command(['sh', '-c', 'echo $HOME']) == "sh -c 'echo \\$HOME'"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_cleanroom_hidden_464035.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\click\shelling.py:23: in quote_command
+    return ' '.join((_quote_arg(arg) for arg in argv))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\shelling.py:23: in &lt;genexpr&gt;
+    return ' '.join((_quote_arg(arg) for arg in argv))
+                     ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+arg = 'echo $HOME'
+
+    def _quote_arg(arg: str) -&gt; str:
+        if not arg:
+            return "''"
+        if _SIMPLE_PATTERN.match(arg):
+            return arg
+        escaped = arg.replace('\\', '\\\\').replace("'", "\\'").replace('$', '\\$').replace('`', '\\`')
+&gt;       return "'" + escaped - "'"
+               ^^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for -: 'str' and 'str'
+
+src\click\shelling.py:22: TypeError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_464035.TestQuoteCommand" name="test_r4_simple_chars_remain_unquoted" time="0.002" /><testcase classname="tests.test_cleanroom_hidden_464035.TestQuoteCommand" name="test_r3_single_and_double_quotes_are_handled" time="0.001"><failure message="TypeError: unsupported operand type(s) for -: 'str' and 'str'">self = &lt;test_cleanroom_hidden_464035.TestQuoteCommand object at 0x000001FB03005B50&gt;
+
+    def test_r3_single_and_double_quotes_are_handled(self):
+        """What: Arguments with single or double quotes are quoted and escaped.
+        How: Pass args containing each quote style; assert correct escaping.
+        Why: R3 requires handling both quote types.
+        """
+        # Double quotes inside -&gt; single-quoted, no escaping needed inside single quotes
+&gt;       assert quote_command(['cmd', 'arg with "double" quotes']) == 'cmd \'arg with "double" quotes\''
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_cleanroom_hidden_464035.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\click\shelling.py:23: in quote_command
+    return ' '.join((_quote_arg(arg) for arg in argv))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\shelling.py:23: in &lt;genexpr&gt;
+    return ' '.join((_quote_arg(arg) for arg in argv))
+                     ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+arg = 'arg with "double" quotes'
+
+    def _quote_arg(arg: str) -&gt; str:
+        if not arg:
+            return "''"
+        if _SIMPLE_PATTERN.match(arg):
+            return arg
+        escaped = arg.replace('\\', '\\\\').replace("'", "\\'").replace('$', '\\$').replace('`', '\\`')
+&gt;       return "'" + escaped - "'"
+               ^^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for -: 'str' and 'str'
+
+src\click\shelling.py:22: TypeError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_464035.TestQuoteCommand" name="test_r3_spaces_tabs_newlines_trigger_quoting" time="0.001"><failure message="TypeError: unsupported operand type(s) for -: 'str' and 'str'">self = &lt;test_cleanroom_hidden_464035.TestQuoteCommand object at 0x0000028DF6F65F70&gt;
+
+    def test_r3_spaces_tabs_newlines_trigger_quoting(self):
+        """What: Arguments containing spaces, tabs, or newlines are single-quoted.
+        How: Pass args with each whitespace type; assert they are quoted.
+        Why: R3 requires quoting for these characters.
+        """
+&gt;       assert quote_command(["echo", "hello world"]) == "echo 'hello world'"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_cleanroom_hidden_464035.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\click\shelling.py:23: in quote_command
+    return ' '.join((_quote_arg(arg) for arg in argv))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\shelling.py:23: in &lt;genexpr&gt;
+    return ' '.join((_quote_arg(arg) for arg in argv))
+                     ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+arg = 'hello world'
+
+    def _quote_arg(arg: str) -&gt; str:
+        if not arg:
+            return "''"
+        if _SIMPLE_PATTERN.match(arg):
+            return arg
+        escaped = arg.replace('\\', '\\\\').replace("'", "\\'").replace('$', '\\$').replace('`', '\\`')
+&gt;       return "'" + escaped - "'"
+               ^^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for -: 'str' and 'str'
+
+src\click\shelling.py:22: TypeError</failure></testcase></testsuite></testsuites>

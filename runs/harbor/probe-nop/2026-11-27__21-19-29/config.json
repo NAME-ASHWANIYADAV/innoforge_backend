@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-11-27__21-19-29",
+    "jobs_dir": "C:\\Users\\HP\\OneDrive\\Desktop\\innodata\\runs\\harbor\\probe-nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "C:\\Users\\HP\\OneDrive\\Desktop\\innodata\\runs\\harbor\\probe\\probe-shared-verifier"
+        }
+    ]
+}

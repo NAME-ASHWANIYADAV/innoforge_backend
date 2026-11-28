@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 40,
+ "text": "from __future__ import annotations\n\ndef parse_key_value_pairs(value: str, *, pair_sep: str = \",\", kv_sep: str = \"=\") -> dict[str, str]:\n    \"\"\"Parse a string of key=value pairs into a dictionary.\n\n    Args:\n        value: The input string containing key=value pairs.\n        pair_sep: Separator between pairs (default: \",\").\n        kv_sep: Separator between key and value (default: \"=\").\n\n    Returns:\n        Dictionary mapping keys to values.\n\n    Raises:\n        ValueError: If a pair is malformed (missing kv_sep).\n    \"\"\"\n    if not value:\n        return {}\n\n    result = {}\n    pairs = value.split(pair_sep)\n\n    for pair in pairs:\n        if not pair:\n            # Skip empty pairs (e.g., trailing separator)\n            continue\n\n        if kv_sep not in pair:\n            raise ValueError(f\"Malformed pair '{pair}': expected key{kv_sep}value format\")\n\n        key, val = pair.split(kv_sep, 1)\n        result[key] = val\n\n    return result",
+ "prompt_tokens": 561,
+ "completion_tokens": 1121
+}

@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="15" skipped="0" tests="15" time="0.720" timestamp="2026-11-27T16:02:02.556871+00:00" hostname="USER"><testcase classname="tests.test_func.LRUDecoratorTest" name="test_decorator_method" time="0.002"><failure message="NotImplementedError: excised by GAUNTLET: lru_cache">self = &lt;tests.test_func.LRUDecoratorTest testMethod=test_decorator_method&gt;
+
+    def test_decorator_method(self):
+        """Though it is not encouraged, like functools.lru_cache, the
+        cachetools.func decorators may be used on methods, too.
+    
+        """
+    
+&gt;       decorator = self.decorator(maxsize=2)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_func.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_func.py:14: in decorator
+    return self.DECORATOR(maxsize, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+maxsize = 2, typed = False
+
+    def lru_cache(maxsize=128, typed=False):
+&gt;       raise NotImplementedError("excised by GAUNTLET: lru_cache")
+E       NotImplementedError: excised by GAUNTLET: lru_cache
+
+src\cachetools\func.py:43: NotImplementedError</failure></testcase><testcase classname="tests.test_func.LRUDecoratorTest" name="test_decorator_needs_rlock" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: lru_cache">self = &lt;tests.test_func.LRUDecoratorTest testMethod=test_decorator_needs_rlock&gt;
+
+    def test_decorator_needs_rlock(self):
+        """This will deadlock on a cache that uses a regular lock.
+        https://github.com/python/cpython/blob/3.13/Lib/test/test_functools.py#L1791
+    
+        """
+    
+&gt;       cached = self.decorator(lambda n: n)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_func.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_func.py:14: in decorator
+    return self.DECORATOR(maxsize, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+maxsize = &lt;function DecoratorTestMixin.test_decorator_needs_rlock.&lt;locals&gt;.&lt;lambda&gt; at 0x0000022F0C934CC0&gt;
+typed = False
+
+    def lru_cache(maxsize=128, typed=False):
+&gt;       raise NotImplementedError("excised by GAUNTLET: lru_cache")
+E       NotImplementedError: excised by GAUNTLET: lru_cache
+
+src\cachetools\func.py:43: NotImplementedError</failure></testcase><testcase classname="tests.test_func.LRUDecoratorTest" name="test_stacked_decorators" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: lru_cache">self = &lt;tests.test_func.LRUDecoratorTest testMethod=test_stacked_decorators&gt;
+
+    def test_stacked_decorators(self):
+&gt;       inner_wrapper = self.decorator(maxsize=2)(lambda n: n)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_func.py:136: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_func.py:14: in decorator
+    return self.DECORATOR(maxsize, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+maxsize = 2, typed = False
+
+    def lru_cache(maxsize=128, typed=False):
+&gt;       raise NotImplementedError("excised by GAUNTLET: lru_cache")
+E       NotImplementedError: excised by GAUNTLET: lru_cache
+
+src\cachetools\func.py:43: NotImplementedError</failure></testcase><testcase classname="tests.test_func.LRUDecoratorTest" name="test_decorator_typed" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: lru_cache">self = &lt;tests.test_func.LRUDecoratorTest testMethod=test_decorator_typed&gt;
+
+    def test_decorator_typed(self):
+&gt;       cached = self.decorator(maxsize=2, typed=True)(lambda n: n)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_func.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_func.py:14: in decorator
+    return self.DECORATOR(maxsize, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+maxsize = 2, typed = True
+
+    def lru_cache(maxsize=128, typed=False):
+&gt;       raise NotImplementedError("excised by GAUNTLET: lru_cache")
+E       NotImplementedError: excised by GAUNTLET: lru_cache
+
+src\cachetools\func.py:43: NotImplementedError</failure></testcase><testcase classname="tests.test_func.FIFODecoratorTest" name="test_decorator_nocache" time="0.002"><failure message="NotImplementedError: excised by GAUNTLET: fifo_cache">self = &lt;tests.test_func.FIFODecoratorTest testMethod=test_decorator_nocache&gt;
+
+    def test_decorator_nocache(self):
+&gt;       cached = self.decorator(maxsize=0)(lambda n: n)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_func.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_func.py:14: in decorator
+    return self.DECORATOR(maxsize, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+maxsize = 0, typed = False
+
+    def fifo_cache(maxsize=128, typed=False):
+&gt;       raise NotImplementedError("excised by GAUNTLET: fifo_cache")
+E       NotImplementedError: excised by GAUNTLET: fifo_cache
+
+src\cachetools\func.py:35: NotImplementedError</failure></testcase><testcase classname="tests.test_func.FIFODecoratorTest" name="test_decorator_unbound" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: fifo_cache">self = &lt;tests.test_func.FIFODecoratorTest testMethod=test_decorator_unbound&gt;
+
+    def test_decorator_unbound(self):
+&gt;       cached = self.decorator(maxsize=None)(lambda n: n)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_func.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_func.py:14: in decorator
+    return self.DECORATOR(maxsize, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+maxsize = None, typed = False
+
+    def fifo_cache(maxsize=128, typed=False):
+&gt;       raise NotImplementedError("excised by GAUNTLET: fifo_cache")
+E       NotImplementedError: excised by GAUNTLET: fifo_cache
+
+src\cachetools\func.py:35: NotImplementedError</failure></testcase><testcase classname="tests.test_func.FIFODecoratorTest" name="test_method_typed" time="0.002"><failure message="NotImplementedError: excised by GAUNTLET: fifo_cache">self = &lt;tests.test_func.FIFODecoratorTest testMethod=test_method_typed&gt;
+
+    def test_method_typed(self):
+        """Type-checked by pyright via the stub __get__ overloads."""
+    
+&gt;       class Cached:
+
+tests\test_func.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_func.py:161: in Cached
+    @cachetools.func.fifo_cache(maxsize=2)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+maxsize = 2, typed = False
+
+    def fifo_cache(maxsize=128, typed=False):
+&gt;       raise NotImplementedError("excised by GAUNTLET: fifo_cache")
+E       NotImplementedError: excised by GAUNTLET: fifo_cache
+
+src\cachetools\func.py:35: NotImplementedError</failure></testcase><testcase classname="tests.test_func.RRDecoratorTest" name="test_decorator_unbound" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: rr_cache">self = &lt;tests.test_func.RRDecoratorTest testMethod=test_decorator_unbound&gt;
+
+    def test_decorator_unbound(self):
+&gt;       cached = self.decorator(maxsize=None)(lambda n: n)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_func.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_func.py:14: in decorator
+    return self.DECORATOR(maxsize, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+maxsize = None
+choice = &lt;bound method Random.choice of &lt;random.Random object at 0x0000022F0A288570&gt;&gt;
+typed = False
+
+    def rr_cache(maxsize=128, choice=random.choice, typed=False):
+&gt;       raise NotImplementedError("excised by GAUNTLET: rr_cache")
+E       NotImplementedError: excised by GAUNTLET: rr_cache
+
+src\cachetools\func.py:47: NotImplementedError</failure></testcase><testcase classname="tests.test_func.RRDecoratorTest" name="test_decorator_method" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: rr_cache">self = &lt;tests.test_func.RRDecoratorTest testMethod=test_decorator_method&gt;
+
+    def test_decorator_method(self):
+        """Though it is not encouraged, like functools.lru_cache, the
+        cachetools.func decorators may be used on methods, too.
+    
+        """
+    
+&gt;       decorator = self.decorator(maxsize=2)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_func.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_func.py:14: in decorator
+    return self.DECORATOR(maxsize, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+maxsize = 2
+choice = &lt;bound method Random.choice of &lt;random.Random object at 0x0000022F0A288570&gt;&gt;
+typed = False
+
+    def rr_cache(maxsize=128, choice=random.choice, typed=False):
+&gt;       raise NotImplementedError("excised by GAUNTLET: rr_cache")
+E       NotImplementedError: excised by GAUNTLET: rr_cache
+
+src\cachetools\func.py:47: NotImplementedError</failure></testcase><testcase classname="tests.test_func.RRDecoratorTest" name="test_decorator_user_function" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: rr_cache">self = &lt;tests.test_func.RRDecoratorTest testMethod=test_decorator_user_function&gt;
+
+    def test_decorator_user_function(self):
+&gt;       cached = self.decorator(lambda n: n)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_func.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_func.py:14: in decorator
+    return self.DECORATOR(maxsize, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+maxsize = &lt;function DecoratorTestMixin.test_decorator_user_function.&lt;locals&gt;.&lt;lambda&gt; at 0x0000022F0C935C60&gt;
+choice = &lt;bound method Random.choice of &lt;random.Random object at 0x0000022F0A288570&gt;&gt;
+typed = False
+
+    def rr_cache(maxsize=128, choice=random.choice, typed=False):
+&gt;       raise NotImplementedError("excised by GAUNTLET: rr_cache")
+E       NotImplementedError: excised by GAUNTLET: rr_cache
+
+src\cachetools\func.py:47: NotImplementedError</failure></testcase><testcase classname="tests.test_func.RRDecoratorTest" name="test_stacked_decorators" time="0.002"><failure message="NotImplementedError: excised by GAUNTLET: rr_cache">self = &lt;tests.test_func.RRDecoratorTest testMethod=test_stacked_decorators&gt;
+
+    def test_stacked_decorators(self):
+&gt;       inner_wrapper = self.decorator(maxsize=2)(lambda n: n)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_func.py:136: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_func.py:14: in decorator
+    return self.DECORATOR(maxsize, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+maxsize = 2
+choice = &lt;bound method Random.choice of &lt;random.Random object at 0x0000022F0A288570&gt;&gt;
+typed = False
+
+    def rr_cache(maxsize=128, choice=random.choice, typed=False):
+&gt;       raise NotImplementedError("excised by GAUNTLET: rr_cache")
+E       NotImplementedError: excised by GAUNTLET: rr_cache
+
+src\cachetools\func.py:47: NotImplementedError</failure></testcase><testcase classname="tests.test_func.RRDecoratorTest" name="test_decorator_needs_rlock" time="0.002"><failure message="NotImplementedError: excised by GAUNTLET: rr_cache">self = &lt;tests.test_func.RRDecoratorTest testMethod=test_decorator_needs_rlock&gt;
+
+    def test_decorator_needs_rlock(self):
+        """This will deadlock on a cache that uses a regular lock.
+        https://github.com/python/cpython/blob/3.13/Lib/test/test_functools.py#L1791
+    
+        """
+    
+&gt;       cached = self.decorator(lambda n: n)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_func.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_func.py:14: in decorator
+    return self.DECORATOR(maxsize, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+maxsize = &lt;function DecoratorTestMixin.test_decorator_needs_rlock.&lt;locals&gt;.&lt;lambda&gt; at 0x0000022F0C936160&gt;
+choice = &lt;bound method Random.choice of &lt;random.Random object at 0x0000022F0A288570&gt;&gt;
+typed = False
+
+    def rr_cache(maxsize=128, choice=random.choice, typed=False):
+&gt;       raise NotImplementedError("excised by GAUNTLET: rr_cache")
+E       NotImplementedError: excised by GAUNTLET: rr_cache
+
+src\cachetools\func.py:47: NotImplementedError</failure></testcase><testcase classname="tests.test_func.LFUDecoratorTest" name="test_decorator" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: lfu_cache">self = &lt;tests.test_func.LFUDecoratorTest testMethod=test_decorator&gt;
+
+    def test_decorator(self):
+&gt;       cached = self.decorator(maxsize=2)(lambda n: n)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_func.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_func.py:14: in decorator
+    return self.DECORATOR(maxsize, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+maxsize = 2, typed = False
+
+    def lfu_cache(maxsize=128, typed=False):
+&gt;       raise NotImplementedError("excised by GAUNTLET: lfu_cache")
+E       NotImplementedError: excised by GAUNTLET: lfu_cache
+
+src\cachetools\func.py:39: NotImplementedError</failure></testcase><testcase classname="tests.test_func.LFUDecoratorTest" name="test_decorator_clear" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: lfu_cache">self = &lt;tests.test_func.LFUDecoratorTest testMethod=test_decorator_clear&gt;
+
+    def test_decorator_clear(self):
+&gt;       cached = self.decorator(maxsize=2)(lambda n: n)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_func.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_func.py:14: in decorator
+    return self.DECORATOR(maxsize, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+maxsize = 2, typed = False
+
+    def lfu_cache(maxsize=128, typed=False):
+&gt;       raise NotImplementedError("excised by GAUNTLET: lfu_cache")
+E       NotImplementedError: excised by GAUNTLET: lfu_cache
+
+src\cachetools\func.py:39: NotImplementedError</failure></testcase><testcase classname="tests.test_func.LFUDecoratorTest" name="test_decorator_unbound" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: lfu_cache">self = &lt;tests.test_func.LFUDecoratorTest testMethod=test_decorator_unbound&gt;
+
+    def test_decorator_unbound(self):
+&gt;       cached = self.decorator(maxsize=None)(lambda n: n)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_func.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_func.py:14: in decorator
+    return self.DECORATOR(maxsize, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+maxsize = None, typed = False
+
+    def lfu_cache(maxsize=128, typed=False):
+&gt;       raise NotImplementedError("excised by GAUNTLET: lfu_cache")
+E       NotImplementedError: excised by GAUNTLET: lfu_cache
+
+src\cachetools\func.py:39: NotImplementedError</failure></testcase></testsuite></testsuites>

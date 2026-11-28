@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 7,
+ "text": "```python\nimport click\nfrom click.shell_completion import CompletionItem\nfrom typing import Any\n\n\nclass CommaSeparated(click.ParamType):\n    \"\"\"Parameter type for comma-separated values with optional per-element conversion.\"\"\"\n\n    name = \"comma_separated\"\n\n    def __init__(self, item_type: click.ParamType | None = None) -> None:\n        self.item_type = item_type\n\n    def convert(\n        self, value: str, param: click.Parameter | None, ctx: click.Context | None\n    ) -> list[Any]:\n        if not value:\n            return []\n\n        items = [item.strip() for item in value.split(\",\")]\n        items = [item for item in items if item]\n\n        if self.item_type is None:\n            return items\n\n        converted = []\n        for item in items:\n            try:\n                converted.append(self.item_type.convert(item, param, ctx))\n            except click.BadParameter as e:\n                raise click.BadParameter(\n                    f\"Invalid value '{item}' in comma-separated list: {e.message}\",\n                    param=param,\n                    ctx=ctx,\n                )\n        return converted\n\n    def shell_complete(\n        self, ctx: click.Context, param: click.Parameter, incomplete: str\n    ) -> list[CompletionItem]:\n        if self.item_type is None:\n            return []\n\n        if hasattr(self.item_type, \"shell_complete\"):\n            return self.item_type.shell_complete(ctx, param, incomplete)\n\n        return []\n```",
+ "prompt_tokens": 357,
+ "completion_tokens": 596
+}

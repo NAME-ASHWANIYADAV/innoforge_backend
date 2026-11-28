@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 25,
+ "text": "from __future__ import annotations\n\ndef resolve_command_prefix(prefix: str, commands: list[str]) -> str:\n    # R4: Exact match takes priority even if it's a prefix of other commands\n    if prefix in commands:\n        return prefix\n\n    # R5: Case-sensitive startswith matching\n    matches = [cmd for cmd in commands if cmd.startswith(prefix)]\n\n    if not matches:\n        # R2: No matches\n        raise ValueError(f\"No such command: {prefix}\")\n    elif len(matches) == 1:\n        # R1: Unique match\n        return matches[0]\n    else:\n        # R3: Ambiguous - sort matches for deterministic error message\n        sorted_matches = \", \".join(sorted(matches))\n        raise ValueError(f\"Ambiguous command: {prefix} (could be: {sorted_matches})\")",
+ "prompt_tokens": 526,
+ "completion_tokens": 1375
+}

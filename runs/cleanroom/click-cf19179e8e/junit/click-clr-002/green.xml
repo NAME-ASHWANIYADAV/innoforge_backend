@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="9" skipped="0" tests="35" time="8.023" timestamp="2026-11-27T14:21:21.118967+00:00" hostname="USER"><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedItemTypeConversion" name="test_none_item_type_defaults_to_string" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedItemTypeConversion" name="test_item_type_custom_paramtype" time="0.002" /><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedEdgeCases" name="test_unicode_items" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedItemTypeConversion" name="test_item_type_float_converts_each_element" time="0.002" /><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedWhitespaceHandling" name="test_leading_trailing_whitespace_stripped" time="0.002" /><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedWhitespaceHandling" name="test_empty_items_between_commas_ignored" time="0.003" /><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedWhitespaceHandling" name="test_leading_trailing_commas_ignored" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedEdgeCases" name="test_single_item_with_item_type" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedItemTypeConversion" name="test_item_type_int_converts_each_element" time="0.002" /><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedWhitespaceHandling" name="test_whitespace_around_commas_stripped" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedWhitespaceHandling" name="test_empty_items_with_whitespace_ignored" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedWhitespaceHandling" name="test_tabs_and_newlines_stripped" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedItemTypeConversion" name="test_item_type_conversion_error_propagates" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedWhitespaceHandling" name="test_only_whitespace_returns_empty_list" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedEdgeCases" name="test_items_with_special_chars" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedEdgeCases" name="test_repr_shows_item_type" time="0.002"><failure message="AssertionError: assert ('INT' in '&lt;src.click.paramtypes.CommaSeparated object at 0x00000247872E7320&gt;' or 'int' in '&lt;src.click.paramtypes.commaseparated object at 0x00000247872e7320&gt;')&#10; +  where '&lt;src.click.paramtypes.commaseparated object at 0x00000247872e7320&gt;' = &lt;built-in method lower of str object at 0x00000247877F14C0&gt;()&#10; +    where &lt;built-in method lower of str object at 0x00000247877F14C0&gt; = '&lt;src.click.paramtypes.CommaSeparated object at 0x00000247872E7320&gt;'.lower">self = &lt;test_cleanroom_hidden_9d8b23.TestCommaSeparatedEdgeCases object at 0x00000247873D2210&gt;
+
+    def test_repr_shows_item_type(self) -&gt; None:
+        """What: repr() includes item_type for debugging.
+        How: Check repr(CommaSeparated(item_type=click.INT)).
+        Why: Useful for debugging and logging."""
+        param_type = CommaSeparated(item_type=click.INT)
+        repr_str = repr(param_type)
+        assert "CommaSeparated" in repr_str
+&gt;       assert "INT" in repr_str or "int" in repr_str.lower()
+E       AssertionError: assert ('INT' in '&lt;src.click.paramtypes.CommaSeparated object at 0x00000247872E7320&gt;' or 'int' in '&lt;src.click.paramtypes.commaseparated object at 0x00000247872e7320&gt;')
+E        +  where '&lt;src.click.paramtypes.commaseparated object at 0x00000247872e7320&gt;' = &lt;built-in method lower of str object at 0x00000247877F14C0&gt;()
+E        +    where &lt;built-in method lower of str object at 0x00000247877F14C0&gt; = '&lt;src.click.paramtypes.CommaSeparated object at 0x00000247872E7320&gt;'.lower
+
+tests\test_cleanroom_hidden_9d8b23.py:354: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedEdgeCases" name="test_default_item_type_none_equal" time="0.002"><failure message="assert &lt;src.click.paramtypes.CommaSeparated object at 0x0000023CBC417830&gt; == &lt;src.click.paramtypes.CommaSeparated object at 0x0000023CBC417740&gt;">self = &lt;test_cleanroom_hidden_9d8b23.TestCommaSeparatedEdgeCases object at 0x0000023CBC3D2ED0&gt;
+
+    def test_default_item_type_none_equal(self) -&gt; None:
+        """What: Default CommaSeparated() equals explicit None item_type.
+        How: Compare CommaSeparated() with CommaSeparated(item_type=None).
+        Why: Consistency in equality semantics."""
+        t1 = CommaSeparated()
+        t2 = CommaSeparated(item_type=None)
+&gt;       assert t1 == t2
+E       assert &lt;src.click.paramtypes.CommaSeparated object at 0x0000023CBC417830&gt; == &lt;src.click.paramtypes.CommaSeparated object at 0x0000023CBC417740&gt;
+
+tests\test_cleanroom_hidden_9d8b23.py:374: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedClickIntegration" name="test_inherits_from_click_paramtype" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedClickIntegration" name="test_shell_complete_returns_completion_items" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedClickIntegration" name="test_convert_signature_matches_paramtype" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedClickIntegration" name="test_shell_complete_with_item_type_delegates" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedClickIntegration" name="test_shell_complete_empty_incomplete_returns_all" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedBasicSplitting" name="test_multiple_items_comma_separated" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedBasicSplitting" name="test_empty_string_returns_empty_list" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedBasicSplitting" name="test_single_item_no_comma" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedEndToEndClickCommand" name="test_command_whitespace_handling" time="0.004"><failure message="assert '' == &quot;('foo', 'bar')&quot;&#10;  &#10;  #x1B[0m#x1B[91m- ('foo', 'bar')#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_9d8b23.TestCommaSeparatedEndToEndClickCommand object at 0x000001EB65658A70&gt;
+
+    def test_command_whitespace_handling(self) -&gt; None:
+        """What: Whitespace stripping works in real Click command.
+        How: Invoke with ' foo , bar ' and verify stripped output.
+        Why: End-to-end validation of R3 in Click pipeline."""
+        @click.command()
+        @click.option("--tags", type=CommaSeparated())
+        def cmd(tags):
+            return tags
+    
+        runner = click.testing.CliRunner()
+        result = runner.invoke(cmd, ["--tags", " foo , bar "])
+        assert result.exit_code == 0
+&gt;       assert result.output.strip() == "('foo', 'bar')"
+E       assert '' == "('foo', 'bar')"
+E         
+E         #x1B[0m#x1B[91m- ('foo', 'bar')#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_9d8b23.py:273: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedEndToEndClickCommand" name="test_command_empty_items_filtered" time="0.003"><failure message="assert '' == &quot;('foo', 'bar')&quot;&#10;  &#10;  #x1B[0m#x1B[91m- ('foo', 'bar')#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_9d8b23.TestCommaSeparatedEndToEndClickCommand object at 0x000002D87D598C80&gt;
+
+    def test_command_empty_items_filtered(self) -&gt; None:
+        """What: Empty items filtered in real Click command.
+        How: Invoke with 'foo,,bar' and verify no empty strings.
+        Why: End-to-end validation of R3 filtering in Click pipeline."""
+        @click.command()
+        @click.option("--tags", type=CommaSeparated())
+        def cmd(tags):
+            return tags
+    
+        runner = click.testing.CliRunner()
+        result = runner.invoke(cmd, ["--tags", "foo,,bar"])
+        assert result.exit_code == 0
+&gt;       assert result.output.strip() == "('foo', 'bar')"
+E       assert '' == "('foo', 'bar')"
+E         
+E         #x1B[0m#x1B[91m- ('foo', 'bar')#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_9d8b23.py:287: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedEndToEndClickCommand" name="test_command_multiple_option_occurrences" time="0.004"><failure message="assert '' == &quot;(('a', 'b'), ('c', 'd'))&quot;&#10;  &#10;  #x1B[0m#x1B[91m- (('a', 'b'), ('c', 'd'))#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_9d8b23.TestCommaSeparatedEndToEndClickCommand object at 0x000001890DAF9E80&gt;
+
+    def test_command_multiple_option_occurrences(self) -&gt; None:
+        """What: Multiple --tags options each parse independently.
+        How: Invoke with --tags=a,b --tags=c,d and verify both parsed.
+        Why: Click's multiple=True behavior should work with CommaSeparated."""
+        @click.command()
+        @click.option("--tags", type=CommaSeparated(), multiple=True)
+        def cmd(tags):
+            return tags
+    
+        runner = click.testing.CliRunner()
+        result = runner.invoke(cmd, ["--tags", "a,b", "--tags", "c,d"])
+        assert result.exit_code == 0
+        # Click returns tuple of tuples for multiple
+&gt;       assert result.output.strip() == "(('a', 'b'), ('c', 'd'))"
+E       assert '' == "(('a', 'b'), ('c', 'd'))"
+E         
+E         #x1B[0m#x1B[91m- (('a', 'b'), ('c', 'd'))#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_9d8b23.py:317: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedEndToEndClickCommand" name="test_command_with_int_item_type" time="0.004"><failure message="AssertionError: assert '' == '(1, 2, 3)'&#10;  &#10;  #x1B[0m#x1B[91m- (1, 2, 3)#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_9d8b23.TestCommaSeparatedEndToEndClickCommand object at 0x000002492DAB8590&gt;
+
+    def test_command_with_int_item_type(self) -&gt; None:
+        """What: item_type=INT works in real Click command.
+        How: Define command with --ids option using item_type=click.INT.
+        Why: End-to-end validation of R2 in Click pipeline."""
+        @click.command()
+        @click.option("--ids", type=CommaSeparated(item_type=click.INT))
+        def cmd(ids):
+            return ids
+    
+        runner = click.testing.CliRunner()
+        result = runner.invoke(cmd, ["--ids", "1,2,3"])
+        assert result.exit_code == 0
+&gt;       assert result.output.strip() == "(1, 2, 3)"
+E       AssertionError: assert '' == '(1, 2, 3)'
+E         
+E         #x1B[0m#x1B[91m- (1, 2, 3)#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_9d8b23.py:259: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedEndToEndClickCommand" name="test_basic_command_parsing" time="0.004"><failure message="assert '' == &quot;('foo', 'bar', 'baz')&quot;&#10;  &#10;  #x1B[0m#x1B[91m- ('foo', 'bar', 'baz')#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_9d8b23.TestCommaSeparatedEndToEndClickCommand object at 0x00000241CBD982F0&gt;
+
+    def test_basic_command_parsing(self) -&gt; None:
+        """What: CommaSeparated works in real Click command.
+        How: Define command with --tags option, invoke with 'foo,bar'.
+        Why: End-to-end validation of R1 in Click pipeline."""
+        @click.command()
+        @click.option("--tags", type=CommaSeparated())
+        def cmd(tags):
+            return tags
+    
+        runner = click.testing.CliRunner()
+        result = runner.invoke(cmd, ["--tags", "foo,bar,baz"])
+        assert result.exit_code == 0
+&gt;       assert result.output.strip() == "('foo', 'bar', 'baz')"
+E       assert '' == "('foo', 'bar', 'baz')"
+E         
+E         #x1B[0m#x1B[91m- ('foo', 'bar', 'baz')#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_9d8b23.py:245: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedEdgeCases" name="test_eq_and_hash" time="0.012"><failure message="assert &lt;src.click.paramtypes.CommaSeparated object at 0x0000027764094D10&gt; == &lt;src.click.paramtypes.CommaSeparated object at 0x0000027764094470&gt;">self = &lt;test_cleanroom_hidden_9d8b23.TestCommaSeparatedEdgeCases object at 0x0000027763FD29F0&gt;
+
+    def test_eq_and_hash(self) -&gt; None:
+        """What: Instances with same item_type are equal/hashable.
+        How: Compare two CommaSeparated(item_type=click.INT).
+        Why: Required for use in sets/dicts and Click internals."""
+        t1 = CommaSeparated(item_type=click.INT)
+        t2 = CommaSeparated(item_type=click.INT)
+        t3 = CommaSeparated(item_type=click.FLOAT)
+&gt;       assert t1 == t2
+E       assert &lt;src.click.paramtypes.CommaSeparated object at 0x0000027764094D10&gt; == &lt;src.click.paramtypes.CommaSeparated object at 0x0000027764094470&gt;
+
+tests\test_cleanroom_hidden_9d8b23.py:363: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedClickIntegration" name="test_shell_complete_no_item_type_returns_empty" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedClickIntegration" name="test_badparameter_on_invalid_item_type_conversion" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedEndToEndClickCommand" name="test_command_invalid_item_type_shows_error" time="0.005"><failure message="assert 'invalid integer' in &quot;usage: cmd [options]\ntry 'cmd --help' for help.\n\nerror: invalid value for '--ids': invalid value 'not_int' in comma-separated list: 'not_int' is not a valid integer.\n&quot;&#10; +  where &quot;usage: cmd [options]\ntry 'cmd --help' for help.\n\nerror: invalid value for '--ids': invalid value 'not_int' in comma-separated list: 'not_int' is not a valid integer.\n&quot; = &lt;built-in method lower of str object at 0x000001EB65A564C0&gt;()&#10;[+2 more lines; full report in element text]">self = &lt;test_cleanroom_hidden_9d8b23.TestCommaSeparatedEndToEndClickCommand object at 0x000001EB65659C70&gt;
+
+    def test_command_invalid_item_type_shows_error(self) -&gt; None:
+        """What: Invalid item_type conversion shows Click error message.
+        How: Invoke with '1,not_int' and check error output.
+        Why: End-to-end validation of R4 error handling."""
+        @click.command()
+        @click.option("--ids", type=CommaSeparated(item_type=click.INT))
+        def cmd(ids):
+            return ids
+    
+        runner = click.testing.CliRunner()
+        result = runner.invoke(cmd, ["--ids", "1,not_int"])
+        assert result.exit_code != 0
+        assert "not_int" in result.output
+&gt;       assert "invalid integer" in result.output.lower()
+E       assert 'invalid integer' in "usage: cmd [options]\ntry 'cmd --help' for help.\n\nerror: invalid value for '--ids': invalid value 'not_int' in comma-separated list: 'not_int' is not a valid integer.\n"
+E        +  where "usage: cmd [options]\ntry 'cmd --help' for help.\n\nerror: invalid value for '--ids': invalid value 'not_int' in comma-separated list: 'not_int' is not a valid integer.\n" = &lt;built-in method lower of str object at 0x000001EB65A564C0&gt;()
+E        +    where &lt;built-in method lower of str object at 0x000001EB65A564C0&gt; = "Usage: cmd [OPTIONS]\nTry 'cmd --help' for help.\n\nError: Invalid value for '--ids': Invalid value 'not_int' in comma-separated list: 'not_int' is not a valid integer.\n".lower
+E        +      where "Usage: cmd [OPTIONS]\nTry 'cmd --help' for help.\n\nError: Invalid value for '--ids': Invalid value 'not_int' in comma-separated list: 'not_int' is not a valid integer.\n" = &lt;Result SystemExit(2)&gt;.output
+
+tests\test_cleanroom_hidden_9d8b23.py:302: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_9d8b23.TestCommaSeparatedClickIntegration" name="test_name_attribute_present" time="0.001" /></testsuite></testsuites>

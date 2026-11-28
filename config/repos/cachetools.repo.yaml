@@ -1,0 +1,13 @@
+# Dry-run repo #1: cachetools (small, pure-Python, well-tested; the same stand-in
+# several public Track 1 rivals validate on). Pinned at clone time.
+name: cachetools
+url: https://github.com/tkem/cachetools
+commit: c5de5137153b301933922e47bc70b598970e0627
+path: dryrun_repos/cachetools
+pythonpath_roots: ["src"]
+source_roots: ["src"]
+test_roots: ["tests"]
+cov_targets: ["cachetools"]
+excision_blocklist: ["**/conftest.py"]   # __init__.py holds the cache classes - excisable
+per_test_timeout_s: 30
+suite_timeout_s: 900

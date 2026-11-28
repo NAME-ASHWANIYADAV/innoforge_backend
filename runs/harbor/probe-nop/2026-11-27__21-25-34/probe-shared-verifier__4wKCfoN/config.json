@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\HP\\OneDrive\\Desktop\\innodata\\runs\\harbor\\probe\\probe-shared-verifier"
+    },
+    "trial_name": "probe-shared-verifier__4wKCfoN",
+    "trials_dir": "C:\\Users\\HP\\OneDrive\\Desktop\\innodata\\runs\\harbor\\probe-nop\\2026-11-27__21-25-34",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "a7401857-29d6-4c84-896e-ed77a0bf0a5b"
+}

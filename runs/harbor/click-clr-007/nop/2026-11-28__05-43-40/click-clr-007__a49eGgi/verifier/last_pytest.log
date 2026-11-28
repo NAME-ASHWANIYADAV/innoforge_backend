@@ -1,0 +1,31 @@
+
+==================================== ERRORS ====================================
+_______________ ERROR collecting test_cleanroom_hidden_464035.py _______________
+ImportError while importing test module '/tests/tests/test_cleanroom_hidden_464035.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/tests/test_cleanroom_hidden_464035.py:3: in <module>
+    from click.shelling import quote_command
+E   ModuleNotFoundError: No module named 'click.shelling'
+=========================== short test summary info ============================
+ERROR ../tests/tests/test_cleanroom_hidden_464035.py
+1 error in 0.03s
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_464035.py::TestQuoteCommand::test_r1_basic_quoting_and_simple_args_unquoted
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_464035.py::TestQuoteCommand::test_r2_empty_input_returns_empty_string
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_464035.py::TestQuoteCommand::test_r3_backslash_dollar_backtick_are_escaped
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_464035.py::TestQuoteCommand::test_r3_glob_and_other_metacharacters_are_quoted
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_464035.py::TestQuoteCommand::test_r3_single_and_double_quotes_are_handled
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_464035.py::TestQuoteCommand::test_r3_spaces_tabs_newlines_trigger_quoting
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_464035.py::TestQuoteCommand::test_r4_simple_chars_remain_unquoted
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_464035.py::TestQuoteCommand::test_r5_deterministic_pure_function
+

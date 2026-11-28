@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="25" time="7.386" timestamp="2026-11-27T18:59:10.775741+00:00" hostname="USER"><testcase classname="tests.test_cleanroom_hidden_dead0a.TestValidateLength" name="test_validate_length[hello-None-3-Length must be &lt;= 3]" time="0.002" /><testcase classname="tests.test_cleanroom_hidden_dead0a.TestValidateRange" name="test_validate_range[5-0-10-False-False-None]" time="0.002" /><testcase classname="tests.test_cleanroom_hidden_dead0a.TestValidateRange" name="test_validate_range[10-None-10-False-True-Value must be &lt; 10]" time="0.002" /><testcase classname="tests.test_cleanroom_hidden_dead0a.TestValidateRange" name="test_validate_range[5-0-5-False-True-None]" time="0.002"><failure message="click.exceptions.BadParameter: Value must be between 0 and 5.">self = &lt;test_cleanroom_hidden_dead0a.TestValidateRange object at 0x0000025BA6F44350&gt;
+value = 5, min_value = 0, max_value = 5, min_open = False, max_open = True
+expected_error = None
+
+    @pytest.mark.parametrize(
+        "value,min_value,max_value,min_open,max_open,expected_error",
+        [
+            # Success cases
+            (5, 0, 10, False, False, None),
+            (0, 0, 10, False, False, None),
+            (10, 0, 10, False, False, None),
+            (5, 0, 5, False, True, None),
+            (1, 0, 5, True, False, None),
+            # Error cases - min only
+            (-1, 0, None, False, False, "Value must be &gt;= 0"),
+            (0, 0, None, True, False, "Value must be &gt; 0"),
+            # Error cases - max only
+            (11, None, 10, False, False, "Value must be &lt;= 10"),
+            (10, None, 10, False, True, "Value must be &lt; 10"),
+            # Error cases - both bounds
+            (11, 0, 10, False, False, "Value must be between 0 and 10."),
+            (10, 0, 10, True, True, "Value must be between 0 and 10 (exclusive)."),
+        ],
+    )
+    def test_validate_range(self, value, min_value, max_value, min_open, max_open, expected_error):
+        """What: validate_range returns value or raises BadParameter with exact message.
+        How: Parametrized cases covering all bound combinations and open/closed intervals.
+        Why: Ensures precise error messages per spec for CLI validation feedback.
+        """
+        if expected_error is None:
+&gt;           assert validate_range(value, min_value, max_value, min_open, max_open) == value
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_cleanroom_hidden_dead0a.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = 5, min_value = 0, max_value = 5, min_open = False, max_open = True
+
+    def validate_range(
+        value: t.Any,
+        min_value: t.Optional[t.SupportsRichComparison] = None,
+        max_value: t.Optional[t.SupportsRichComparison] = None,
+        min_open: bool = False,
+        max_open: bool = False,
+    ) -&gt; t.Any:
+        """Validate that a numeric value falls within optional bounds."""
+        has_min = min_value is not None
+        has_max = max_value is not None
+    
+        if has_min and has_max:
+            min_ok = value &gt; min_value if min_open else value &gt;= min_value
+            max_ok = value &lt; max_value if max_open else value &lt;= max_value
+    
+            if not (min_ok and max_ok):
+                if min_open and max_open:
+                    raise click.BadParameter(f"Value must be between {min_value} and {max_value} (exclusive).")
+                else:
+&gt;                   raise click.BadParameter(f"Value must be between {min_value} and {max_value}.")
+E                   click.exceptions.BadParameter: Value must be between 0 and 5.
+
+src\click\validation.py:28: BadParameter</failure></testcase><testcase classname="tests.test_cleanroom_hidden_dead0a.TestValidateRange" name="test_validate_range[11-None-10-False-False-Value must be &lt;= 10]" time="0.003" /><testcase classname="tests.test_cleanroom_hidden_dead0a.TestValidateLength" name="test_validate_length[value1-2-5-None]" time="0.002" /><testcase classname="tests.test_cleanroom_hidden_dead0a.TestValidateRange" name="test_validate_range[0-0-None-True-False-Value must be &gt; 0]" time="0.002" /><testcase classname="tests.test_cleanroom_hidden_dead0a.TestValidateRange" name="test_validate_range[10-0-10-True-True-Value must be between 0 and 10 (exclusive).]" time="0.002" /><testcase classname="tests.test_cleanroom_hidden_dead0a.TestValidateLength" name="test_validate_length[value7-2-4-Length must be between 2 and 4.]" time="0.002" /><testcase classname="tests.test_cleanroom_hidden_dead0a.TestValidateRange" name="test_validate_range[-1-0-None-False-False-Value must be &gt;= 0]" time="0.004" /><testcase classname="tests.test_cleanroom_hidden_dead0a.TestValidateRange" name="test_validate_range[11-0-10-False-False-Value must be between 0 and 10.]" time="0.003" /><testcase classname="tests.test_cleanroom_hidden_dead0a.TestValidateRange" name="test_validate_range[0-0-10-False-False-None]" time="0.004" /><testcase classname="tests.test_cleanroom_hidden_dead0a.TestValidateRange" name="test_validate_range[1-0-5-True-False-None]" time="0.002" /><testcase classname="tests.test_cleanroom_hidden_dead0a.TestValidateRange" name="test_validate_range[10-0-10-False-False-None]" time="0.002" /><testcase classname="tests.test_cleanroom_hidden_dead0a.TestValidateLength" name="test_validate_length[value2-3-None-Length must be &gt;= 3]" time="0.005" /><testcase classname="tests.test_cleanroom_hidden_dead0a.TestValidateLength" name="test_validate_length[value5-None-3-Length must be &lt;= 3]" time="0.007" /><testcase classname="tests.test_cleanroom_hidden_dead0a.TestValidateChoice" name="test_validate_choice[2-choices2-True-None]" time="0.002" /><testcase classname="tests.test_cleanroom_hidden_dead0a.TestValidateChoice" name="test_validate_choice[durian-choices3-True-Invalid choice: durian. Choose from 'apple', 'banana', 'cherry'.]" time="0.006" /><testcase classname="tests.test_cleanroom_hidden_dead0a.TestValidateLength" name="test_validate_length[hi-3-None-Length must be &gt;= 3]" time="0.008" /><testcase classname="tests.test_cleanroom_hidden_dead0a.TestValidateLength" name="test_validate_length[hello-2-4-Length must be between 2 and 4.]" time="0.006" /><testcase classname="tests.test_cleanroom_hidden_dead0a.TestValidateChoice" name="test_validate_choice[durian-choices4-False-Invalid choice: durian. Choose from 'apple', 'banana', 'cherry'.]" time="0.003" /><testcase classname="tests.test_cleanroom_hidden_dead0a.TestValidateChoice" name="test_validate_choice[APPLE-choices1-False-None]" time="0.002" /><testcase classname="tests.test_cleanroom_hidden_dead0a.TestValidateChoice" name="test_validate_choice[4-choices5-True-Invalid choice: 4. Choose from 1, 2, 3.]" time="0.002" /><testcase classname="tests.test_cleanroom_hidden_dead0a.TestValidateChoice" name="test_validate_choice[apple-choices0-True-None]" time="0.003" /><testcase classname="tests.test_cleanroom_hidden_dead0a.TestValidateLength" name="test_validate_length[hello-3-10-None]" time="0.002" /></testsuite></testsuites>

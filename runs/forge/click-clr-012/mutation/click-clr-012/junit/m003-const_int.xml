@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="10" time="5.829" timestamp="2026-11-28T07:01:14.092659+00:00" hostname="USER"><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_missing_unit_raises" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_duplicate_units_last_wins" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_decimal_numbers" time="0.002"><failure message="AssertionError: assert 1.0 == 0.5&#10; +  where 1.0 = parse_duration('0.5s')">self = &lt;test_cleanroom_hidden_d9f21e.TestParseDuration object at 0x0000015701859F10&gt;
+
+    def test_parse_decimal_numbers(self):
+        """What: Decimal numbers produce exact fractional seconds.
+        How: Parse strings with decimal points in various positions.
+        Why: Spec requires exact float seconds, e.g. '1.5m' → 90.0."""
+        assert parse_duration("1.5h") == 5400.0
+&gt;       assert parse_duration("0.5s") == 0.5
+E       AssertionError: assert 1.0 == 0.5
+E        +  where 1.0 = parse_duration('0.5s')
+
+tests\test_cleanroom_hidden_d9f21e.py:33: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_unknown_unit_raises" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_case_sensitive_units" time="0.002" /><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_missing_unit_after_number_raises" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_with_whitespace" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_malformed_number_raises" time="0.002" /><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_units_any_order" time="0.002"><failure message="AssertionError: assert 93788.0 == 93784.0&#10; +  where 93788.0 = parse_duration('4s3m2h1d')">self = &lt;test_cleanroom_hidden_d9f21e.TestParseDuration object at 0x00000263C4259A00&gt;
+
+    def test_parse_units_any_order(self):
+        """What: Parsing works regardless of unit order.
+        How: Provide duration string with units in non-standard order.
+        Why: Spec requires units can appear in any order."""
+        assert parse_duration("30m1h") == 5400.0
+&gt;       assert parse_duration("4s3m2h1d") == 93784.0
+E       AssertionError: assert 93788.0 == 93784.0
+E        +  where 93788.0 = parse_duration('4s3m2h1d')
+
+tests\test_cleanroom_hidden_d9f21e.py:16: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_empty_string_raises" time="0.001" /></testsuite></testsuites>

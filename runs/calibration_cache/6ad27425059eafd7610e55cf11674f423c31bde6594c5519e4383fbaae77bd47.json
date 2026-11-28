@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 22,
+ "text": "from __future__ import annotations\nimport collections.abc as cabc\nimport re\n\n_SIMPLE_PATTERN = re.compile(r'^[A-Za-z0-9@%_\\-+=:,./]+$')\n\ndef quote_command(argv: cabc.Sequence[str]) -> str:\n    \"\"\"Return a shell-quoted command string for POSIX-like shells.\n\n    Each argument is quoted if it contains any shell metacharacters or\n    whitespace. Simple arguments (alphanumerics plus @%_-+=:,./) are left\n    unquoted. Empty arguments become ''.\n    \"\"\"\n    if not argv:\n        return \"\"\n\n    def _quote_arg(arg: str) -> str:\n        if not arg:\n            return \"''\"\n        if _SIMPLE_PATTERN.match(arg):\n            return arg\n        # Escape backslashes first, then single quotes, dollar signs, and backticks.\n        # Order matters: backslash escaping must happen before we inject new backslashes.\n        escaped = (\n            arg.replace(\"\\\\\", \"\\\\\\\\\")\n            .replace(\"'\", \"\\\\'\")\n            .replace(\"$\", \"\\\\$\")\n            .replace(\"`\", \"\\\\`\")\n        )\n        return \"'\" + escaped + \"'\"\n\n    return \" \".join(_quote_arg(arg) for arg in argv)",
+ "prompt_tokens": 534,
+ "completion_tokens": 7107
+}

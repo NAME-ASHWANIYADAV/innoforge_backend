@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 18,
+ "text": "## Feature\nColumn formatting utility for aligned terminal output (like `ls` or `docker ps`)\n\n## Requirements\nR1. Provide a function to format a list of string rows into aligned columns with configurable spacing\nR2. Support left/right/center alignment per column and handle wide (CJK) characters correctly\nR3. Auto-detect terminal width and truncate/fold columns that exceed available space\nR4. Return a single string with newlines, ready for `click.echo()`\n\n## Interface\ntarget_file: src/click/_columns.py\ndef format_columns(rows: list[list[str]], col_spacing: int = 2, align: str | list[str] = \"left\", max_width: int | None = None) -> str\n\n## Out of scope\nInteractive resizing, streaming/large dataset pagination, HTML/Markdown export, or per-cell styling (color/bold).",
+ "prompt_tokens": 2937,
+ "completion_tokens": 1212
+}

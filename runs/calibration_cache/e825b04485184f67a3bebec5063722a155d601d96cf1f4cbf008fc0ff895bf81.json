@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 46,
+ "text": "from __future__ import annotations\nimport collections.abc as cabc\n\n\ndef validate_choice(value: str, choices: cabc.Sequence[str], *, case_sensitive: bool = True) -> str:\n    if case_sensitive:\n        if value in choices:\n            return value\n    else:\n        value_lower = value.lower()\n        for choice in choices:\n            if choice.lower() == value_lower:\n                return choice\n\n    choices_str = \", \".join(f\"'{c}'\" for c in choices)\n    raise ValueError(f\"Invalid value '{value}'. Allowed choices: {choices_str}.\")",
+ "prompt_tokens": 484,
+ "completion_tokens": 703
+}

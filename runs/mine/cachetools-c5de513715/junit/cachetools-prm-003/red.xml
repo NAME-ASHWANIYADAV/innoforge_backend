@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="0.386" timestamp="2026-11-26T14:14:12.514874+00:00" hostname="USER"><testcase classname="" name="tests.test_cachedmethod" time="0.000"><error message="collection failure">tests\test_cachedmethod.py:43: in &lt;module&gt;
+    class Conditioned(Locked):
+tests\test_cachedmethod.py:49: in Conditioned
+    @cachedmethod(lambda self: self.cache, condition=lambda self: self)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: cachedmethod() got an unexpected keyword argument 'condition'</error></testcase></testsuite></testsuites>

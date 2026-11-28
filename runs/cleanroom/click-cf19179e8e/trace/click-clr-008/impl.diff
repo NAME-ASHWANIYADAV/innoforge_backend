@@ -1,0 +1,26 @@
+--- /dev/null
++++ b/src/click/prefix_resolver.py
+@@ -0,0 +1,23 @@
++from __future__ import annotations
++import collections.abc as cabc
++import click.exceptions
++
++
++class AmbiguousPrefixError(click.exceptions.ClickException):
++    pass
++
++
++class NoMatchPrefixError(click.exceptions.ClickException):
++    pass
++
++
++def resolve_command_prefix(prefix: str, commands: cabc.Sequence[str]) -> str:
++    matches = [cmd for cmd in commands if cmd.startswith(prefix)]
++    
++    if len(matches) == 0:
++        raise NoMatchPrefixError(f"No command matches prefix {prefix!r}")
++    elif len(matches) > 1:
++        sorted_matches = sorted(matches)
++        raise AmbiguousPrefixError(f"Ambiguous prefix {prefix!r}: matches {sorted_matches}")
++    else:
++        return matches[0]

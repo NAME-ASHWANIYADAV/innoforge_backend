@@ -1,0 +1,23 @@
+{
+ "R1": [
+  "tests/test_cleanroom_hidden_aa9779.py::TestParseKeyValuePairs::test_returns_empty_dict_for_empty_input"
+ ],
+ "R2": [
+  "tests/test_cleanroom_hidden_aa9779.py::TestParseKeyValuePairs::test_parses_default_comma_equals_pairs_into_dict"
+ ],
+ "R3": [
+  "tests/test_cleanroom_hidden_aa9779.py::TestParseKeyValuePairs::test_supports_custom_pair_separator"
+ ],
+ "R4": [
+  "tests/test_cleanroom_hidden_aa9779.py::TestParseKeyValuePairs::test_supports_custom_key_value_separator"
+ ],
+ "R5": [
+  "tests/test_cleanroom_hidden_aa9779.py::TestParseKeyValuePairs::test_handles_trailing_pair_separator_gracefully"
+ ],
+ "R6": [
+  "tests/test_cleanroom_hidden_aa9779.py::TestParseKeyValuePairs::test_preserves_whitespace_in_keys_and_values"
+ ],
+ "R7": [
+  "tests/test_cleanroom_hidden_aa9779.py::TestParseKeyValuePairs::test_raises_value_error_for_malformed_pair"
+ ]
+}

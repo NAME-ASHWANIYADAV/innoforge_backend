@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 31,
+ "text": "from __future__ import annotations\n\nimport json\nimport collections.abc as cabc\nimport typing as t\n\n\ndef serialize_params(params: cabc.Mapping[str, t.Any]) -> str:\n    \"\"\"Serialize a mapping of parameters to a compact, sorted, stable JSON string.\n\n    Args:\n        params: A mapping of string keys to JSON-serializable values.\n\n    Returns:\n        A JSON string with keys sorted alphabetically and no whitespace.\n\n    Raises:\n        TypeError: If any value is not JSON-serializable.\n    \"\"\"\n    try:\n        return json.dumps(\n            params,\n            sort_keys=True,\n            separators=(\",\", \":\"),\n            ensure_ascii=False,\n        )\n    except TypeError as e:\n        # Find which key caused the issue for a clearer error message\n        for key, value in params.items():\n            try:\n                json.dumps(value)\n            except TypeError:\n                raise TypeError(\n                    f\"Value for key '{key}' is not JSON serializable: {value!r}\"\n                ) from None\n        # If we couldn't identify the specific key, re-raise the original error\n        raise",
+ "prompt_tokens": 480,
+ "completion_tokens": 460
+}

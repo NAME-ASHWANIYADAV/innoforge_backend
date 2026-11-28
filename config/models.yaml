@@ -1,0 +1,44 @@
+# Target models used for S5 calibration probes and C4.
+# NEVER hardcode model strings in code - always read this file.
+# These defaults are the NYC-pilot proxy (verified from participant repos). The India edition's
+# OFFICIAL target models are registration-gated: when the dashboard drops them, edit this file
+# (2-minute swap) and rerun `make verify` - nothing else changes.
+
+provider: openrouter          # all calibration calls via OpenRouter, cached + replayable
+
+# ACTIVE: free-tier pair (account has $0 purchased credits; free models cost nothing
+# but are rate-limited ~50 req/day). After adding credits, swap to the NYC-proxy pair
+# below - both ids verified available on OpenRouter on 2026-11-26.
+target_models:
+  - id: nvidia/nemotron-3.5-lightning:free
+    role: cheap_rung          # one-shot pass at temp 0 => TOO_EASY/CONTAMINATED flag
+    training_cutoff: null
+#  - id: google/gemma-4-26b-a4b-it:free   # alternate cheap rung; Google AI Studio
+#    role: cheap_rung                      # shared pool was rate-limited 2026-11-26
+  - id: nvidia/nemotron-3-ultra-550b-a55b:free
+    role: frontier_rung
+    training_cutoff: null
+# PAID NYC-proxy pair (verified present; needs credits):
+#  - id: anthropic/claude-haiku-5.5
+#    role: cheap_rung
+#  - id: openai/gpt-6-luna
+#    role: frontier_rung
+
+c4_probe_model: anthropic/claude-opus-5.5     # Tier-2, paid, feature-flagged
+cleanroom_model: nvidia/nemotron-3-ultra-550b-a55b:free  # spec/Engine-C roles
+# cleanroom_model: anthropic/claude-sonnet-5.5  # paid upgrade when credits exist
+# Tried in order when the primary's pool rejects a call (observed live:
+# 9/12 implementer calls dying in one round on a congested free pool).
+cleanroom_fallback_models:
+  - nvidia/nemotron-3.5-lightning:free
+
+# Pre-finalist budget guard: hard ceiling on paid calls per bulk run.
+budget:
+  max_usd_per_bulk_run: 10.00
+  warn_usd_per_task: 1.50
+  max_calls_per_run: 60          # absolute call ceiling, enforced even without prices
+
+# Optional per-model prices (USD per 1M tokens, in/out). When set, the dollar
+# ceiling above is enforced from live usage; when absent, only the call ceiling is.
+prices_usd_per_mtok: {}
+#  anthropic/claude-haiku-5.5: {in: 0.10, out: 0.50}

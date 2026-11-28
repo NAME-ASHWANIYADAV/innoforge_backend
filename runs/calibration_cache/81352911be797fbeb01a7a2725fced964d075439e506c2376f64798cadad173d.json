@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 27,
+ "text": "## Feature\nPure helper to diff two argument lists and render a stable unified diff as text.\n\n## Requirements\nR1. Compare two lists of strings and return a unified diff with configurable context lines.\nR2. Identical inputs produce byte-identical output; equal lists yield empty string.\nR3. Output uses two-character prefixes: \"  \" (common), \"- \" (removed), \"+ \" (added); no trailing newline.\n\n## Interface\ntarget_file: src/click/argdiff.py\ndef diff_argv(old_argv: list[str], new_argv: list[str], *, context: int = 3) -> str:\n\n## Examples\n>>> diff_argv(['prog', '--verbose', 'input.txt'], ['prog', '--verbose', 'input.txt'])\n''\n>>> diff_argv(['prog', '--opt', 'old'], ['prog', '--opt', 'new'])\n'  prog\\n  --opt\\n- old\\n+ new'\n>>> diff_argv(['cmd', 'arg1'], ['cmd', 'arg1', '--flag'])\n'  cmd\\n  arg1\\n+ --flag'\n>>> diff_argv(['a', 'b', 'c', 'd', 'e', 'f', 'g'], ['a', 'b', 'x', 'd', 'e', 'f', 'g'], context=1)\n'  b\\n- c\\n+ x\\n  d'\n>>> diff_argv([], ['x', 'y'])\n'+ x\\n+ y'\n>>> diff_argv(['a', 'b'], [])\n'- a\\n- b'\n\n## Out of scope\nNo support for intraline diffing, color output, or file I/O.",
+ "prompt_tokens": 3097,
+ "completion_tokens": 8132
+}

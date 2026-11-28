@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="10" time="6.604" timestamp="2026-11-28T07:03:01.853916+00:00" hostname="USER"><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_malformed_number_raises" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_missing_unit_after_number_raises" time="0.001"><failure message="IndexError: string index out of range">self = &lt;test_cleanroom_hidden_d9f21e.TestParseDuration object at 0x000002BCA8D985F0&gt;
+
+    def test_parse_missing_unit_after_number_raises(self):
+        """What: Trailing digits without unit raises specific error.
+        How: Parse string ending with digits and verify message quotes the number.
+        Why: Spec pins distinct message for 'missing unit after N' case."""
+        with pytest.raises(ValueError) as exc:
+&gt;           parse_duration("1h30")
+
+tests\test_cleanroom_hidden_d9f21e.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = '1h30'
+
+    def parse_duration(value: str) -&gt; float:
+        """Parse a duration string into total seconds.
+    
+        Args:
+            value: Duration string like '1h30m', '90s', '1.5h'.
+    
+        Returns:
+            Total duration in seconds as a float.
+    
+        Raises:
+            ValueError: If the string is empty, has unknown unit, missing unit,
+                or malformed number.
+        """
+        original = value
+        stripped = value.strip()
+        if not stripped:
+            raise ValueError(f"Invalid duration '{original}': empty string")
+        compact = re.sub('\\s+', '', stripped)
+        i = 0
+        total = 0.0
+        seen_units: set[str] = set()
+        multipliers = {'d': 86400, 'h': 3600, 'm': 60, 's': 1}
+        pair_count = 0
+        while i &lt; len(compact):
+            num_start = i
+            dot_count = 0
+            while i &lt; len(compact) and (compact[i].isdigit() or compact[i] == '.'):
+                if compact[i] == '.':
+                    dot_count += 1
+                i += 1
+            num_str = compact[num_start:i]
+            if not num_str:
+                if i &lt; len(compact):
+                    bad_char = compact[i]
+                    if bad_char in multipliers:
+                        raise ValueError(f"Invalid duration '{original}': malformed number ''")
+                    else:
+                        raise ValueError(f"Invalid duration '{original}': unknown unit '{bad_char}' (expected d, h, m, or s)")
+                else:
+                    raise ValueError(f"Invalid duration '{original}': malformed number ''")
+            if dot_count &gt; 1 or num_str == '.' or (not any((c.isdigit() for c in num_str))):
+                raise ValueError(f"Invalid duration '{original}': malformed number '{num_str}'")
+            try:
+                num_value = float(num_str)
+            except ValueError:
+                raise ValueError(f"Invalid duration '{original}': malformed number '{num_str}'")
+            if i &gt; len(compact):
+                if pair_count &gt; 0:
+                    raise ValueError(f"Invalid duration '{original}': missing unit after '{num_str}' (expected d, h, m, or s)")
+                else:
+                    raise ValueError(f"Invalid duration '{original}': missing unit (expected d, h, m, or s)")
+&gt;           unit = compact[i]
+                   ^^^^^^^^^^
+E           IndexError: string index out of range
+
+src\click\duration.py:55: IndexError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_decimal_numbers" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_unknown_unit_raises" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_with_whitespace" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_missing_unit_raises" time="0.002"><failure message="IndexError: string index out of range">self = &lt;test_cleanroom_hidden_d9f21e.TestParseDuration object at 0x000002A105C89FA0&gt;
+
+    def test_parse_missing_unit_raises(self):
+        """What: Number without unit raises ValueError identifying problem.
+        How: Parse bare number and check error mentions missing unit.
+        Why: Spec pins message for missing unit case."""
+        with pytest.raises(ValueError) as exc:
+&gt;           parse_duration("5")
+
+tests\test_cleanroom_hidden_d9f21e.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = '5'
+
+    def parse_duration(value: str) -&gt; float:
+        """Parse a duration string into total seconds.
+    
+        Args:
+            value: Duration string like '1h30m', '90s', '1.5h'.
+    
+        Returns:
+            Total duration in seconds as a float.
+    
+        Raises:
+            ValueError: If the string is empty, has unknown unit, missing unit,
+                or malformed number.
+        """
+        original = value
+        stripped = value.strip()
+        if not stripped:
+            raise ValueError(f"Invalid duration '{original}': empty string")
+        compact = re.sub('\\s+', '', stripped)
+        i = 0
+        total = 0.0
+        seen_units: set[str] = set()
+        multipliers = {'d': 86400, 'h': 3600, 'm': 60, 's': 1}
+        pair_count = 0
+        while i &lt; len(compact):
+            num_start = i
+            dot_count = 0
+            while i &lt; len(compact) and (compact[i].isdigit() or compact[i] == '.'):
+                if compact[i] == '.':
+                    dot_count += 1
+                i += 1
+            num_str = compact[num_start:i]
+            if not num_str:
+                if i &lt; len(compact):
+                    bad_char = compact[i]
+                    if bad_char in multipliers:
+                        raise ValueError(f"Invalid duration '{original}': malformed number ''")
+                    else:
+                        raise ValueError(f"Invalid duration '{original}': unknown unit '{bad_char}' (expected d, h, m, or s)")
+                else:
+                    raise ValueError(f"Invalid duration '{original}': malformed number ''")
+            if dot_count &gt; 1 or num_str == '.' or (not any((c.isdigit() for c in num_str))):
+                raise ValueError(f"Invalid duration '{original}': malformed number '{num_str}'")
+            try:
+                num_value = float(num_str)
+            except ValueError:
+                raise ValueError(f"Invalid duration '{original}': malformed number '{num_str}'")
+            if i &gt; len(compact):
+                if pair_count &gt; 0:
+                    raise ValueError(f"Invalid duration '{original}': missing unit after '{num_str}' (expected d, h, m, or s)")
+                else:
+                    raise ValueError(f"Invalid duration '{original}': missing unit (expected d, h, m, or s)")
+&gt;           unit = compact[i]
+                   ^^^^^^^^^^
+E           IndexError: string index out of range
+
+src\click\duration.py:55: IndexError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_units_any_order" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_case_sensitive_units" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_duplicate_units_last_wins" time="0.002" /><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_empty_string_raises" time="0.001" /></testsuite></testsuites>

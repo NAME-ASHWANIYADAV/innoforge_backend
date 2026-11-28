@@ -1,0 +1,7 @@
+engine C: 4 verified candidates -> C:\Users\HP\OneDrive\Desktop\innodata\runs\cleanroom\click-cf19179e8e
+  click-clr-013: 34 LOC, 7 blind F2P
+  click-clr-015: 16 LOC, 6 blind F2P
+  click-clr-017: 50 LOC, 8 blind F2P
+  click-clr-018: 86 LOC, 10 blind F2P
+
+--- stderr ---

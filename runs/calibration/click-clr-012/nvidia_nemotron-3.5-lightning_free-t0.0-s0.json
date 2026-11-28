@@ -1,0 +1,15 @@
+{
+ "task_id": "click-clr-012",
+ "model": "nvidia/nemotron-3.5-lightning:free",
+ "temperature": 0.0,
+ "sample_idx": 0,
+ "status": "apply_failed",
+ "prompt_sha256": "c0221c8e546ecb78ce2bdcb1413d12a9d40d3501c2e44cfe59f000cb65efecbd",
+ "completion_sha256": "9e28c09b1886393aae3550f15e3e4a40de2ad49ab841e2ccf0cf6e02069b49e9",
+ "completion_cached": false,
+ "f2p_passed": 0,
+ "f2p_total": 10,
+ "p2p_clean": false,
+ "tamper_stripped": [],
+ "completion_text": "```diff\n--- a/duration.py\n+++ b/duration.py\n@@ -1,3 +1,5 @@\n-def parse_duration(value: str) -> float:\n-    raise NotImplementedError(\"parse_duration is not implemented yet\")\n+def parse_duration(value: str) -> float:\n+    \"\"\"Parse a duration string and return total seconds as a float.\"\"\"\n+    import re\n+    _UNITS = {\n+        \"s\": 1, \"sec\": 1, \"second\": 1, \"seconds\": 1,\n+        \"m\": 60, \"min\": 60, \"minute\": 60, \"minutes\": 60,\n+        \"h\": 3600, \"hr\": 3600, \"hour\": 3600, \"hours\": 3600,\n+        \"d\": 86400, \"day\": 86400, \"days\": 86400,\n+    }\n+    total = 0.0\n+    for part in value.split():\n+        match = re.match(r\"([0-9]*\\.?[0-9]+)\\s*(\\w+)\", part)\n+        if match:\n+            num = float(match.group(1))\n+            unit = match.group(2).lower()\n+            total += _UNITS.get(unit, 0) * num\n+    return total\n```\n\n*Note: This implementation assumes duration strings like `\"1h30m\"`, `\"90s\"`, or `\"2 days\"`. If the repository uses a different parsing convention or file path, please provide the exact current code and test expectations so I can adjust the diff accordingly.*"
+}

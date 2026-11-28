@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 9,
+ "text": "## Feature\nA lightweight terminal spinner/activity indicator for indeterminate progress operations.\n\n## Requirements\nR1. Provide a `Spinner` class that displays an animated spinner in the terminal for indeterminate progress.\nR2. Support customizable spinner frames, prefix/suffix message, update interval, and output stream.\nR3. Work as a context manager and support manual `start()`/`stop()` control.\nR4. Automatically hide cursor while spinning and restore on stop; gracefully degrade on non-TTY streams.\nR5. Thread-safe for simple use cases; zero dependencies beyond stdlib and click's own utilities.\n\n## Interface\ntarget_file: src/click/_spinner.py\ndef spinner(frames: list[str] | None = None, message: str = \"\", interval: float = 0.1, stream: t.TextIO | None = None) -> Spinner\nclass Spinner:\n    def __init__(self, frames: list[str] | None = None, message: str = \"\", interval: float = 0.1, stream: t.TextIO | None = None) -> None\n    def __enter__(self) -> Spinner\n    def __exit__(self, exc_type: type | None, exc_val: BaseException | None, exc_tb: types.TracebackType | None) -> None\n    def start(self) -> None\n    def stop(self, final_message: str | None = None) -> None\n    def update_message(self, message: str) -> None\n\n## Out of scope\nDeterminate progress tracking (use ProgressBar), persistent multi-line output, custom animation callbacks, Windows legacy console workarounds beyond click's existing stream wrappers.",
+ "prompt_tokens": 2937,
+ "completion_tokens": 1397
+}

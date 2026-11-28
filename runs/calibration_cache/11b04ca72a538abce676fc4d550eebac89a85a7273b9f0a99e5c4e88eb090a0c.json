@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 3,
+ "text": "## Feature\nTerminal table formatter utility for aligned columnar output in CLI tools\n\n## Requirements\nR1. Provide a `format_table(rows, headers=None, max_col_width=60)` function that returns a formatted string with aligned columns\nR2. Support automatic column width calculation with optional per-column max width limiting and ellipsis truncation\nR3. Handle Unicode wide characters (CJK, emoji) correctly for visual alignment\nR4. Zero dependencies beyond stdlib; pure Python implementation under 80 lines\n\n## Interface\ntarget_file: src/click/table.py\ndef format_table(rows: cabc.Iterable[cabc.Sequence[str]], headers: cabc.Sequence[str] | None = None, max_col_width: int | cabc.Sequence[int] | None = 60, col_spacing: int = 2) -> str\ndef iter_table(rows: cabc.Iterable[cabc.Sequence[str]], headers: cabc.Sequence[str] | None = None, max_col_width: int | cabc.Sequence[int] | None = 60, col_spacing: int = 2) -> cabc.Iterator[str]\n\n## Out of scope\nNo interactive features, no streaming row-by-row rendering, no ANSI styling/colorization, no markdown/HTML export",
+ "prompt_tokens": 2937,
+ "completion_tokens": 1128
+}

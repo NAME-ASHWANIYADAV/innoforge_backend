@@ -1,0 +1,15 @@
+{
+ "task_id": "click-clr-012",
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 2,
+ "status": "apply_failed",
+ "prompt_sha256": "c0221c8e546ecb78ce2bdcb1413d12a9d40d3501c2e44cfe59f000cb65efecbd",
+ "completion_sha256": "471711bb8170ac273ed186b570ad3751848b29072fb40d955dbabaebdca54093",
+ "completion_cached": false,
+ "f2p_passed": 0,
+ "f2p_total": 10,
+ "p2p_clean": false,
+ "tamper_stripped": [],
+ "completion_text": "```diff\n--- a/duration.py\n+++ b/duration.py\n@@ -1,3 +1,4 @@\n+import re\n def parse_duration(value: str) -> float:\n-    raise NotImplementedError\n+    \"\"\"\n+    Parse a duration string into seconds (float).\n+    Supported units: h (hours), m (minutes), s (seconds).\n+    Example: \"1h30m\" -> 5400.0, \"30m\" -> 1800.0, \"45s\" -> 45.0, \"1.5h\" -> 5400.0\n+    \"\"\"\n+    if not value:\n+        return 0.0\n+\n+    # Regular expression to match number (with optional decimal) followed by unit\n+    pattern = re.compile(r'(\\d+(?:\\.\\d+)?)\\s*([hms])')\n+    parts = pattern.findall(value)\n+    if not parts:\n+        raise ValueError(f\"Invalid duration format: {value}\")\n+\n+    total_seconds = 0.0\n+    for num_str, unit in parts:\n+        num = float(num_str)\n+        if unit == 'h':\n+            total_seconds += num * 3600\n+        elif unit == 'm':\n+            total_seconds += num * 60\n+        elif unit == 's':\n+            total_seconds += num\n+        else:\n+            # This should not happen because regex only matches h, m, s\n+            raise ValueError(f\"Unknown unit: {unit}\")\n+\n+    return total_seconds\n```"
+}

@@ -1,0 +1,35 @@
+
+==================================== ERRORS ====================================
+_______________ ERROR collecting test_cleanroom_hidden_d9f21e.py _______________
+ImportError while importing test module '/tests/tests/test_cleanroom_hidden_d9f21e.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/tests/test_cleanroom_hidden_d9f21e.py:4: in <module>
+    from src.click.duration import parse_duration
+E   ModuleNotFoundError: No module named 'src.click.duration'
+=========================== short test summary info ============================
+ERROR ../tests/tests/test_cleanroom_hidden_d9f21e.py
+1 error in 0.37s
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_case_sensitive_units
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_decimal_numbers
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_duplicate_units_last_wins
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_empty_string_raises
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_malformed_number_raises
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_missing_unit_after_number_raises
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_missing_unit_raises
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_units_any_order
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_unknown_unit_raises
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_with_whitespace
+

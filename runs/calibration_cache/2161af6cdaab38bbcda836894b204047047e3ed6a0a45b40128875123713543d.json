@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3.5-lightning:free",
+ "temperature": 0.7,
+ "sample_idx": 2,
+ "text": "The prompt appears to be incomplete. To generate the correct unified diff, I'll need:\n\n- The full path and current content of the file(s) containing `parse_envvar_mapping` (and any other functions raising `NotImplementedError`).\n- The test file(s) or the expected behavior/signature for these functions.\n- Any additional context or paths relevant to the repository structure.\n\nPlease provide the complete code snippets or the repository layout, and I\u2019ll promptly produce the unified diff implementing the features so the tests pass.",
+ "prompt_tokens": 80,
+ "completion_tokens": 958
+}

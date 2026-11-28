@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.0,
+ "sample_idx": 0,
+ "text": "```diff\n--- a/redact.py\n+++ b/redact.py\n@@ -1,5 +1,14 @@\n+import re\n import collections.abc as cabc\n \n def redact(text: str, patterns: cabc.Sequence[str], *, mask: str = \"***\") -> str:\n-    raise NotImplementedError\n+    if not patterns:\n+        return text\n+    # Combine patterns into a single regular expression, respecting the given order.\n+    # Use non-capturing groups to avoid interference with any capturing groups in the patterns.\n+    combined_pattern = '|'.join(f'(?:{p})' for p in patterns)\n+    return re.sub(combined_pattern, lambda _: mask, text)\n```",
+ "prompt_tokens": 99,
+ "completion_tokens": 3798
+}

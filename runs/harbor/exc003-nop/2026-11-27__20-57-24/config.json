@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-11-27__20-57-24",
+    "jobs_dir": "runs\\harbor\\exc003-nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks\\cachetools-exc-003"
+        }
+    ]
+}

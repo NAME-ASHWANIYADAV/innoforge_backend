@@ -1,0 +1,37 @@
+--- /dev/null
++++ b/src/click/_params.py
+@@ -0,0 +1,34 @@
++from __future__ import annotations
++
++def parse_key_value_pairs(value: str, *, pair_sep: str = ",", kv_sep: str = "=") -> dict[str, str]:
++    """Parse a string of key=value pairs into a dictionary.
++
++    Args:
++        value: The input string containing key=value pairs.
++        pair_sep: Separator between pairs (default: ",").
++        kv_sep: Separator between key and value (default: "=").
++
++    Returns:
++        Dictionary mapping keys to values.
++
++    Raises:
++        ValueError: If a pair is malformed (missing kv_sep).
++    """
++    if not value:
++        return {}
++
++    result = {}
++    pairs = value.split(pair_sep)
++
++    for pair in pairs:
++        if not pair:
++            # Skip empty pairs (e.g., trailing separator)
++            continue
++
++        if kv_sep not in pair:
++            raise ValueError(f"Malformed pair '{pair}': expected key{kv_sep}value format")
++
++        key, val = pair.split(kv_sep, 1)
++        result[key] = val
++
++    return result

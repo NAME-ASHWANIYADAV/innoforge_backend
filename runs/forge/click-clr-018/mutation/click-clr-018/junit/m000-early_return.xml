@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="10" skipped="0" tests="10" time="9.124" timestamp="2026-11-28T07:27:34.529400+00:00" hostname="USER"><testcase classname="tests.test_cleanroom_hidden_9f5dc1.TestParseEnvvarMapping" name="test_valid_names_accepted" time="0.002"><failure message="TypeError: cannot unpack non-iterable NoneType object">self = &lt;test_cleanroom_hidden_9f5dc1.TestParseEnvvarMapping object at 0x000001C20A0E9CA0&gt;
+
+    def test_valid_names_accepted(self):
+        """What: Accept lowercase, underscore, alphanumeric names.
+        How: Parse 'lowercase=value', '_PRIVATE=value', 'VALID123=value'.
+        Why: R2 allows A-Z, a-z, 0-9, _ not starting with digit."""
+&gt;       mapping, errors = parse_envvar_mapping(
+        ^^^^^^^^^^^^^^^
+            ["lowercase=value", "_PRIVATE=value", "VALID123=value"]
+        )
+E       TypeError: cannot unpack non-iterable NoneType object
+
+tests\test_cleanroom_hidden_9f5dc1.py:40: TypeError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_9f5dc1.TestParseEnvvarMapping" name="test_error_structure_is_namedtuple_with_fields" time="0.002"><failure message="TypeError: cannot unpack non-iterable NoneType object">self = &lt;test_cleanroom_hidden_9f5dc1.TestParseEnvvarMapping object at 0x000001336A45DDF0&gt;
+
+    def test_error_structure_is_namedtuple_with_fields(self):
+        """What: Errors are EnvVarError namedtuples with correct fields.
+        How: Trigger an error and inspect the namedtuple structure.
+        Why: R5 defines return type as tuple[dict, list[EnvVarError]]."""
+&gt;       _, errors = parse_envvar_mapping(["1BAD=value"])
+        ^^^^^^^^^
+E       TypeError: cannot unpack non-iterable NoneType object
+
+tests\test_cleanroom_hidden_9f5dc1.py:104: TypeError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_9f5dc1.TestParseEnvvarMapping" name="test_accepts_string_and_sequence_input" time="0.002"><failure message="TypeError: cannot unpack non-iterable NoneType object">self = &lt;test_cleanroom_hidden_9f5dc1.TestParseEnvvarMapping object at 0x000001FA33A97290&gt;
+
+    def test_accepts_string_and_sequence_input(self):
+        """What: Parse newline-separated string and sequence of strings.
+        How: Call with a multiline string and a list; compare mappings.
+        Why: R1 requires both input forms to produce identical results."""
+&gt;       string_result, _ = parse_envvar_mapping("FOO=bar\nBAZ=qux")
+        ^^^^^^^^^^^^^^^^
+E       TypeError: cannot unpack non-iterable NoneType object
+
+tests\test_cleanroom_hidden_9f5dc1.py:12: TypeError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_9f5dc1.TestParseEnvvarMapping" name="test_bare_key_means_empty_value" time="0.002"><failure message="TypeError: cannot unpack non-iterable NoneType object">self = &lt;test_cleanroom_hidden_9f5dc1.TestParseEnvvarMapping object at 0x0000018FF3ACA0C0&gt;
+
+    def test_bare_key_means_empty_value(self):
+        """What: Bare key (no separator) yields empty string value.
+        How: Parse ['FOO'] and ['KEY'] with default separator.
+        Why: R6 specifies bare keys map to empty string."""
+&gt;       mapping, errors = parse_envvar_mapping(["FOO", "KEY"])
+        ^^^^^^^^^^^^^^^
+E       TypeError: cannot unpack non-iterable NoneType object
+
+tests\test_cleanroom_hidden_9f5dc1.py:87: TypeError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_9f5dc1.TestParseEnvvarMapping" name="test_trailing_separator_means_empty_value" time="0.002"><failure message="TypeError: cannot unpack non-iterable NoneType object">self = &lt;test_cleanroom_hidden_9f5dc1.TestParseEnvvarMapping object at 0x000002614C90A0F0&gt;
+
+    def test_trailing_separator_means_empty_value(self):
+        """What: Trailing separator (KEY= or KEY:) yields empty value.
+        How: Parse ['KEY='] with default sep and ['FOO:'] with sep=':'.
+        Why: R6 requires trailing separator to mean empty value."""
+&gt;       mapping1, _ = parse_envvar_mapping(["KEY="])
+        ^^^^^^^^^^^
+E       TypeError: cannot unpack non-iterable NoneType object
+
+tests\test_cleanroom_hidden_9f5dc1.py:95: TypeError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_9f5dc1.TestParseEnvvarMapping" name="test_custom_separator_configurable" time="0.001"><failure message="TypeError: cannot unpack non-iterable NoneType object">self = &lt;test_cleanroom_hidden_9f5dc1.TestParseEnvvarMapping object at 0x00000183EED2ACF0&gt;
+
+    def test_custom_separator_configurable(self):
+        """What: Use a custom separator instead of default '='.
+        How: Pass sep=":" and declare KEY:value pairs.
+        Why: R1 specifies separator is configurable via sep parameter."""
+&gt;       mapping, errors = parse_envvar_mapping(["FOO:bar", "BAZ:qux"], sep=":")
+        ^^^^^^^^^^^^^^^
+E       TypeError: cannot unpack non-iterable NoneType object
+
+tests\test_cleanroom_hidden_9f5dc1.py:20: TypeError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_9f5dc1.TestParseEnvvarMapping" name="test_allow_duplicates_last_wins" time="0.002"><failure message="TypeError: cannot unpack non-iterable NoneType object">self = &lt;test_cleanroom_hidden_9f5dc1.TestParseEnvvarMapping object at 0x000001E2B588A8A0&gt;
+
+    def test_allow_duplicates_last_wins(self):
+        """What: Allow duplicates when flag set; last value wins.
+        How: Parse ['FOO=bar', 'FOO=baz'] with allow_duplicates=True.
+        Why: R3 specifies last value wins when duplicates allowed."""
+&gt;       mapping, errors = parse_envvar_mapping(
+        ^^^^^^^^^^^^^^^
+            ["FOO=bar", "FOO=baz"], allow_duplicates=True
+        )
+E       TypeError: cannot unpack non-iterable NoneType object
+
+tests\test_cleanroom_hidden_9f5dc1.py:65: TypeError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_9f5dc1.TestParseEnvvarMapping" name="test_duplicate_keys_reported_by_default" time="0.001"><failure message="TypeError: cannot unpack non-iterable NoneType object">self = &lt;test_cleanroom_hidden_9f5dc1.TestParseEnvvarMapping object at 0x000002C8F7C9A6C0&gt;
+
+    def test_duplicate_keys_reported_by_default(self):
+        """What: Detect duplicate keys and report error; first value wins.
+        How: Parse ['FOO=bar', 'FOO=baz'] without allow_duplicates.
+        Why: R3 requires duplicate detection with first-wins behavior."""
+&gt;       mapping, errors = parse_envvar_mapping(["FOO=bar", "FOO=baz"])
+        ^^^^^^^^^^^^^^^
+E       TypeError: cannot unpack non-iterable NoneType object
+
+tests\test_cleanroom_hidden_9f5dc1.py:54: TypeError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_9f5dc1.TestParseEnvvarMapping" name="test_missing_required_reported_index_minus_one" time="0.002"><failure message="TypeError: cannot unpack non-iterable NoneType object">self = &lt;test_cleanroom_hidden_9f5dc1.TestParseEnvvarMapping object at 0x000001336A4598E0&gt;
+
+    def test_missing_required_reported_index_minus_one(self):
+        """What: Report missing required variables with index=-1.
+        How: Parse ['FOO=bar'] with required=['FOO', 'BAZ'].
+        Why: R4 mandates index=-1 for missing required variables."""
+&gt;       mapping, errors = parse_envvar_mapping(["FOO=bar"], required=["FOO", "BAZ"])
+        ^^^^^^^^^^^^^^^
+E       TypeError: cannot unpack non-iterable NoneType object
+
+tests\test_cleanroom_hidden_9f5dc1.py:75: TypeError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_9f5dc1.TestParseEnvvarMapping" name="test_invalid_names_rejected" time="0.001"><failure message="TypeError: cannot unpack non-iterable NoneType object">self = &lt;test_cleanroom_hidden_9f5dc1.TestParseEnvvarMapping object at 0x000002614C90AEA0&gt;
+
+    def test_invalid_names_rejected(self):
+        """What: Reject names starting with digit or empty.
+        How: Parse declarations with '1INVALID=value' and '=value'.
+        Why: R2 enforces POSIX rules: non-empty, no leading digit."""
+&gt;       mapping, errors = parse_envvar_mapping(["1INVALID=value", "=value"])
+        ^^^^^^^^^^^^^^^
+E       TypeError: cannot unpack non-iterable NoneType object
+
+tests\test_cleanroom_hidden_9f5dc1.py:28: TypeError</failure></testcase></testsuite></testsuites>

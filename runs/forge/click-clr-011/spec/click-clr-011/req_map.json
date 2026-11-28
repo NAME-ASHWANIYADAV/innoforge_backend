@@ -1,0 +1,15 @@
+{
+ "R1": [
+  "tests/test_cleanroom_hidden_577d1d.py::TestSlugifyCommand::test_r1_accepts_string_or_sequence_returns_safe_chars"
+ ],
+ "R2": [
+  "tests/test_cleanroom_hidden_577d1d.py::TestSlugifyCommand::test_r2_replaces_non_safe_chars_collapses_hyphens"
+ ],
+ "R3": [
+  "tests/test_cleanroom_hidden_577d1d.py::TestSlugifyCommand::test_r3_strips_leading_trailing_hyphens",
+  "tests/test_cleanroom_hidden_577d1d.py::TestSlugifyCommand::test_r3_truncates_at_hyphen_boundary_max_length"
+ ],
+ "R4": [
+  "tests/test_cleanroom_hidden_577d1d.py::TestSlugifyCommand::test_r4_semantic_equivalence_string_vs_argv"
+ ]
+}

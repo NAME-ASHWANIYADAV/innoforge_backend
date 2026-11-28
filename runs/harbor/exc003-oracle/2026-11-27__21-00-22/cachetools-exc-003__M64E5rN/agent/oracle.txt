@@ -1,0 +1,2 @@
+error: patch failed: src/cachetools/func.py:12
+error: src/cachetools/func.py: patch does not apply

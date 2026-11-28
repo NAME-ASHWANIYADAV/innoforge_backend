@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="5" time="3.869" timestamp="2026-11-28T00:03:02.867322+00:00" hostname="USER"><testcase classname="tests.test_cleanroom_hidden_577d1d.TestSlugifyCommand" name="test_r2_replaces_non_safe_chars_collapses_hyphens" time="0.002" /><testcase classname="tests.test_cleanroom_hidden_577d1d.TestSlugifyCommand" name="test_r3_truncates_at_hyphen_boundary_max_length" time="0.001"><failure message="AssertionError: assert 201 == 200&#10; +  where 201 = len('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')">self = &lt;test_cleanroom_hidden_577d1d.TestSlugifyCommand object at 0x000001F3F08292E0&gt;
+
+    def test_r3_truncates_at_hyphen_boundary_max_length(self):
+        """
+        What: R3 - Output length respects max_length (default 200) by truncating at a hyphen boundary.
+        How: Use a long repeating string with custom max_length; verify exact truncated length and boundary.
+        Why: Prevents mid-word cuts and enforces the hard length limit.
+        """
+        long_input = "a" * 250
+        result = slugify_command(long_input, max_length=50)
+        assert result == "a" * 50
+        assert len(result) == 50
+        # Default max_length=200
+        result_default = slugify_command("a" * 250)
+&gt;       assert len(result_default) == 200
+E       AssertionError: assert 201 == 200
+E        +  where 201 = len('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
+
+tests\test_cleanroom_hidden_577d1d.py:58: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_577d1d.TestSlugifyCommand" name="test_r4_semantic_equivalence_string_vs_argv" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_577d1d.TestSlugifyCommand" name="test_r1_accepts_string_or_sequence_returns_safe_chars" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_577d1d.TestSlugifyCommand" name="test_r3_strips_leading_trailing_hyphens" time="0.001" /></testsuite></testsuites>

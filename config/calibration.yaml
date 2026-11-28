@@ -1,0 +1,20 @@
+# S5 calibration sampling policy (Tier-2; read by gauntlet/s5_calibration/banding.py).
+# Sample counts are CONFIG-DRIVEN - never hardcoded. Freeze this file before the bulk run
+# (set frozen_on) so banding is pre-registered, not tuned post hoc.
+
+frozen_on: 2026-11-28           # frozen BEFORE the final-five calibration run
+
+bulk:                           # every certified task
+  n_per_model: 3
+  temperature: 0.7
+  plus_one_at_temp0: true       # +1 deterministic run; byte-identical replicates collapse to effective_n
+showcase:                       # hero/demo tasks only
+  n_per_model: 8
+  temperature: 0.7
+  plus_one_at_temp0: true
+
+band:                           # RL-buyer band (Epoch: 2-70%); ship iff Wilson 95% interval intersects it
+  low: 0.02
+  high: 0.70
+too_hard_posterior: 0.80        # reject TOO_HARD only when beta-binomial P(pass < band.low) > this
+cache_dir: runs/calibration_cache

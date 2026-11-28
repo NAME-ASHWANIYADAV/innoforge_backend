@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="12" skipped="0" tests="12" time="3.704" timestamp="2026-11-26T13:40:50.619228+00:00" hostname="2b1802b528a4"><testcase classname="tests.test_func.TTLDecoratorTest" name="test_decorator_typed" time="0.043"><failure message="NotImplementedError: excised by GAUNTLET: ttl_cache">self = &lt;tests.test_func.TTLDecoratorTest testMethod=test_decorator_typed&gt;
+
+    def test_decorator_typed(self):
+&gt;       cached = self.decorator(maxsize=2, typed=True)(lambda n: n)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_func.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_func.py:14: in decorator
+    return self.DECORATOR(maxsize, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+maxsize = 2, ttl = 600, timer = &lt;built-in function monotonic&gt;, typed = True
+
+    def ttl_cache(maxsize=128, ttl=600, timer=time.monotonic, typed=False):
+&gt;       raise NotImplementedError("excised by GAUNTLET: ttl_cache")
+E       NotImplementedError: excised by GAUNTLET: ttl_cache
+
+src/cachetools/func.py:91: NotImplementedError</failure></testcase><testcase classname="tests.test_func.TTLDecoratorTest" name="test_decorator_nocache" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: ttl_cache">self = &lt;tests.test_func.TTLDecoratorTest testMethod=test_decorator_nocache&gt;
+
+    def test_decorator_nocache(self):
+&gt;       cached = self.decorator(maxsize=0)(lambda n: n)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_func.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_func.py:14: in decorator
+    return self.DECORATOR(maxsize, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+maxsize = 0, ttl = 600, timer = &lt;built-in function monotonic&gt;, typed = False
+
+    def ttl_cache(maxsize=128, ttl=600, timer=time.monotonic, typed=False):
+&gt;       raise NotImplementedError("excised by GAUNTLET: ttl_cache")
+E       NotImplementedError: excised by GAUNTLET: ttl_cache
+
+src/cachetools/func.py:91: NotImplementedError</failure></testcase><testcase classname="tests.test_func.TTLDecoratorTest" name="test_stacked_decorators" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: ttl_cache">self = &lt;tests.test_func.TTLDecoratorTest testMethod=test_stacked_decorators&gt;
+
+    def test_stacked_decorators(self):
+&gt;       inner_wrapper = self.decorator(maxsize=2)(lambda n: n)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_func.py:136: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_func.py:14: in decorator
+    return self.DECORATOR(maxsize, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+maxsize = 2, ttl = 600, timer = &lt;built-in function monotonic&gt;, typed = False
+
+    def ttl_cache(maxsize=128, ttl=600, timer=time.monotonic, typed=False):
+&gt;       raise NotImplementedError("excised by GAUNTLET: ttl_cache")
+E       NotImplementedError: excised by GAUNTLET: ttl_cache
+
+src/cachetools/func.py:91: NotImplementedError</failure></testcase><testcase classname="tests.test_func.TTLDecoratorTest" name="test_decorator_needs_rlock" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: ttl_cache">self = &lt;tests.test_func.TTLDecoratorTest testMethod=test_decorator_needs_rlock&gt;
+
+    def test_decorator_needs_rlock(self):
+        """This will deadlock on a cache that uses a regular lock.
+        https://github.com/python/cpython/blob/3.13/Lib/test/test_functools.py#L1791
+    
+        """
+    
+&gt;       cached = self.decorator(lambda n: n)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_func.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_func.py:14: in decorator
+    return self.DECORATOR(maxsize, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+maxsize = &lt;function DecoratorTestMixin.test_decorator_needs_rlock.&lt;locals&gt;.&lt;lambda&gt; at 0x7d5ef014d6c0&gt;
+ttl = 600, timer = &lt;built-in function monotonic&gt;, typed = False
+
+    def ttl_cache(maxsize=128, ttl=600, timer=time.monotonic, typed=False):
+&gt;       raise NotImplementedError("excised by GAUNTLET: ttl_cache")
+E       NotImplementedError: excised by GAUNTLET: ttl_cache
+
+src/cachetools/func.py:91: NotImplementedError</failure></testcase><testcase classname="tests.test_func.TTLDecoratorTest" name="test_decorator_clear" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: ttl_cache">self = &lt;tests.test_func.TTLDecoratorTest testMethod=test_decorator_clear&gt;
+
+    def test_decorator_clear(self):
+&gt;       cached = self.decorator(maxsize=2)(lambda n: n)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_func.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_func.py:14: in decorator
+    return self.DECORATOR(maxsize, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+maxsize = 2, ttl = 600, timer = &lt;built-in function monotonic&gt;, typed = False
+
+    def ttl_cache(maxsize=128, ttl=600, timer=time.monotonic, typed=False):
+&gt;       raise NotImplementedError("excised by GAUNTLET: ttl_cache")
+E       NotImplementedError: excised by GAUNTLET: ttl_cache
+
+src/cachetools/func.py:91: NotImplementedError</failure></testcase><testcase classname="tests.test_func.TTLDecoratorTest" name="test_decorator_unbound" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: ttl_cache">self = &lt;tests.test_func.TTLDecoratorTest testMethod=test_decorator_unbound&gt;
+
+    def test_decorator_unbound(self):
+&gt;       cached = self.decorator(maxsize=None)(lambda n: n)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_func.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_func.py:14: in decorator
+    return self.DECORATOR(maxsize, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+maxsize = None, ttl = 600, timer = &lt;built-in function monotonic&gt;, typed = False
+
+    def ttl_cache(maxsize=128, ttl=600, timer=time.monotonic, typed=False):
+&gt;       raise NotImplementedError("excised by GAUNTLET: ttl_cache")
+E       NotImplementedError: excised by GAUNTLET: ttl_cache
+
+src/cachetools/func.py:91: NotImplementedError</failure></testcase><testcase classname="tests.test_func.TTLDecoratorTest" name="test_ttl_expire_unbound" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: ttl_cache">self = &lt;tests.test_func.TTLDecoratorTest testMethod=test_ttl_expire_unbound&gt;
+
+    def test_ttl_expire_unbound(self):
+        timer = self.Timer()
+&gt;       cached = cachetools.func.ttl_cache(maxsize=None, ttl=1, timer=timer)(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            lambda n: n
+        )
+
+tests/test_func.py:249: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+maxsize = None, ttl = 1
+timer = &lt;tests.test_func.TTLDecoratorTest.Timer object at 0x7d5ef026e0c0&gt;
+typed = False
+
+    def ttl_cache(maxsize=128, ttl=600, timer=time.monotonic, typed=False):
+&gt;       raise NotImplementedError("excised by GAUNTLET: ttl_cache")
+E       NotImplementedError: excised by GAUNTLET: ttl_cache
+
+src/cachetools/func.py:91: NotImplementedError</failure></testcase><testcase classname="tests.test_func.TTLDecoratorTest" name="test_ttl_datetime" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: ttl_cache">self = &lt;tests.test_func.TTLDecoratorTest testMethod=test_ttl_datetime&gt;
+
+    def test_ttl_datetime(self):
+        from datetime import datetime, timedelta
+    
+&gt;       cached = self.decorator(maxsize=2, ttl=timedelta(days=1), timer=datetime.now)(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            lambda n: n
+        )
+
+tests/test_func.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_func.py:14: in decorator
+    return self.DECORATOR(maxsize, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+maxsize = 2, ttl = datetime.timedelta(days=1)
+timer = &lt;built-in method now of type object at 0x7d5ef0f23b20&gt;, typed = False
+
+    def ttl_cache(maxsize=128, ttl=600, timer=time.monotonic, typed=False):
+&gt;       raise NotImplementedError("excised by GAUNTLET: ttl_cache")
+E       NotImplementedError: excised by GAUNTLET: ttl_cache
+
+src/cachetools/func.py:91: NotImplementedError</failure></testcase><testcase classname="tests.test_func.TTLDecoratorTest" name="test_decorator_user_function" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: ttl_cache">self = &lt;tests.test_func.TTLDecoratorTest testMethod=test_decorator_user_function&gt;
+
+    def test_decorator_user_function(self):
+&gt;       cached = self.decorator(lambda n: n)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_func.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_func.py:14: in decorator
+    return self.DECORATOR(maxsize, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+maxsize = &lt;function DecoratorTestMixin.test_decorator_user_function.&lt;locals&gt;.&lt;lambda&gt; at 0x7d5ef014e5c0&gt;
+ttl = 600, timer = &lt;built-in function monotonic&gt;, typed = False
+
+    def ttl_cache(maxsize=128, ttl=600, timer=time.monotonic, typed=False):
+&gt;       raise NotImplementedError("excised by GAUNTLET: ttl_cache")
+E       NotImplementedError: excised by GAUNTLET: ttl_cache
+
+src/cachetools/func.py:91: NotImplementedError</failure></testcase><testcase classname="tests.test_func.TTLDecoratorTest" name="test_ttl_expire" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: ttl_cache">self = &lt;tests.test_func.TTLDecoratorTest testMethod=test_ttl_expire&gt;
+
+    def test_ttl_expire(self):
+        timer = self.Timer()
+&gt;       cached = cachetools.func.ttl_cache(maxsize=2, ttl=1, timer=timer)(lambda n: n)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_func.py:231: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+maxsize = 2, ttl = 1
+timer = &lt;tests.test_func.TTLDecoratorTest.Timer object at 0x7d5ef026d970&gt;
+typed = False
+
+    def ttl_cache(maxsize=128, ttl=600, timer=time.monotonic, typed=False):
+&gt;       raise NotImplementedError("excised by GAUNTLET: ttl_cache")
+E       NotImplementedError: excised by GAUNTLET: ttl_cache
+
+src/cachetools/func.py:91: NotImplementedError</failure></testcase><testcase classname="tests.test_func.TTLDecoratorTest" name="test_decorator" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: ttl_cache">self = &lt;tests.test_func.TTLDecoratorTest testMethod=test_decorator&gt;
+
+    def test_decorator(self):
+&gt;       cached = self.decorator(maxsize=2)(lambda n: n)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_func.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_func.py:14: in decorator
+    return self.DECORATOR(maxsize, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+maxsize = 2, ttl = 600, timer = &lt;built-in function monotonic&gt;, typed = False
+
+    def ttl_cache(maxsize=128, ttl=600, timer=time.monotonic, typed=False):
+&gt;       raise NotImplementedError("excised by GAUNTLET: ttl_cache")
+E       NotImplementedError: excised by GAUNTLET: ttl_cache
+
+src/cachetools/func.py:91: NotImplementedError</failure></testcase><testcase classname="tests.test_func.TTLDecoratorTest" name="test_decorator_method" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: ttl_cache">self = &lt;tests.test_func.TTLDecoratorTest testMethod=test_decorator_method&gt;
+
+    def test_decorator_method(self):
+        """Though it is not encouraged, like functools.lru_cache, the
+        cachetools.func decorators may be used on methods, too.
+    
+        """
+    
+&gt;       decorator = self.decorator(maxsize=2)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_func.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_func.py:14: in decorator
+    return self.DECORATOR(maxsize, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+maxsize = 2, ttl = 600, timer = &lt;built-in function monotonic&gt;, typed = False
+
+    def ttl_cache(maxsize=128, ttl=600, timer=time.monotonic, typed=False):
+&gt;       raise NotImplementedError("excised by GAUNTLET: ttl_cache")
+E       NotImplementedError: excised by GAUNTLET: ttl_cache
+
+src/cachetools/func.py:91: NotImplementedError</failure></testcase></testsuite></testsuites>

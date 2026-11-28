@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 39,
+ "text": "## Feature\nParse comma-separated key=value pairs into a dictionary\n\n## Requirements\nR1. Parse a string of key=value pairs separated by a configurable delimiter into a dict[str, str]\nR2. Support custom pair separator and key-value separator via keyword-only arguments\nR3. Raise ValueError with descriptive message for malformed pairs missing the key-value separator\nR4. Return empty dictionary for empty input string\nR5. Preserve all whitespace in keys and values unless caller explicitly strips\n\n## Interface\ntarget_file: src/click/_params.py\ndef parse_key_value_pairs(value: str, *, pair_sep: str = \",\", kv_sep: str = \"=\") -> dict[str, str]\n\n## Examples\n>>> parse_key_value_pairs(\"a=1,b=2,c=3\")\n{'a': '1', 'b': '2', 'c': '3'}\n>>> parse_key_value_pairs(\"x=foo;y=bar\", pair_sep=\";\")\n{'x': 'foo', 'y': 'bar'}\n>>> parse_key_value_pairs(\"key:value\", kv_sep=\":\")\n{'key': 'value'}\n>>> parse_key_value_pairs(\"\")\n{}\n>>> parse_key_value_pairs(\"a=1,b\")\nTraceback (most recent call last):\n    ...\nValueError: Malformed pair 'b': expected key=value format\n>>> parse_key_value_pairs(\"  k = v  , x = y \", pair_sep=\",\", kv_sep=\"=\")\n{'  k ': ' v  ', ' x ': ' y '}\n>>> parse_key_value_pairs(\"a=1,b=2,\", pair_sep=\",\")\n{'a': '1', 'b': '2'}\n>>> parse_key_value_pairs(\"a=1,b=2,c=3\", pair_sep=\",\", kv_sep=\"=\")\n{'a': '1', 'b': '2', 'c': '3'}\n\n## Out of scope\nType conversion (values remain strings), nested structures, duplicate key handling (last occurrence wins), quoted separators or escape sequences",
+ "prompt_tokens": 3271,
+ "completion_tokens": 2009
+}

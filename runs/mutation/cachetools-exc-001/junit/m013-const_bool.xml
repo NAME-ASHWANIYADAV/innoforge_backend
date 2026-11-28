@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="7" skipped="0" tests="38" time="0.566" timestamp="2026-11-26T17:45:01.534906+00:00" hostname="USER"><testcase classname="tests.test_func.LRUDecoratorTest" name="test_decorator_typed" time="0.011" /><testcase classname="tests.test_func.LRUDecoratorTest" name="test_decorator_needs_rlock" time="0.002" /><testcase classname="tests.test_func.LRUDecoratorTest" name="test_decorator_nocache" time="0.001" /><testcase classname="tests.test_func.LRUDecoratorTest" name="test_decorator_clear" time="0.001" /><testcase classname="tests.test_func.LRUDecoratorTest" name="test_stacked_decorators" time="0.001" /><testcase classname="tests.test_func.LRUDecoratorTest" name="test_decorator_user_function" time="0.001" /><testcase classname="tests.test_func.LRUDecoratorTest" name="test_decorator_unbound" time="0.001" /><testcase classname="tests.test_func.LRUDecoratorTest" name="test_decorator" time="0.001" /><testcase classname="tests.test_func.LRUDecoratorTest" name="test_decorator_method" time="0.001" /><testcase classname="tests.test_func.RRDecoratorTest" name="test_decorator_user_function" time="0.002"><failure message="AssertionError: {'maxsize': 128, 'typed': True} != {'maxsize': 128, 'typed': False}&#10;- {'maxsize': 128, 'typed': True}&#10;?                           ^^^&#10;&#10;+ {'maxsize': 128, 'typed': False}&#10;?                           ^^^^">self = &lt;tests.test_func.RRDecoratorTest testMethod=test_decorator_user_function&gt;
+
+    def test_decorator_user_function(self):
+        cached = self.decorator(lambda n: n)
+&gt;       self.assertEqual(cached.cache_parameters(), {"maxsize": 128, "typed": False})
+E       AssertionError: {'maxsize': 128, 'typed': True} != {'maxsize': 128, 'typed': False}
+E       - {'maxsize': 128, 'typed': True}
+E       ?                           ^^^
+E       
+E       + {'maxsize': 128, 'typed': False}
+E       ?                           ^^^^
+
+tests\test_func.py:75: AssertionError</failure></testcase><testcase classname="tests.test_func.RRDecoratorTest" name="test_decorator_needs_rlock" time="0.001" /><testcase classname="tests.test_func.RRDecoratorTest" name="test_decorator_method" time="0.001" /><testcase classname="tests.test_func.RRDecoratorTest" name="test_decorator_clear" time="0.001"><failure message="AssertionError: {'maxsize': 2, 'typed': True} != {'maxsize': 2, 'typed': False}&#10;- {'maxsize': 2, 'typed': True}&#10;?                         ^^^&#10;&#10;+ {'maxsize': 2, 'typed': False}&#10;?                         ^^^^">self = &lt;tests.test_func.RRDecoratorTest testMethod=test_decorator_clear&gt;
+
+    def test_decorator_clear(self):
+        cached = self.decorator(maxsize=2)(lambda n: n)
+&gt;       self.assertEqual(cached.cache_parameters(), {"maxsize": 2, "typed": False})
+E       AssertionError: {'maxsize': 2, 'typed': True} != {'maxsize': 2, 'typed': False}
+E       - {'maxsize': 2, 'typed': True}
+E       ?                         ^^^
+E       
+E       + {'maxsize': 2, 'typed': False}
+E       ?                         ^^^^
+
+tests\test_func.py:29: AssertionError</failure></testcase><testcase classname="tests.test_func.RRDecoratorTest" name="test_decorator" time="0.001"><failure message="AssertionError: {'maxsize': 2, 'typed': True} != {'maxsize': 2, 'typed': False}&#10;- {'maxsize': 2, 'typed': True}&#10;?                         ^^^&#10;&#10;+ {'maxsize': 2, 'typed': False}&#10;?                         ^^^^">self = &lt;tests.test_func.RRDecoratorTest testMethod=test_decorator&gt;
+
+    def test_decorator(self):
+        cached = self.decorator(maxsize=2)(lambda n: n)
+&gt;       self.assertEqual(cached.cache_parameters(), {"maxsize": 2, "typed": False})
+E       AssertionError: {'maxsize': 2, 'typed': True} != {'maxsize': 2, 'typed': False}
+E       - {'maxsize': 2, 'typed': True}
+E       ?                         ^^^
+E       
+E       + {'maxsize': 2, 'typed': False}
+E       ?                         ^^^^
+
+tests\test_func.py:18: AssertionError</failure></testcase><testcase classname="tests.test_func.RRDecoratorTest" name="test_decorator_nocache" time="0.002"><failure message="AssertionError: {'maxsize': 0, 'typed': True} != {'maxsize': 0, 'typed': False}&#10;- {'maxsize': 0, 'typed': True}&#10;?                         ^^^&#10;&#10;+ {'maxsize': 0, 'typed': False}&#10;?                         ^^^^">self = &lt;tests.test_func.RRDecoratorTest testMethod=test_decorator_nocache&gt;
+
+    def test_decorator_nocache(self):
+        cached = self.decorator(maxsize=0)(lambda n: n)
+&gt;       self.assertEqual(cached.cache_parameters(), {"maxsize": 0, "typed": False})
+E       AssertionError: {'maxsize': 0, 'typed': True} != {'maxsize': 0, 'typed': False}
+E       - {'maxsize': 0, 'typed': True}
+E       ?                         ^^^
+E       
+E       + {'maxsize': 0, 'typed': False}
+E       ?                         ^^^^
+
+tests\test_func.py:40: AssertionError</failure></testcase><testcase classname="tests.test_func.RRDecoratorTest" name="test_stacked_decorators" time="0.001"><failure message="AssertionError: {'maxsize': 2, 'typed': True} != {'maxsize': 2, 'typed': False}&#10;- {'maxsize': 2, 'typed': True}&#10;?                         ^^^&#10;&#10;+ {'maxsize': 2, 'typed': False}&#10;?                         ^^^^">self = &lt;tests.test_func.RRDecoratorTest testMethod=test_stacked_decorators&gt;
+
+    def test_stacked_decorators(self):
+        inner_wrapper = self.decorator(maxsize=2)(lambda n: n)
+        outer_wrapper = self.decorator(maxsize=3, typed=True)(inner_wrapper)
+        self.assertIs(outer_wrapper.__wrapped__, inner_wrapper)
+&gt;       self.assertEqual(
+            inner_wrapper.cache_parameters(), {"maxsize": 2, "typed": False}
+        )
+E       AssertionError: {'maxsize': 2, 'typed': True} != {'maxsize': 2, 'typed': False}
+E       - {'maxsize': 2, 'typed': True}
+E       ?                         ^^^
+E       
+E       + {'maxsize': 2, 'typed': False}
+E       ?                         ^^^^
+
+tests\test_func.py:139: AssertionError</failure></testcase><testcase classname="tests.test_func.RRDecoratorTest" name="test_decorator_typed" time="0.001" /><testcase classname="tests.test_func.RRDecoratorTest" name="test_decorator_unbound" time="0.001"><failure message="AssertionError: {'maxsize': None, 'typed': True} != {'maxsize': None, 'typed': False}&#10;- {'maxsize': None, 'typed': True}&#10;?                            ^^^&#10;&#10;+ {'maxsize': None, 'typed': False}&#10;?                            ^^^^">self = &lt;tests.test_func.RRDecoratorTest testMethod=test_decorator_unbound&gt;
+
+    def test_decorator_unbound(self):
+        cached = self.decorator(maxsize=None)(lambda n: n)
+&gt;       self.assertEqual(cached.cache_parameters(), {"maxsize": None, "typed": False})
+E       AssertionError: {'maxsize': None, 'typed': True} != {'maxsize': None, 'typed': False}
+E       - {'maxsize': None, 'typed': True}
+E       ?                            ^^^
+E       
+E       + {'maxsize': None, 'typed': False}
+E       ?                            ^^^^
+
+tests\test_func.py:51: AssertionError</failure></testcase><testcase classname="tests.test_func.RRDecoratorTest" name="test_rr_choice" time="0.001"><failure message="AssertionError: {'maxsize': 2, 'typed': True} != {'maxsize': 2, 'typed': False}&#10;- {'maxsize': 2, 'typed': True}&#10;?                         ^^^&#10;&#10;+ {'maxsize': 2, 'typed': False}&#10;?                         ^^^^">self = &lt;tests.test_func.RRDecoratorTest testMethod=test_rr_choice&gt;
+
+    def test_rr_choice(self):
+        cached = cachetools.func.rr_cache(maxsize=2, choice=min)(lambda n: n)
+&gt;       self.assertEqual(cached.cache_parameters(), {"maxsize": 2, "typed": False})
+E       AssertionError: {'maxsize': 2, 'typed': True} != {'maxsize': 2, 'typed': False}
+E       - {'maxsize': 2, 'typed': True}
+E       ?                         ^^^
+E       
+E       + {'maxsize': 2, 'typed': False}
+E       ?                         ^^^^
+
+tests\test_func.py:197: AssertionError</failure></testcase><testcase classname="tests.test_func.FIFODecoratorTest" name="test_decorator_needs_rlock" time="0.001" /><testcase classname="tests.test_func.FIFODecoratorTest" name="test_stacked_decorators" time="0.001" /><testcase classname="tests.test_func.FIFODecoratorTest" name="test_decorator_nocache" time="0.001" /><testcase classname="tests.test_func.FIFODecoratorTest" name="test_method_typed" time="0.001" /><testcase classname="tests.test_func.FIFODecoratorTest" name="test_decorator" time="0.001" /><testcase classname="tests.test_func.FIFODecoratorTest" name="test_decorator_typed" time="0.002" /><testcase classname="tests.test_func.FIFODecoratorTest" name="test_decorator_unbound" time="0.001" /><testcase classname="tests.test_func.FIFODecoratorTest" name="test_decorator_method" time="0.001" /><testcase classname="tests.test_func.FIFODecoratorTest" name="test_decorator_user_function" time="0.002" /><testcase classname="tests.test_func.FIFODecoratorTest" name="test_decorator_clear" time="0.001" /><testcase classname="tests.test_func.LFUDecoratorTest" name="test_decorator_typed" time="0.001" /><testcase classname="tests.test_func.LFUDecoratorTest" name="test_decorator_clear" time="0.001" /><testcase classname="tests.test_func.LFUDecoratorTest" name="test_decorator_method" time="0.001" /><testcase classname="tests.test_func.LFUDecoratorTest" name="test_stacked_decorators" time="0.003" /><testcase classname="tests.test_func.LFUDecoratorTest" name="test_decorator" time="0.001" /><testcase classname="tests.test_func.LFUDecoratorTest" name="test_decorator_needs_rlock" time="0.001" /><testcase classname="tests.test_func.LFUDecoratorTest" name="test_decorator_unbound" time="0.001" /><testcase classname="tests.test_func.LFUDecoratorTest" name="test_decorator_user_function" time="0.001" /><testcase classname="tests.test_func.LFUDecoratorTest" name="test_decorator_nocache" time="0.002" /></testsuite></testsuites>

@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks\\cachetools-exc-003"
+    },
+    "trial_name": "cachetools-exc-003__dMuYUf6",
+    "trials_dir": "runs\\harbor\\exc003-nop\\2026-11-27__20-57-24",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "77076ca5-fc47-4493-b5fb-d55b0819dc96"
+}

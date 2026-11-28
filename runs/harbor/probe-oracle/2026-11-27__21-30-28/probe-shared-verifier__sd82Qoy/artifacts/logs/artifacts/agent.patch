@@ -1,0 +1,17 @@
+diff --git a/src/cachetools/probeutil.py b/src/cachetools/probeutil.py
+new file mode 100644
+index 0000000..f74d6a6
+--- /dev/null
++++ b/src/cachetools/probeutil.py
+@@ -0,0 +1,11 @@
++"""Probe feature: tiny public helpers (template-validation only)."""
++
++
++def probe_add(a, b):
++    """Return the sum of two values."""
++    return a + b
++
++
++def probe_join(parts, sep="-"):
++    """Join string parts with a separator."""
++    return sep.join(str(p) for p in parts)

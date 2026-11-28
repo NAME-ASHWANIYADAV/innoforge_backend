@@ -1,0 +1,60 @@
+from __future__ import annotations
+
+import click
+from click import Command, Context, Parameter
+
+
+def render_options_markdown(command: "click.Command", ctx: "click.Context | None" = None) -> str:
+    """Render a Click command's options as a Markdown reference section.
+
+    Args:
+        command: The Click command to document.
+        ctx: Optional Click context (unused, kept for API compatibility).
+
+    Returns:
+        A Markdown string documenting the command's options.
+    """
+    lines = ["## Options"]
+
+    for param in command.params:
+        if param.param_type_name != "option":
+            continue
+
+        # Build option strings for heading
+        opt_strings = " / ".join(f"`{opt}`" for opt in param.opts)
+
+        # Add type annotation for non-flags
+        if not param.is_flag and param.type is not None:
+            type_name = getattr(param.type, "name", str(param.type)).lower()
+            opt_strings += f" `<{type_name}>`"
+
+        lines.append(f"### {opt_strings}")
+
+        # Help text
+        if param.help:
+            lines.append(param.help)
+
+        # Default value
+        default = param.default
+        if default is not None or param.is_flag:
+            # For flags, default is False if not explicitly set
+            if param.is_flag and default is None:
+                default = False
+            lines.append(f"**Default:** `{default}`")
+
+        # Type
+        if param.is_flag:
+            type_display = "flag"
+        elif param.type is not None:
+            type_display = getattr(param.type, "name", str(param.type)).lower()
+        else:
+            type_display = "string"
+        lines.append(f"**Type:** `{type_display}`")
+
+        lines.append("")  # Empty line between options
+
+    # Remove trailing empty line
+    if lines and lines[-1] == "":
+        lines.pop()
+
+    return "\n".join(lines)

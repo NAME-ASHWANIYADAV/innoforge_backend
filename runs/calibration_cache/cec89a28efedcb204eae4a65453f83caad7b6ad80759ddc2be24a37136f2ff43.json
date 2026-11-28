@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 21,
+ "text": "## Feature\nA pure string helper that joins and shell-quotes a command argv for human-readable display.\n\n## Requirements\nR1. Accept a sequence of strings (argv) and return a single string with arguments joined by a single space, each argument quoted per POSIX shell rules only when necessary.\nR2. An argument containing only ASCII letters, digits, or any of `@%+=:,./_-` is emitted unquoted; all other arguments (including empty string) are wrapped in single quotes with embedded single quotes escaped as `'\\''`.\nR3. Empty sequence returns empty string; sequence with one empty string returns `''`.\nR4. Pure and deterministic: same input always yields byte-identical output.\n\n## Interface\ntarget_file: src/click/shell.py\ndef quote_command(argv: cabc.Sequence[str]) -> str\n\n## Examples\n>>> quote_command([\"echo\", \"hello world\"])\n\"echo 'hello world'\"\n>>> quote_command([\"ls\", \"-la\", \"/path/with spaces\"])\n\"ls -la '/path/with spaces'\"\n>>> quote_command([\"git\", \"commit\", \"-m\", \"it's done\"])\n\"git commit -m 'it'\\\\''s done'\"\n>>> quote_command([])\n\"\"\n>>> quote_command([\"\"])\n\"''\"\n>>> quote_command([\"simple\", \"args\", \"no-quotes-needed\"])\n\"simple args no-quotes-needed\"\n>>> quote_command([\"path/to/file\", \"arg_with_underscore\", \"arg-with-dash\"])\n\"path/to/file arg_with_underscore arg-with-dash\"\n\n## Out of scope\nActual shell execution safety (use shlex.quote for that); Windows cmd/PowerShell quoting rules.",
+ "prompt_tokens": 3151,
+ "completion_tokens": 2911
+}

@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 45,
+ "text": "## Feature\nValidation helper that ensures a string value matches one of a set of allowed choices, raising a precise ValueError with the allowed options listed on mismatch.\n\n## Requirements\nR1. Return the input value unchanged when it exactly matches one of the allowed choices (case-sensitive by default).\nR2. Raise ValueError with message \"Invalid value '{value}'. Allowed choices: {choices}.\" when the value is not in the allowed set, where choices are formatted as a comma-separated list of single-quoted strings.\nR3. When case_sensitive=False, perform case-insensitive matching but return the canonical choice from the allowed list (preserving its original casing).\n\n## Interface\ntarget_file: src/click/validation.py\ndef validate_choice(value: str, choices: cabc.Sequence[str], *, case_sensitive: bool = True) -> str\n\n## Examples\n>>> validate_choice(\"foo\", [\"foo\", \"bar\", \"baz\"])\n'foo'\n>>> validate_choice(\"FOO\", [\"foo\", \"bar\", \"baz\"], case_sensitive=False)\n'foo'\n>>> validate_choice(\"qux\", [\"foo\", \"bar\", \"baz\"])\nTraceback (most recent call last):\n    ...\nValueError: Invalid value 'qux'. Allowed choices: 'foo', 'bar', 'baz'.\n>>> validate_choice(\"FOO\", [\"foo\", \"bar\", \"baz\"])\nTraceback (most recent call last):\n    ...\nValueError: Invalid value 'FOO'. Allowed choices: 'foo', 'bar', 'baz'.\n>>> validate_choice(\"BaR\", [\"foo\", \"bar\", \"baz\"], case_sensitive=False)\n'bar'\n\n## Out of scope\nNumeric range validation, regex pattern validation, or validation of non-string types.",
+ "prompt_tokens": 3306,
+ "completion_tokens": 2275
+}

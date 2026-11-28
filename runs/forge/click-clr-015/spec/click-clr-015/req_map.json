@@ -1,0 +1,18 @@
+{
+ "R1": [
+  "tests/test_cleanroom_hidden_66ad93.py::TestValidateChoice::test_exact_match_returns_value_unchanged"
+ ],
+ "R2": [
+  "tests/test_cleanroom_hidden_66ad93.py::TestValidateChoice::test_case_sensitive_rejects_different_case"
+ ],
+ "R3": [
+  "tests/test_cleanroom_hidden_66ad93.py::TestValidateChoice::test_case_insensitive_match_returns_canonical_choice",
+  "tests/test_cleanroom_hidden_66ad93.py::TestValidateChoice::test_case_insensitive_match_preserves_mixed_case_choices"
+ ],
+ "R4": [
+  "tests/test_cleanroom_hidden_66ad93.py::TestValidateChoice::test_invalid_value_raises_valueerror_with_formatted_message"
+ ],
+ "R5": [
+  "tests/test_cleanroom_hidden_66ad93.py::TestValidateChoice::test_error_message_formats_choices_as_comma_separated_single_quoted"
+ ]
+}

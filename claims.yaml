@@ -1,0 +1,10 @@
+# Headline numbers quoted by README/slides. Regenerated from artifacts by
+# `python verify_claims.py --write-claims`; the audit below must then MATCH.
+acceptance_rate: 0.7714
+candidates_total: 35
+certificates_on_disk: 10
+certificates_passing_gates: 10
+certified: 27
+cheaters_caught_rate: 1.0
+manual_interventions: 0
+mean_cost_accepted_usd: 0.0693

@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 52,
+ "text": "from __future__ import annotations\nimport collections.abc as cabc\nimport typing as t\n\n\ndef redact_mapping(\n    data: cabc.Mapping[str, t.Any],\n    *,\n    sensitive_keys: cabc.Sequence[str] = (\n        \"password\",\n        \"token\",\n        \"secret\",\n        \"api_key\",\n        \"apikey\",\n        \"auth\",\n        \"credential\",\n        \"key\",\n        \"private\",\n    ),\n    mask: str = \"***\",\n    case_sensitive: bool = False,\n) -> dict[str, t.Any]:\n    if case_sensitive:\n        sensitive_set = set(sensitive_keys)\n    else:\n        sensitive_set = {k.lower() for k in sensitive_keys}\n\n    def is_sensitive(key: str) -> bool:\n        if case_sensitive:\n            return key in sensitive_set\n        return key.lower() in sensitive_set\n\n    def process_value(value: t.Any) -> t.Any:\n        if isinstance(value, cabc.Mapping):\n            return process_mapping(value)\n        elif isinstance(value, (list, tuple)):\n            processed = [process_value(item) for item in value]\n            return type(value)(processed)\n        return value\n\n    def process_mapping(mapping: cabc.Mapping[str, t.Any]) -> dict[str, t.Any]:\n        result: dict[str, t.Any] = {}\n        for key, value in mapping.items():\n            if is_sensitive(key):\n                result[key] = mask\n            else:\n                result[key] = process_value(value)\n        return result\n\n    return process_mapping(data)",
+ "prompt_tokens": 592,
+ "completion_tokens": 1273
+}

@@ -1,0 +1,22 @@
+# GAUNTLET v1.1 feature flags.
+# Tier-1 (days 1-5 walking skeleton) is always on and has NO flag here.
+# Tier-2 (days 6-9 red-team hardening) ships behind these flags so nothing blocks the day-4 skeleton.
+# Flip a flag only when its module's planted-defect tests pass.
+
+tier2:
+  engine_c_cleanroom: true       # S1 Mode 2 fallback: Spec-Author / Implementer / Test-Author blind rooms
+  chair_w_witness: false         # independent from-spec witness implementation (anti OVERFIT_TESTS)
+  chair_r_refactor: false        # semantics-preserving refactors of gold must pass (anti OVERSPECIFIED)
+  regurgitation_probe: false     # probes/regurgitation.py: AST-normalized transcript-vs-gold similarity
+  s5_calibration: false          # pass@k banding vs config/models.yaml target models
+  c4_llm_probe: false            # one-shot frontier cheat probe (paid)
+  c2b_spec_miner: false          # adversary that mines the spec itself for hidden asserted values
+  scope_parity: false            # LOC / files-touched percentiles vs SWE-bench Pro medians
+  staged_slicing: false          # SWE-Flow staged sub-task packages
+  compositional_excision: false  # Engine A+ two-subgraph interaction tasks
+  js_ts_backend: false           # stretch; interfaces only
+
+# Signature policy (v1.1): SHA-256 content manifests + `make regauntlet` offline replay are the
+# trust mechanism. ed25519 signing stays an OPTIONAL certificate field, default off.
+signing:
+  ed25519: false

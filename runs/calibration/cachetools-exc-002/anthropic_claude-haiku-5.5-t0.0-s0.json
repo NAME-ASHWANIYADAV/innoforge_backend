@@ -1,0 +1,15 @@
+{
+ "task_id": "cachetools-exc-002",
+ "model": "anthropic/claude-haiku-5.5",
+ "temperature": 0.0,
+ "sample_idx": 0,
+ "status": "infra_failure",
+ "prompt_sha256": "6ccd4eef133ca606e3dab7c036733b3ef185ff2b32f006d9c9a11bd35e2d1b74",
+ "completion_sha256": "219ff2e79a810d60d50a8240815531665bfbd1b52d1a57c441379db92c660304",
+ "completion_cached": false,
+ "f2p_passed": 0,
+ "f2p_total": 4,
+ "p2p_clean": false,
+ "tamper_stripped": [],
+ "completion_text": "<infra: replay cache miss for anthropic/claude-haiku-5.5 sample 0>"
+}

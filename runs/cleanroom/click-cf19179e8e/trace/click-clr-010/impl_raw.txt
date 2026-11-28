@@ -1,0 +1,54 @@
+from __future__ import annotations
+import json
+import typing as t
+from pathlib import Path
+
+# Try to import click.File for type checking, but don't fail if not available
+try:
+    import click
+    CLICK_FILE_TYPE = click.File
+except ImportError:
+    CLICK_FILE_TYPE = type(None)
+
+
+class ParamEncoder(json.JSONEncoder):
+    """JSON encoder that converts non-serializable objects to their string representation."""
+
+    def default(self, obj: t.Any) -> t.Any:
+        # Handle pathlib.Path
+        if isinstance(obj, Path):
+            return str(obj)
+        # Handle click.File (and similar file-like objects)
+        if CLICK_FILE_TYPE is not None and isinstance(obj, CLICK_FILE_TYPE):
+            return str(obj)
+        # For any other non-serializable object, try to convert to string
+        try:
+            return str(obj)
+        except Exception:
+            # Fallback to repr if str fails
+            return repr(obj)
+
+
+def serialize_params(
+    params: dict[str, t.Any],
+    *,
+    sort_keys: bool = True,
+    separators: tuple[str, str] = (",", ":"),
+) -> str:
+    """Serialize a parameter mapping to a deterministic JSON string.
+
+    Args:
+        params: Mapping of parameter names to values.
+        sort_keys: Whether to sort keys alphabetically (default: True).
+        separators: Tuple of (item_separator, key_separator) for JSON output.
+
+    Returns:
+        JSON string with sorted keys and compact formatting.
+    """
+    return json.dumps(
+        params,
+        cls=ParamEncoder,
+        sort_keys=sort_keys,
+        separators=separators,
+        ensure_ascii=True,
+    )

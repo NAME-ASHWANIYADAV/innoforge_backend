@@ -1,0 +1,32 @@
+from __future__ import annotations
+import collections.abc as cabc
+import re
+
+_SIMPLE_PATTERN = re.compile(r'^[A-Za-z0-9@%_\-+=:,./]+$')
+
+def quote_command(argv: cabc.Sequence[str]) -> str:
+    """Return a shell-quoted command string for POSIX-like shells.
+
+    Each argument is quoted if it contains any shell metacharacters or
+    whitespace. Simple arguments (alphanumerics plus @%_-+=:,./) are left
+    unquoted. Empty arguments become ''.
+    """
+    if not argv:
+        return ""
+
+    def _quote_arg(arg: str) -> str:
+        if not arg:
+            return "''"
+        if _SIMPLE_PATTERN.match(arg):
+            return arg
+        # Escape backslashes first, then single quotes, dollar signs, and backticks.
+        # Order matters: backslash escaping must happen before we inject new backslashes.
+        escaped = (
+            arg.replace("\\", "\\\\")
+            .replace("'", "\\'")
+            .replace("$", "\\$")
+            .replace("`", "\\`")
+        )
+        return "'" + escaped + "'"
+
+    return " ".join(_quote_arg(arg) for arg in argv)

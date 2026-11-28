@@ -1,0 +1,12 @@
+{
+  "repo_url": "https://github.com/tkem/cachetools",
+  "commit_sha": "c5de5137153b301933922e47bc70b598970e0627",
+  "image_digest": "sha256:a44907b4c1b89ed207ca88d7092ffa62aa5cdb140fc868d68e2e3c12d1085ec8",
+  "python_version": "3.12",
+  "test_count": 476,
+  "quarantined_flakes": [],
+  "coverage_db_path": "C:\\Users\\HP\\OneDrive\\Desktop\\innodata\\runs\\intake\\cachetools-c5de513715\\coverage.sqlite",
+  "depgraph_path": "C:\\Users\\HP\\OneDrive\\Desktop\\innodata\\runs\\intake\\cachetools-c5de513715\\testmap.json",
+  "low_yield": false,
+  "created_at": "2026-11-26T13:38:29Z"
+}

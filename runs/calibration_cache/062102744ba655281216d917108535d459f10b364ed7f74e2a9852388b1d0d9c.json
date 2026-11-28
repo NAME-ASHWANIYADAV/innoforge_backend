@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 6,
+ "text": "## Feature\nTerminal spinner/status indicator for indeterminate progress operations\n\n## Requirements\nR1. Provide a `Spinner` class with start/stop methods and context manager support for indefinite waiting states\nR2. Support customizable spinner frames (default: Braille patterns) and configurable update interval\nR3. Automatically hide cursor while spinning and restore on stop; write to stderr by default\nR4. Gracefully degrade on non-TTY streams (show static frame only, no animation thread)\nR5. Thread-safe stop mechanism for use with background worker threads\n\n## Interface\ntarget_file: src/click/spinner.py\ndef spinner(frames: list[str] | None = None, interval: float = 0.1, stream: t.TextIO | None = None) -> Spinner\nclass Spinner:\n    def __init__(self, frames: list[str] | None = None, interval: float = 0.1, stream: t.TextIO | None = None) -> None\n    def start(self) -> None\n    def stop(self) -> None\n    def __enter__(self) -> Spinner\n    def __exit__(self, exc_type: type[BaseException] | None, exc_val: BaseException | None, exc_tb: types.TracebackType | None) -> None\n\n## Out of scope\nDeterminate progress reporting (use ProgressBar), Windows legacy console API fallbacks beyond existing _winconsole, integration with logging framework",
+ "prompt_tokens": 2937,
+ "completion_tokens": 1414
+}

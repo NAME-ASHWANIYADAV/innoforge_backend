@@ -1,0 +1,33 @@
+
+==================================== ERRORS ====================================
+_______________ ERROR collecting test_cleanroom_hidden_a16914.py _______________
+ImportError while importing test module '/tests/tests/test_cleanroom_hidden_a16914.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/tests/test_cleanroom_hidden_a16914.py:3: in <module>
+    from click.redact import redact
+E   ModuleNotFoundError: No module named 'click.redact'
+=========================== short test summary info ============================
+ERROR ../tests/tests/test_cleanroom_hidden_a16914.py
+1 error in 0.03s
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_empty_text_returns_empty_string
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_multiple_patterns_each_replaced
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_no_match_returns_original_text
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_single_pattern_replaces_all_occurrences
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_a16914.py::TestRedactConfigurableMask::test_custom_mask_token_used
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_a16914.py::TestRedactConfigurableMask::test_default_mask_is_three_asterisks
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_a16914.py::TestRedactConfigurableMask::test_function_is_pure_no_side_effects
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_a16914.py::TestRedactOrderAndCaseSensitivity::test_case_sensitive_matching
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_a16914.py::TestRedactOrderAndCaseSensitivity::test_earlier_pattern_takes_precedence_over_later
+

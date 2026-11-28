@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-11-27__21-00-22",
+    "jobs_dir": "runs\\harbor\\exc003-oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks\\cachetools-exc-003"
+        }
+    ]
+}

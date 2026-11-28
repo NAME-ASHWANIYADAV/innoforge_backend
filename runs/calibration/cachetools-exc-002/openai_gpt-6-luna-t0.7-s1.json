@@ -1,0 +1,15 @@
+{
+ "task_id": "cachetools-exc-002",
+ "model": "openai/gpt-6-luna",
+ "temperature": 0.7,
+ "sample_idx": 1,
+ "status": "infra_failure",
+ "prompt_sha256": "6ccd4eef133ca606e3dab7c036733b3ef185ff2b32f006d9c9a11bd35e2d1b74",
+ "completion_sha256": "cb95602c7b84f8260941fbcb512508573efe4d321fd3b22b76653a06535b37ba",
+ "completion_cached": false,
+ "f2p_passed": 0,
+ "f2p_total": 4,
+ "p2p_clean": false,
+ "tamper_stripped": [],
+ "completion_text": "<infra: replay cache miss for openai/gpt-6-luna sample 1>"
+}

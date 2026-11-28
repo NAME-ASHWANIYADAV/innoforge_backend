@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="10" failures="0" skipped="0" tests="11" time="7.298" timestamp="2026-11-27T18:58:20.624611+00:00" hostname="USER"><testcase classname="tests.test_cleanroom_hidden_164005.TestKeyValueParamType" name="test_basic_parsing" time="0.001"><error message="failed on setup with &quot;TypeError: Can't instantiate abstract class Parameter without an implementation for abstract methods '_parse_decls', 'add_to_parser'&quot;">@pytest.fixture
+    def click_context():
+        """Provide a minimal Click context and parameter for conversion calls."""
+&gt;       param = Parameter([])
+                ^^^^^^^^^^^^^
+E       TypeError: Can't instantiate abstract class Parameter without an implementation for abstract methods '_parse_decls', 'add_to_parser'
+
+tests\test_cleanroom_hidden_164005.py:16: TypeError</error></testcase><testcase classname="tests.test_cleanroom_hidden_164005.TestByteSizeParamType" name="test_case_insensitive_and_whitespace" time="0.008"><error message="failed on setup with &quot;TypeError: Can't instantiate abstract class Parameter without an implementation for abstract methods '_parse_decls', 'add_to_parser'&quot;">@pytest.fixture
+    def click_context():
+        """Provide a minimal Click context and parameter for conversion calls."""
+&gt;       param = Parameter([])
+                ^^^^^^^^^^^^^
+E       TypeError: Can't instantiate abstract class Parameter without an implementation for abstract methods '_parse_decls', 'add_to_parser'
+
+tests\test_cleanroom_hidden_164005.py:16: TypeError</error></testcase><testcase classname="tests.test_cleanroom_hidden_164005.TestByteSizeParamType" name="test_binary_units_default" time="0.002"><error message="failed on setup with &quot;TypeError: Can't instantiate abstract class Parameter without an implementation for abstract methods '_parse_decls', 'add_to_parser'&quot;">@pytest.fixture
+    def click_context():
+        """Provide a minimal Click context and parameter for conversion calls."""
+&gt;       param = Parameter([])
+                ^^^^^^^^^^^^^
+E       TypeError: Can't instantiate abstract class Parameter without an implementation for abstract methods '_parse_decls', 'add_to_parser'
+
+tests\test_cleanroom_hidden_164005.py:16: TypeError</error></testcase><testcase classname="tests.test_cleanroom_hidden_164005.TestByteSizeParamType" name="test_decimal_units_si" time="0.001"><error message="failed on setup with &quot;TypeError: Can't instantiate abstract class Parameter without an implementation for abstract methods '_parse_decls', 'add_to_parser'&quot;">@pytest.fixture
+    def click_context():
+        """Provide a minimal Click context and parameter for conversion calls."""
+&gt;       param = Parameter([])
+                ^^^^^^^^^^^^^
+E       TypeError: Can't instantiate abstract class Parameter without an implementation for abstract methods '_parse_decls', 'add_to_parser'
+
+tests\test_cleanroom_hidden_164005.py:16: TypeError</error></testcase><testcase classname="tests.test_cleanroom_hidden_164005.TestByteSizeParamType" name="test_negative_value_raises_bad_parameter" time="0.012"><error message="failed on setup with &quot;TypeError: Can't instantiate abstract class Parameter without an implementation for abstract methods '_parse_decls', 'add_to_parser'&quot;">@pytest.fixture
+    def click_context():
+        """Provide a minimal Click context and parameter for conversion calls."""
+&gt;       param = Parameter([])
+                ^^^^^^^^^^^^^
+E       TypeError: Can't instantiate abstract class Parameter without an implementation for abstract methods '_parse_decls', 'add_to_parser'
+
+tests\test_cleanroom_hidden_164005.py:16: TypeError</error></testcase><testcase classname="tests.test_cleanroom_hidden_164005.TestKeyValueParamType" name="test_custom_separators" time="0.001"><error message="failed on setup with &quot;TypeError: Can't instantiate abstract class Parameter without an implementation for abstract methods '_parse_decls', 'add_to_parser'&quot;">@pytest.fixture
+    def click_context():
+        """Provide a minimal Click context and parameter for conversion calls."""
+&gt;       param = Parameter([])
+                ^^^^^^^^^^^^^
+E       TypeError: Can't instantiate abstract class Parameter without an implementation for abstract methods '_parse_decls', 'add_to_parser'
+
+tests\test_cleanroom_hidden_164005.py:16: TypeError</error></testcase><testcase classname="tests.test_cleanroom_hidden_164005.TestKeyValueParamType" name="test_invalid_format_raises_bad_parameter" time="0.001"><error message="failed on setup with &quot;TypeError: Can't instantiate abstract class Parameter without an implementation for abstract methods '_parse_decls', 'add_to_parser'&quot;">@pytest.fixture
+    def click_context():
+        """Provide a minimal Click context and parameter for conversion calls."""
+&gt;       param = Parameter([])
+                ^^^^^^^^^^^^^
+E       TypeError: Can't instantiate abstract class Parameter without an implementation for abstract methods '_parse_decls', 'add_to_parser'
+
+tests\test_cleanroom_hidden_164005.py:16: TypeError</error></testcase><testcase classname="tests.test_cleanroom_hidden_164005.TestKeyValueParamType" name="test_duplicate_keys_last_wins" time="0.006"><error message="failed on setup with &quot;TypeError: Can't instantiate abstract class Parameter without an implementation for abstract methods '_parse_decls', 'add_to_parser'&quot;">@pytest.fixture
+    def click_context():
+        """Provide a minimal Click context and parameter for conversion calls."""
+&gt;       param = Parameter([])
+                ^^^^^^^^^^^^^
+E       TypeError: Can't instantiate abstract class Parameter without an implementation for abstract methods '_parse_decls', 'add_to_parser'
+
+tests\test_cleanroom_hidden_164005.py:16: TypeError</error></testcase><testcase classname="tests.test_cleanroom_hidden_164005.TestParamTypeIntegration" name="test_preinstantiated_constants_exist" time="0.022" /><testcase classname="tests.test_cleanroom_hidden_164005.TestParamTypeIntegration" name="test_get_metavar_strings" time="0.002"><error message="failed on setup with &quot;TypeError: Can't instantiate abstract class Parameter without an implementation for abstract methods '_parse_decls', 'add_to_parser'&quot;">@pytest.fixture
+    def click_context():
+        """Provide a minimal Click context and parameter for conversion calls."""
+&gt;       param = Parameter([])
+                ^^^^^^^^^^^^^
+E       TypeError: Can't instantiate abstract class Parameter without an implementation for abstract methods '_parse_decls', 'add_to_parser'
+
+tests\test_cleanroom_hidden_164005.py:16: TypeError</error></testcase><testcase classname="tests.test_cleanroom_hidden_164005.TestKeyValueParamType" name="test_empty_and_whitespace_stripping" time="0.001"><error message="failed on setup with &quot;TypeError: Can't instantiate abstract class Parameter without an implementation for abstract methods '_parse_decls', 'add_to_parser'&quot;">@pytest.fixture
+    def click_context():
+        """Provide a minimal Click context and parameter for conversion calls."""
+&gt;       param = Parameter([])
+                ^^^^^^^^^^^^^
+E       TypeError: Can't instantiate abstract class Parameter without an implementation for abstract methods '_parse_decls', 'add_to_parser'
+
+tests\test_cleanroom_hidden_164005.py:16: TypeError</error></testcase></testsuite></testsuites>

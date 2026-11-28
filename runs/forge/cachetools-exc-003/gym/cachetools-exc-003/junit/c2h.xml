@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="5" time="0.374" timestamp="2026-11-27T16:03:53.655083+00:00" hostname="USER"><testcase classname="tests.test_func.TTLDecoratorTest" name="test_decorator_clear" time="0.001"><failure message="TypeError: 'NoneType' object is not callable">self = &lt;tests.test_func.TTLDecoratorTest testMethod=test_decorator_clear&gt;
+
+    def test_decorator_clear(self):
+&gt;       cached = self.decorator(maxsize=2)(lambda n: n)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not callable
+
+tests\test_func.py:28: TypeError</failure></testcase><testcase classname="tests.test_func.TTLDecoratorTest" name="test_decorator_method" time="0.001"><failure message="TypeError: 'NoneType' object is not callable">self = &lt;tests.test_func.TTLDecoratorTest testMethod=test_decorator_method&gt;
+
+    def test_decorator_method(self):
+        """Though it is not encouraged, like functools.lru_cache, the
+        cachetools.func decorators may be used on methods, too.
+    
+        """
+    
+        decorator = self.decorator(maxsize=2)
+    
+&gt;       class Cached:
+
+tests\test_func.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    class Cached:
+&gt;       @decorator
+         ^^^^^^^^^
+E       TypeError: 'NoneType' object is not callable
+
+tests\test_func.py:121: TypeError</failure></testcase><testcase classname="tests.test_func.TTLDecoratorTest" name="test_decorator" time="0.001"><failure message="TypeError: 'NoneType' object is not callable">self = &lt;tests.test_func.TTLDecoratorTest testMethod=test_decorator&gt;
+
+    def test_decorator(self):
+&gt;       cached = self.decorator(maxsize=2)(lambda n: n)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not callable
+
+tests\test_func.py:17: TypeError</failure></testcase><testcase classname="tests.test_func.TTLDecoratorTest" name="test_decorator_nocache" time="0.001"><failure message="TypeError: 'NoneType' object is not callable">self = &lt;tests.test_func.TTLDecoratorTest testMethod=test_decorator_nocache&gt;
+
+    def test_decorator_nocache(self):
+&gt;       cached = self.decorator(maxsize=0)(lambda n: n)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not callable
+
+tests\test_func.py:39: TypeError</failure></testcase><testcase classname="tests.test_func.TTLDecoratorTest" name="test_decorator_user_function" time="0.001"><failure message="AttributeError: 'NoneType' object has no attribute 'cache_parameters'">self = &lt;tests.test_func.TTLDecoratorTest testMethod=test_decorator_user_function&gt;
+
+    def test_decorator_user_function(self):
+        cached = self.decorator(lambda n: n)
+&gt;       self.assertEqual(cached.cache_parameters(), {"maxsize": 128, "typed": False})
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'cache_parameters'
+
+tests\test_func.py:75: AttributeError</failure></testcase></testsuite></testsuites>

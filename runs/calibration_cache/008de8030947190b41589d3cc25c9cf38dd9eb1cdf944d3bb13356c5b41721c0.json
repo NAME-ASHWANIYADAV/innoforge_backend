@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 27,
+ "text": "## Feature\nA columnar data formatter for aligning tabular output in terminal columns (like `ls` or `ps`).\n\n## Requirements\nR1. Accept an iterable of rows (each row an iterable of cell values) and return a formatted string with aligned columns.\nR2. Support configurable column padding, alignment (left/right/center), and optional header row with underline separator.\nR3. Handle Unicode wide characters (CJK) correctly for visual width calculation.\nR4. Provide a convenience `echo_columns()` function that writes directly to a stream (default stdout).\n\n## Interface\ntarget_file: src/click/columns.py\ndef format_columns(rows: cabc.Iterable[cabc.Iterable[t.Any]], *, padding: int = 2, align: str | cabc.Sequence[str] = \"left\", header: cabc.Iterable[t.Any] | None = None, header_sep: str = \"-\") -> str\ndef echo_columns(rows: cabc.Iterable[cabc.Iterable[t.Any]], *, padding: int = 2, align: str | cabc.Sequence[str] = \"left\", header: cabc.Iterable[t.Any] | None = None, header_sep: str = \"-\", file: t.TextIO | None = None) -> None\ndef _cell_width(text: str) -> int\n\n## Out of scope\nFull table rendering with borders, markdown/HTML export, or interactive column resizing.",
+ "prompt_tokens": 2937,
+ "completion_tokens": 1348
+}

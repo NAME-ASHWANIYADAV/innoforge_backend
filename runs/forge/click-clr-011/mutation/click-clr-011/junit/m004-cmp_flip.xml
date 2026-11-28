@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="5" time="4.170" timestamp="2026-11-28T00:03:18.354448+00:00" hostname="USER"><testcase classname="tests.test_cleanroom_hidden_577d1d.TestSlugifyCommand" name="test_r3_truncates_at_hyphen_boundary_max_length" time="0.002"><failure message="AssertionError: assert 'aaaaaaaaaaaa...aaaaaaaaaaaaa' == 'aaaaaaaaaaaa...aaaaaaaaaaaaa'&#10;  &#10;  Skipping 39 identical leading characters in diff, use -v to show&#10;  #x1B[0m#x1B[91m- aaaaaaaaaaa#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_577d1d.TestSlugifyCommand object at 0x000001E06E4D91F0&gt;
+
+    def test_r3_truncates_at_hyphen_boundary_max_length(self):
+        """
+        What: R3 - Output length respects max_length (default 200) by truncating at a hyphen boundary.
+        How: Use a long repeating string with custom max_length; verify exact truncated length and boundary.
+        Why: Prevents mid-word cuts and enforces the hard length limit.
+        """
+        long_input = "a" * 250
+        result = slugify_command(long_input, max_length=50)
+&gt;       assert result == "a" * 50
+E       AssertionError: assert 'aaaaaaaaaaaa...aaaaaaaaaaaaa' == 'aaaaaaaaaaaa...aaaaaaaaaaaaa'
+E         
+E         Skipping 39 identical leading characters in diff, use -v to show
+E         #x1B[0m#x1B[91m- aaaaaaaaaaa#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[92m+ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_577d1d.py:54: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_577d1d.TestSlugifyCommand" name="test_r1_accepts_string_or_sequence_returns_safe_chars" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_577d1d.TestSlugifyCommand" name="test_r4_semantic_equivalence_string_vs_argv" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_577d1d.TestSlugifyCommand" name="test_r3_strips_leading_trailing_hyphens" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_577d1d.TestSlugifyCommand" name="test_r2_replaces_non_safe_chars_collapses_hyphens" time="0.001" /></testsuite></testsuites>

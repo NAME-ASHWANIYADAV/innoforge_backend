@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 3,
+ "text": "## Feature\nAdd a `Spinner` utility for indeterminate terminal progress indication (spinning animation) in a new `click/spinner.py` module.\n\n## Requirements\nR1. Provide a context-manager-based `Spinner` class that displays an animated spinner in the terminal while a long-running operation executes.\nR2. Support customizable spinner frames, update interval, and output stream (defaulting to stderr).\nR3. Automatically hide the spinner and clean up the line on exit (success or exception), compatible with `click.echo` and `click.style`.\nR4. Implementable in <80 lines using only `click.get_text_stream`, `time.sleep`, `threading`, and standard library.\n\n## Interface\ntarget_file: src/click/spinner.py\ndef spinner(frames: list[str] | None = None, interval: float = 0.1, stream: t.TextIO | None = None) -> Spinner\nclass Spinner:\n    def __enter__(self) -> Spinner\n    def __exit__(self, exc_type, exc_val, exc_tb) -> None\n    def start(self) -> None\n    def stop(self) -> None\n\n## Out of scope\nDeterminate progress bars (already covered by `click.ProgressBar`), Windows-specific console APIs, or integration with `click`'s core parsing logic.",
+ "prompt_tokens": 2948,
+ "completion_tokens": 934
+}

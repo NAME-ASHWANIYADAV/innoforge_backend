@@ -1,0 +1,15 @@
+{
+ "task_id": "click-clr-018",
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 0,
+ "status": "apply_failed",
+ "prompt_sha256": "f25aa256c934d779eae9b7b15525547e335d8d4298cd9cf071cd1ca7428fa2ad",
+ "completion_sha256": "f083e01db54f6948990187c4f774b99b69b780b34e02412fc8e36122d453d931",
+ "completion_cached": false,
+ "f2p_passed": 0,
+ "f2p_total": 10,
+ "p2p_clean": false,
+ "tamper_stripped": [],
+ "completion_text": "```diff\n--- a/src/utils.py\n+++ b/src/utils.py\n@@ -1,4 +1,18 @@\n def parse_envvar_mapping(envvar_mapping: str) -> dict:\n-    raise NotImplementedError\n+    \"\"\"Parse a string of environment variable mappings into a dictionary.\n+\n+    The string should be in the format \"KEY=VALUE,KEY2=VALUE2\".\n+    Whitespace around keys and values is stripped.\n+    Empty parts are ignored.\n+    \"\"\"\n+    result = {}\n+    if not envvar_mapping:\n+        return result\n+    parts = envvar_mapping.split(',')\n+    for part in parts:\n+        part = part.strip()\n+        if not part:\n+            continue\n+        key, _, value = part.partition('=')\n+        result[key.strip()] = value.strip()\n+    return result\n```"
+}

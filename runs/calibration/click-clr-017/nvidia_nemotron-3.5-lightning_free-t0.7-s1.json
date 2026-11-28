@@ -1,0 +1,15 @@
+{
+ "task_id": "click-clr-017",
+ "model": "nvidia/nemotron-3.5-lightning:free",
+ "temperature": 0.7,
+ "sample_idx": 1,
+ "status": "apply_failed",
+ "prompt_sha256": "ee750d1a272bc01c8859b1a6eaf3abf39169ebbc91f2c929885136965c8c2ea0",
+ "completion_sha256": "879c70cf4f47dd3406b7db243d4b9a589b1698c4421b009e382360b6df14c744",
+ "completion_cached": false,
+ "f2p_passed": 0,
+ "f2p_total": 8,
+ "p2p_clean": false,
+ "tamper_stripped": [],
+ "completion_text": "```diff\n--- a/redact.py\n+++ b/redact.py\n@@ -1,8 +1,13 @@\n import collections.abc as cabc\n from typing import Any, Mapping, Sequence\n \n \n-def redact_mapping(\n-    data: cabc.Mapping[str, Any],\n-    *,\n-    sensitive_keys: cabc.Sequence[str] = (\"password\", \"token\", \"secret\", \"api_key\", \"apikey\", \"auth\", \"credential\", \"key\", \"private\"),\n-    mask: str = \"***\",\n-    case_sensitive: bool = False,\n-) -> dict[str, Any]:\n-    raise NotImplementedError\n+def redact_mapping(\n+    data: cabc.Mapping[str, Any],\n+    *,\n+    sensitive_keys: cabc.Sequence[str] = (\"password\", \"token\", \"secret\", \"api_key\", \"apikey\", \"auth\", \"credential\", \"key\", \"private\"),\n+    mask: str = \"***\",\n+    case_sensitive: bool = False,\n+) -> dict[str, Any]:\n+    if case_sensitive:\n+        sensitive_set = set(sensitive_keys)\n+        return {\n+            key: mask if key in sensitive_set else value\n+            for key, value in data.items()\n+        }\n+    else:\n+        sensitive_set = {k.lower() for k in sensitive_keys}\n+        return {\n+            key: mask if key.lower() in sensitive_set else value\n+            for key, value in data.items()\n+        }\n```"
+}

@@ -1,0 +1,76 @@
+from __future__ import annotations
+import re
+
+def parse_duration(value: str) -> float:
+    s = value.strip()
+    if not s:
+        raise ValueError("empty duration string")
+
+    sign = 1
+    if s[0] == '-':
+        sign = -1
+        s = s[1:]
+    elif s[0] == '+':
+        s = s[1:]
+
+    if not s:
+        raise ValueError("empty duration string")
+
+    units = {
+        'd': 86400.0,
+        'h': 3600.0,
+        'm': 60.0,
+        's': 1.0,
+        'ms': 0.001,
+        'us': 0.000001,
+    }
+    unit_names = ['ms', 'us', 'd', 'h', 'm', 's']
+
+    seen = set()
+    total = 0.0
+    pos = 0
+    n = len(s)
+    number_pattern = re.compile(r'\d+(?:\.\d*)?|\.\d+')
+
+    while pos < n:
+        while pos < n and s[pos].isspace():
+            pos += 1
+        if pos >= n:
+            break
+
+        match = number_pattern.match(s, pos)
+        if not match:
+            matched_unit = None
+            for unit in unit_names:
+                if s[pos:].lower().startswith(unit):
+                    matched_unit = unit
+                    break
+            if matched_unit:
+                raise ValueError(f"missing number before unit '{matched_unit}' at position {pos}")
+            else:
+                raise ValueError(f"unknown unit '{s[pos]}' at position {pos}")
+
+        num_str = match.group()
+        num_end = match.end()
+        num_val = float(num_str)
+
+        if num_end >= n:
+            raise ValueError(f"missing unit after number at position {num_end - 1}")
+
+        matched_unit = None
+        for unit in unit_names:
+            if s[num_end:].lower().startswith(unit):
+                matched_unit = unit
+                break
+
+        if not matched_unit:
+            raise ValueError(f"unknown unit '{s[num_end]}' at position {num_end}")
+
+        if matched_unit in seen:
+            raise ValueError(f"duplicate unit '{matched_unit}' at position {num_end}")
+        seen.add(matched_unit)
+
+        total += num_val * units[matched_unit]
+        pos = num_end + len(matched_unit)
+
+    return sign * total

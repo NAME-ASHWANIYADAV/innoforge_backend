@@ -1,0 +1,31 @@
+
+==================================== ERRORS ====================================
+_______________ ERROR collecting test_cleanroom_hidden_66abde.py _______________
+ImportError while importing test module '/tests/tests/test_cleanroom_hidden_66abde.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/tests/test_cleanroom_hidden_66abde.py:2: in <module>
+    from click.masking import redact_mapping
+E   ModuleNotFoundError: No module named 'click.masking'
+=========================== short test summary info ============================
+ERROR ../tests/tests/test_cleanroom_hidden_66abde.py
+1 error in 0.21s
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_case_insensitive_matching_by_default
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_case_sensitive_matching_when_enabled
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_custom_mask_string_used_for_redaction
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_custom_sensitive_keys_override_defaults
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_default_sensitive_keys_redacted_without_configuration
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_original_structure_preserved_and_input_immutable
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_recursive_traversal_redacts_nested_sensitive_keys
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_sequence_types_preserved_in_nested_structures
+

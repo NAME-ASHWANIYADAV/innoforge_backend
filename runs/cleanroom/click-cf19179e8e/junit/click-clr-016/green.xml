@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="6" time="3.205" timestamp="2026-11-28T00:26:40.934066+00:00" hostname="USER"><testcase classname="tests.test_cleanroom_hidden_917d0d.TestRenderOptionsMarkdown" name="test_renders_boolean_flag_with_both_forms_and_default" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_917d0d.TestRenderOptionsMarkdown" name="test_produces_deterministic_byte_identical_output" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_917d0d.TestRenderOptionsMarkdown" name="test_include_hidden_option_includes_hidden_options" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_917d0d.TestRenderOptionsMarkdown" name="test_renders_options_with_names_help_defaults_and_required_status" time="0.002"><failure message="AssertionError: assert '**Default:** `False`' in '## Options\n\n### `--count`\n\nNumber of iterations.\n\n**Default:** `10`\n\n### `--output` / `-o`\n\nOutput file pat...\n**Default:** `Sentinel.UNSET`\n\n### `--verbose` / `-v`\n\nEnable verbose output.\n\n**Default:** `Sentinel.UNSET`\n'">self = &lt;test_cleanroom_hidden_917d0d.TestRenderOptionsMarkdown object at 0x000001CAE57A9070&gt;
+
+    def test_renders_options_with_names_help_defaults_and_required_status(self):
+        """R1: Accept a Click Command and return Markdown with option details.
+    
+        How: Create a command with various option types and verify the output
+        contains names, help text, defaults, and required status.
+    
+        Why: The core requirement is documenting all option metadata in Markdown.
+        """
+        @click.command()
+        @click.option('--verbose', '-v', is_flag=True, help='Enable verbose output.')
+        @click.option('--output', '-o', required=True, help='Output file path.')
+        @click.option('--count', default=10, help='Number of iterations.')
+        def cmd(verbose, output, count):
+            pass
+    
+        markdown = render_options_markdown(cmd)
+    
+        assert '## Options' in markdown
+        assert '`--verbose` / `-v`' in markdown
+        assert 'Enable verbose output.' in markdown
+&gt;       assert '**Default:** `False`' in markdown
+E       AssertionError: assert '**Default:** `False`' in '## Options\n\n### `--count`\n\nNumber of iterations.\n\n**Default:** `10`\n\n### `--output` / `-o`\n\nOutput file pat...\n**Default:** `Sentinel.UNSET`\n\n### `--verbose` / `-v`\n\nEnable verbose output.\n\n**Default:** `Sentinel.UNSET`\n'
+
+tests\test_cleanroom_hidden_917d0d.py:29: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_917d0d.TestRenderOptionsMarkdown" name="test_configurable_heading_level_for_top_level_section" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_917d0d.TestRenderOptionsMarkdown" name="test_renders_choice_type_with_choices_list" time="0.001" /></testsuite></testsuites>

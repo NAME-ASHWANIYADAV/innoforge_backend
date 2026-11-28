@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3.5-lightning:free",
+ "temperature": 0.7,
+ "sample_idx": 2,
+ "text": "```diff\n--- a/redact_mapping.py\n+++ b/redact_mapping.py\n@@ -1,10 +1,14 @@\n-def redact_mapping(\n-    data: cabc.Mapping[str, t.Any],\n-    *,\n-    sensitive_keys: cabc.Sequence[str] = (\"password\", \"token\", \"secret\", \"api_key\", \"apikey\", \"auth\", \"credential\", \"key\", \"private\"),\n-    mask: str = \"***\",\n-    case_sensitive: bool = False,\n-) -> dict[str, t.Any]:\n-    raise NotImplementedError\n+def redact_mapping(\n+    data: cabc.Mapping[str, t.Any],\n+    *,\n+    sensitive_keys: cabc.Sequence[str] = (\"password\", \"token\", \"secret\", \"api_key\", \"apikey\", \"auth\", \"credential\", \"key\", \"private\"),\n+    mask: str = \"***\",\n+    case_sensitive: bool = False,\n+) -> dict[str, t.Any]:\n+    result = {}\n+    for key, value in data.items():\n+        is_sensitive = key in sensitive_keys\n+        if not case_sensitive and isinstance(key, str):\n+            is_sensitive = any(key.lower() == sk.lower() for sk in sensitive_keys)\n+        if is_sensitive:\n+            result[key] = mask\n+        else:\n+            result[key] = value\n+    return result\n```",
+ "prompt_tokens": 152,
+ "completion_tokens": 3280
+}

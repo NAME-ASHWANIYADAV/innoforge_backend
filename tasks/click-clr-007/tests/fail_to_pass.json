@@ -1,0 +1,10 @@
+[
+ "/tests/tests/test_cleanroom_hidden_464035.py::TestQuoteCommand::test_r1_basic_quoting_and_simple_args_unquoted",
+ "/tests/tests/test_cleanroom_hidden_464035.py::TestQuoteCommand::test_r2_empty_input_returns_empty_string",
+ "/tests/tests/test_cleanroom_hidden_464035.py::TestQuoteCommand::test_r3_backslash_dollar_backtick_are_escaped",
+ "/tests/tests/test_cleanroom_hidden_464035.py::TestQuoteCommand::test_r3_glob_and_other_metacharacters_are_quoted",
+ "/tests/tests/test_cleanroom_hidden_464035.py::TestQuoteCommand::test_r3_single_and_double_quotes_are_handled",
+ "/tests/tests/test_cleanroom_hidden_464035.py::TestQuoteCommand::test_r3_spaces_tabs_newlines_trigger_quoting",
+ "/tests/tests/test_cleanroom_hidden_464035.py::TestQuoteCommand::test_r4_simple_chars_remain_unquoted",
+ "/tests/tests/test_cleanroom_hidden_464035.py::TestQuoteCommand::test_r5_deterministic_pure_function"
+]

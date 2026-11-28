@@ -1,0 +1,12 @@
+{
+  "clusters_total": 62,
+  "pre_check_skips": {
+    "too_few_f2p": 33,
+    "no_exclusive_functions": 16,
+    "loc_below_min": 7
+  },
+  "candidates_verified": 6,
+  "candidates_rejected": 0,
+  "yield_mode": true,
+  "base_collected": 476
+}

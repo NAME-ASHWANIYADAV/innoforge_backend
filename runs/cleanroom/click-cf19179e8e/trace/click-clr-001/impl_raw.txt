@@ -1,0 +1,108 @@
+from __future__ import annotations
+
+import re
+import click
+
+
+class KeyValueParamType(click.ParamType):
+    name = "key-value"
+
+    def __init__(self, pair_sep: str = ",", kv_sep: str = "=", strip: bool = True) -> None:
+        self.pair_sep = pair_sep
+        self.kv_sep = kv_sep
+        self.strip = strip
+
+    def convert(self, value: str, param: click.Parameter | None, ctx: click.Context | None) -> dict[str, str]:
+        if not value:
+            return {}
+
+        result: dict[str, str] = {}
+        pairs = value.split(self.pair_sep)
+
+        for pair in pairs:
+            if self.strip:
+                pair = pair.strip()
+            if not pair:
+                continue
+
+            if self.kv_sep not in pair:
+                self.fail(f"Invalid key-value pair: '{pair}'. Expected format 'key{self.kv_sep}value'.", param, ctx)
+
+            key, val = pair.split(self.kv_sep, 1)
+            if self.strip:
+                key = key.strip()
+                val = val.strip()
+            result[key] = val
+
+        return result
+
+    def get_metavar(self, param: click.Parameter) -> str:
+        return f"KEY{self.kv_sep}VALUE{self.pair_sep}KEY{self.kv_sep}VALUE,..."
+
+
+class ByteSizeParamType(click.ParamType):
+    name = "byte-size"
+
+    _BINARY_UNITS = {
+        "B": 1,
+        "K": 1024,
+        "KB": 1024,
+        "M": 1024**2,
+        "MB": 1024**2,
+        "G": 1024**3,
+        "GB": 1024**3,
+        "T": 1024**4,
+        "TB": 1024**4,
+        "P": 1024**5,
+        "PB": 1024**5,
+    }
+
+    _DECIMAL_UNITS = {
+        "B": 1,
+        "K": 1000,
+        "KB": 1000,
+        "M": 1000**2,
+        "MB": 1000**2,
+        "G": 1000**3,
+        "GB": 1000**3,
+        "T": 1000**4,
+        "TB": 1000**4,
+        "P": 1000**5,
+        "PB": 1000**5,
+    }
+
+    _PATTERN = re.compile(r"^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*([A-Za-z]*)\s*$")
+
+    def __init__(self, binary: bool = True) -> None:
+        self.binary = binary
+        self._units = self._BINARY_UNITS if binary else self._DECIMAL_UNITS
+
+    def convert(self, value: str, param: click.Parameter | None, ctx: click.Context | None) -> int:
+        match = self._PATTERN.match(value)
+        if not match:
+            self.fail(f"Invalid byte size format: '{value}'", param, ctx)
+
+        num_str, unit_str = match.groups()
+        try:
+            num = float(num_str)
+        except ValueError:
+            self.fail(f"Invalid number: '{num_str}'", param, ctx)
+
+        if num < 0:
+            self.fail(f"Byte size must be non-negative, got {num_str}", param, ctx)
+
+        unit = unit_str.upper() if unit_str else "B"
+        if unit not in self._units:
+            self.fail(f"Unknown unit: '{unit_str}'", param, ctx)
+
+        multiplier = self._units[unit]
+        result = int(num * multiplier)
+        return result
+
+    def get_metavar(self, param: click.Parameter) -> str:
+        suffix = " (decimal)" if not self.binary else ""
+        return f"BYTES|KB|MB|GB|TB|PB{suffix}"
+
+
+KEY_VALUE = KeyValueParamType()
+BYTE_SIZE = ByteSizeParamType()

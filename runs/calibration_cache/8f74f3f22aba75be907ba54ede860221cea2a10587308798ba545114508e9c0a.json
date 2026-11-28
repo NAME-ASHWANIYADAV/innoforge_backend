@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 25,
+ "text": "```python\nfrom __future__ import annotations\n\nimport collections.abc as cabc\n\n\ndef resolve_prefix(prefix: str, commands: cabc.Sequence[str]) -> str:\n    \"\"\"Resolve an unambiguous prefix to a single command name.\n\n    Args:\n        prefix: The prefix to match against command names.\n        commands: A sequence of command names to search.\n\n    Returns:\n        The unique command name that starts with the given prefix.\n\n    Raises:\n        ValueError: If no command matches the prefix, or if the prefix\n            matches multiple commands (ambiguous).\n    \"\"\"\n    matches = [cmd for cmd in commands if cmd.startswith(prefix)]\n\n    if not matches:\n        raise ValueError(f\"No command matches prefix: {prefix!r}\")\n\n    if len(matches) > 1:\n        raise ValueError(\n            f\"Ambiguous prefix: {prefix!r} matches {matches!r}\"\n        )\n\n    return matches[0]\n```",
+ "prompt_tokens": 536,
+ "completion_tokens": 309
+}

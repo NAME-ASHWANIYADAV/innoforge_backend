@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="7" skipped="0" tests="8" time="7.061" timestamp="2026-11-28T06:51:39.223120+00:00" hostname="USER"><testcase classname="tests.test_cleanroom_hidden_464035.TestQuoteCommand" name="test_r3_glob_and_other_metacharacters_are_quoted" time="0.002"><failure message="assert None == &quot;'special*?[]{}()|&amp;;&lt;&gt;'&quot;&#10; +  where None = quote_command(['special*?[]{}()|&amp;;&lt;&gt;'])">self = &lt;test_cleanroom_hidden_464035.TestQuoteCommand object at 0x0000012991B88B60&gt;
+
+    def test_r3_glob_and_other_metacharacters_are_quoted(self):
+        """What: Glob chars and other shell metacharacters trigger quoting.
+        How: Pass an arg with * ? [ ] { } ( ) | &amp; ; &lt; &gt;; assert single-quoted.
+        Why: R3 requires quoting for these characters.
+        """
+&gt;       assert quote_command(['special*?[]{}()|&amp;;&lt;&gt;']) == "'special*?[]{}()|&amp;;&lt;&gt;'"
+E       assert None == "'special*?[]{}()|&amp;;&lt;&gt;'"
+E        +  where None = quote_command(['special*?[]{}()|&amp;;&lt;&gt;'])
+
+tests\test_cleanroom_hidden_464035.py:60: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_464035.TestQuoteCommand" name="test_r3_single_and_double_quotes_are_handled" time="0.002"><failure message="assert None == 'cmd \'arg with &quot;double&quot; quotes\''&#10; +  where None = quote_command(['cmd', 'arg with &quot;double&quot; quotes'])">self = &lt;test_cleanroom_hidden_464035.TestQuoteCommand object at 0x00000213A3EF9790&gt;
+
+    def test_r3_single_and_double_quotes_are_handled(self):
+        """What: Arguments with single or double quotes are quoted and escaped.
+        How: Pass args containing each quote style; assert correct escaping.
+        Why: R3 requires handling both quote types.
+        """
+        # Double quotes inside -&gt; single-quoted, no escaping needed inside single quotes
+&gt;       assert quote_command(['cmd', 'arg with "double" quotes']) == 'cmd \'arg with "double" quotes\''
+E       assert None == 'cmd \'arg with "double" quotes\''
+E        +  where None = quote_command(['cmd', 'arg with "double" quotes'])
+
+tests\test_cleanroom_hidden_464035.py:39: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_464035.TestQuoteCommand" name="test_r4_simple_chars_remain_unquoted" time="0.002"><failure message="AssertionError: assert None == 'abc123@%_-+=:,./ another-simple_arg'&#10; +  where None = quote_command(['abc123@%_-+=:,./', 'another-simple_arg'])">self = &lt;test_cleanroom_hidden_464035.TestQuoteCommand object at 0x000001893205B320&gt;
+
+    def test_r4_simple_chars_remain_unquoted(self):
+        """What: Alphanumerics plus @%_-+=:,./ stay unquoted.
+        How: Pass args composed only of these chars; assert no quotes in output.
+        Why: R4 defines the exact "simple" character set for readability.
+        """
+        simple = "abc123@%_-+=:,./"
+&gt;       assert quote_command([simple, "another-simple_arg"]) == f"{simple} another-simple_arg"
+E       AssertionError: assert None == 'abc123@%_-+=:,./ another-simple_arg'
+E        +  where None = quote_command(['abc123@%_-+=:,./', 'another-simple_arg'])
+
+tests\test_cleanroom_hidden_464035.py:68: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_464035.TestQuoteCommand" name="test_r3_backslash_dollar_backtick_are_escaped" time="0.002"><failure message="assert None == &quot;sh -c 'echo \\$HOME'&quot;&#10; +  where None = quote_command(['sh', '-c', 'echo $HOME'])">self = &lt;test_cleanroom_hidden_464035.TestQuoteCommand object at 0x000001816F089520&gt;
+
+    def test_r3_backslash_dollar_backtick_are_escaped(self):
+        """What: Backslashes, dollar signs, and backticks are escaped inside quotes.
+        How: Pass args containing each; assert they are escaped in output.
+        Why: R3 requires handling these shell metacharacters.
+        """
+        # Dollar sign -&gt; escaped as \$ inside single quotes
+&gt;       assert quote_command(['sh', '-c', 'echo $HOME']) == "sh -c 'echo \\$HOME'"
+E       assert None == "sh -c 'echo \\$HOME'"
+E        +  where None = quote_command(['sh', '-c', 'echo $HOME'])
+
+tests\test_cleanroom_hidden_464035.py:49: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_464035.TestQuoteCommand" name="test_r1_basic_quoting_and_simple_args_unquoted" time="0.002"><failure message="AssertionError: assert None == 'echo hello'&#10; +  where None = quote_command(['echo', 'hello'])">self = &lt;test_cleanroom_hidden_464035.TestQuoteCommand object at 0x000001550941B9B0&gt;
+
+    def test_r1_basic_quoting_and_simple_args_unquoted(self):
+        """What: quote_command joins argv with spaces, quoting only when needed.
+        How: Call with a mix of simple and complex arguments; assert exact output.
+        Why: R1 requires proper POSIX quoting; R4 requires simple args stay unquoted.
+        """
+&gt;       assert quote_command(["echo", "hello"]) == "echo hello"
+E       AssertionError: assert None == 'echo hello'
+E        +  where None = quote_command(['echo', 'hello'])
+
+tests\test_cleanroom_hidden_464035.py:14: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_464035.TestQuoteCommand" name="test_r2_empty_input_returns_empty_string" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_464035.TestQuoteCommand" name="test_r5_deterministic_pure_function" time="0.001"><failure message="assert None is not None">self = &lt;test_cleanroom_hidden_464035.TestQuoteCommand object at 0x000002299181B590&gt;
+
+    def test_r5_deterministic_pure_function(self):
+        """What: Identical inputs always produce byte-identical outputs.
+        How: Call quote_command twice with same input; assert results are identical.
+        Why: R5 requires determinism and purity.
+        """
+        argv = ["cmd", "arg with spaces", "another$arg", "'quotes'"]
+        out1 = quote_command(argv)
+        out2 = quote_command(argv)
+&gt;       assert out1 is not out2  # separate string objects
+        ^^^^^^^^^^^^^^^^^^^^^^^
+E       assert None is not None
+
+tests\test_cleanroom_hidden_464035.py:78: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_464035.TestQuoteCommand" name="test_r3_spaces_tabs_newlines_trigger_quoting" time="0.002"><failure message="assert None == &quot;echo 'hello world'&quot;&#10; +  where None = quote_command(['echo', 'hello world'])">self = &lt;test_cleanroom_hidden_464035.TestQuoteCommand object at 0x000002938E5998E0&gt;
+
+    def test_r3_spaces_tabs_newlines_trigger_quoting(self):
+        """What: Arguments containing spaces, tabs, or newlines are single-quoted.
+        How: Pass args with each whitespace type; assert they are quoted.
+        Why: R3 requires quoting for these characters.
+        """
+&gt;       assert quote_command(["echo", "hello world"]) == "echo 'hello world'"
+E       assert None == "echo 'hello world'"
+E        +  where None = quote_command(['echo', 'hello world'])
+
+tests\test_cleanroom_hidden_464035.py:29: AssertionError</failure></testcase></testsuite></testsuites>

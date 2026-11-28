@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="10" time="5.293" timestamp="2026-11-28T07:00:44.700119+00:00" hostname="USER"><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_with_whitespace" time="0.002"><failure message="AssertionError: assert None == 5400.0&#10; +  where None = parse_duration(' 1h30m ')">self = &lt;test_cleanroom_hidden_d9f21e.TestParseDuration object at 0x000001D6DCE2AC60&gt;
+
+    def test_parse_with_whitespace(self):
+        """What: Whitespace is ignored anywhere in the string.
+        How: Provide strings with leading, trailing, and internal whitespace.
+        Why: Spec explicitly allows optional whitespace."""
+&gt;       assert parse_duration(" 1h30m ") == 5400.0
+E       AssertionError: assert None == 5400.0
+E        +  where None = parse_duration(' 1h30m ')
+
+tests\test_cleanroom_hidden_d9f21e.py:23: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_missing_unit_after_number_raises" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_decimal_numbers" time="0.002"><failure message="AssertionError: assert None == 5400.0&#10; +  where None = parse_duration('1.5h')">self = &lt;test_cleanroom_hidden_d9f21e.TestParseDuration object at 0x0000017F8E6DD910&gt;
+
+    def test_parse_decimal_numbers(self):
+        """What: Decimal numbers produce exact fractional seconds.
+        How: Parse strings with decimal points in various positions.
+        Why: Spec requires exact float seconds, e.g. '1.5m' → 90.0."""
+&gt;       assert parse_duration("1.5h") == 5400.0
+E       AssertionError: assert None == 5400.0
+E        +  where None = parse_duration('1.5h')
+
+tests\test_cleanroom_hidden_d9f21e.py:32: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_malformed_number_raises" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_missing_unit_raises" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_case_sensitive_units" time="0.002" /><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_unknown_unit_raises" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_units_any_order" time="0.002"><failure message="AssertionError: assert None == 5400.0&#10; +  where None = parse_duration('30m1h')">self = &lt;test_cleanroom_hidden_d9f21e.TestParseDuration object at 0x000001ECDED75A00&gt;
+
+    def test_parse_units_any_order(self):
+        """What: Parsing works regardless of unit order.
+        How: Provide duration string with units in non-standard order.
+        Why: Spec requires units can appear in any order."""
+&gt;       assert parse_duration("30m1h") == 5400.0
+E       AssertionError: assert None == 5400.0
+E        +  where None = parse_duration('30m1h')
+
+tests\test_cleanroom_hidden_d9f21e.py:15: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_empty_string_raises" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_duplicate_units_last_wins" time="0.001"><failure message="AssertionError: assert None == 3600.0&#10; +  where None = parse_duration('1h30m1h')">self = &lt;test_cleanroom_hidden_d9f21e.TestParseDuration object at 0x0000017F8E611160&gt;
+
+    def test_parse_duplicate_units_last_wins(self):
+        """What: Repeated unit uses last value (per example behavior).
+        How: Parse string with same unit twice and check result.
+        Why: Example '1h30m1h' → 3600.0 shows last '1h' overrides."""
+&gt;       assert parse_duration("1h30m1h") == 3600.0
+E       AssertionError: assert None == 3600.0
+E        +  where None = parse_duration('1h30m1h')
+
+tests\test_cleanroom_hidden_d9f21e.py:96: AssertionError</failure></testcase></testsuite></testsuites>

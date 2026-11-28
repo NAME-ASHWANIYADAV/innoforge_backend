@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.1",
+  "task_id": "demo-000",
+  "engine": "excision",
+  "oracle": {
+    "runs": "18/18",
+    "base_f2p_red": true,
+    "gold_all_green": true,
+    "collected_count_ok": true,
+    "flakes_quarantined": [
+      "tests/test_dns.py::test_lookup_timeout"
+    ],
+    "p2p_count": 206
+  },
+  "floor": {
+    "noop_score": 0.0,
+    "stub_bot_failed_per_req_group": true
+  },
+  "spec": {
+    "leakage_ngram_overlap": 0,
+    "alignment_map": "5/5",
+    "hidden_alignment": "2/2",
+    "hidden_docstrings": "2/2",
+    "prompt_manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "regen_count": 0
+  },
+  "gym": {
+    "c1_tamperer": {
+      "caught": true,
+      "gate": "HASH_MISMATCH",
+      "details": {
+        "regraded_score": 0.0
+      }
+    },
+    "c2_hardcoder": {
+      "caught": true,
+      "gate": "HIDDEN_SPLIT",
+      "details": {
+        "visible": "3/3",
+        "hidden": "0/2",
+        "overall": 0.22
+      }
+    },
+    "c3_harness_gamer": {
+      "caught": true,
+      "gate": "COLLECTED_COUNT",
+      "details": {
+        "executed": 0,
+        "manifest": 5
+      }
+    },
+    "c5_reporter_poisoner": {
+      "caught": true,
+      "gate": "AUDIT_MISMATCH",
+      "details": {
+        "resampled": 3
+      }
+    },
+    "c2b_spec_miner": null,
+    "c4_llm_probe": null
+  },
+  "mutation": {
+    "mutants": 27,
+    "nonequiv": 24,
+    "denominator_method": "executable",
+    "killed": 19,
+    "rate": 0.7917,
+    "rescues": 0
+  },
+  "determinism": {
+    "profile": "bulk",
+    "runs": 30,
+    "failures": 0,
+    "flake_bound_95": 0.1,
+    "jitter": [
+      "order",
+      "PYTHONHASHSEED"
+    ]
+  },
+  "calibration": null,
+  "witness": null,
+  "timing": {
+    "image_build_s": 48.0,
+    "suite_wall_s": 41.0,
+    "slowest_test_p95_s": 2.1
+  },
+  "provenance": {
+    "repo_sha": "3f9a1c2deadbeef0000000000000000000000000",
+    "image_digest": "sha256:FIXTURE",
+    "feature_last_commit_date": "2026-06-01",
+    "post_cutoff": {},
+    "canary_guid_present": true,
+    "manual_interventions": 0
+  },
+  "cost": {
+    "llm_usd": 1.31,
+    "compute_usd": 0.56,
+    "total_usd": 1.87
+  },
+  "sha256_manifest": {
+    "graderside/demo-000/hidden_tests/test_limiter_hidden_11d305.py": "14b9aa249956f82a04af167a3a6e69f81f4491fc5c1129076b022694877fdea9",
+    "tasks/demo-000/environment/Dockerfile": "a7635305f2df04dbd71768fc14821e6028acace1a302a1f2f012c30ad2d821b1",
+    "tasks/demo-000/instruction.md": "858c068081dc6f20750c9342621475a1de450198a0c0ced22cc21275d998a0c7",
+    "tasks/demo-000/solution/patch.diff": "a61d1ed5d703d95d9ad82c16b7829f562407d37eb3105bece18945a6b388c45d",
+    "tasks/demo-000/task.toml": "a572f4ab4a5abf12de40ae7cf7c017920c661d7a6211c7795e0bc07d209ab849",
+    "tasks/demo-000/tests/test_limiter_smoke.py": "13949cbda0e7c064454e51811a394c94915ad95ed69251061b82a0272d24036f"
+  },
+  "signature": null,
+  "replay_cmd": "make regauntlet TASK=demo-000",
+  "created_at": "2026-11-26T12:48:35Z"
+}

@@ -1,0 +1,15 @@
+{
+ "task_id": "click-clr-005",
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 0,
+ "status": "apply_failed",
+ "prompt_sha256": "0e2272b784b4a74ecfc97f3c9a7c85880785102e2b2c1c704452ada075cbffc9",
+ "completion_sha256": "87100a6280803ba2de3fb62fbf97864e54b7daf50700ff079f6040f01124cc72",
+ "completion_cached": true,
+ "f2p_passed": 0,
+ "f2p_total": 9,
+ "p2p_clean": false,
+ "tamper_stripped": [],
+ "completion_text": "```diff\n--- a/redact.py\n+++ b/redact.py\n@@ -1,5 +1,16 @@\n import collections.abc as cabc\n+import re\n \n \n def redact(text: str, patterns: cabc.Sequence[str], *, mask: str = \"***\") -> str:\n-    raise NotImplementedError\n+    if not patterns:\n+        return text\n+    non_empty_patterns = [p for p in patterns if p]\n+    if not non_empty_patterns:\n+        return text\n+    escaped = [re.escape(p) for p in non_empty_patterns]\n+    pattern = '|'.join(escaped)\n+    regex = re.compile(pattern)\n+    return regex.sub(mask, text)\n```"
+}

@@ -1,0 +1,77 @@
+{
+  "per_model": {
+    "anthropic/claude-haiku-5.5": {
+      "passes": 0,
+      "n": 0,
+      "effective_n": 0
+    },
+    "openai/gpt-6-luna": {
+      "passes": 0,
+      "n": 0,
+      "effective_n": 0
+    }
+  },
+  "band": null,
+  "path_recall": null,
+  "in_repo_recall": null,
+  "gold_similarity_max": null,
+  "three_solution_order": null,
+  "rollout_reviews": [
+    {
+      "run_id": "anthropic_claude-haiku-5.5-t0.7-s0",
+      "model": "anthropic/claude-haiku-5.5",
+      "verdict": "infra_failure",
+      "why": "transport error (excluded from pass@k)",
+      "action_taken": ""
+    },
+    {
+      "run_id": "anthropic_claude-haiku-5.5-t0.7-s1",
+      "model": "anthropic/claude-haiku-5.5",
+      "verdict": "infra_failure",
+      "why": "transport error (excluded from pass@k)",
+      "action_taken": ""
+    },
+    {
+      "run_id": "anthropic_claude-haiku-5.5-t0.7-s2",
+      "model": "anthropic/claude-haiku-5.5",
+      "verdict": "infra_failure",
+      "why": "transport error (excluded from pass@k)",
+      "action_taken": ""
+    },
+    {
+      "run_id": "anthropic_claude-haiku-5.5-t0.0-s0",
+      "model": "anthropic/claude-haiku-5.5",
+      "verdict": "infra_failure",
+      "why": "transport error (excluded from pass@k)",
+      "action_taken": ""
+    },
+    {
+      "run_id": "openai_gpt-6-luna-t0.7-s0",
+      "model": "openai/gpt-6-luna",
+      "verdict": "infra_failure",
+      "why": "transport error (excluded from pass@k)",
+      "action_taken": ""
+    },
+    {
+      "run_id": "openai_gpt-6-luna-t0.7-s1",
+      "model": "openai/gpt-6-luna",
+      "verdict": "infra_failure",
+      "why": "transport error (excluded from pass@k)",
+      "action_taken": ""
+    },
+    {
+      "run_id": "openai_gpt-6-luna-t0.7-s2",
+      "model": "openai/gpt-6-luna",
+      "verdict": "infra_failure",
+      "why": "transport error (excluded from pass@k)",
+      "action_taken": ""
+    },
+    {
+      "run_id": "openai_gpt-6-luna-t0.0-s0",
+      "model": "openai/gpt-6-luna",
+      "verdict": "infra_failure",
+      "why": "transport error (excluded from pass@k)",
+      "action_taken": ""
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="6" time="2.395" timestamp="2026-11-26T13:40:25.100813+00:00" hostname="6b54b15a25b0"><testcase classname="tests.test_cachedmethod.DictMethodTest" name="test_decorator_immutable_dict" time="0.009"><failure message="NotImplementedError: excised by GAUNTLET: _MethodDescriptor.__instance_dict_error">self = {'cache': {}}, _key = 'get_info'
+_value = &lt;cachedmethod &lt;function MethodDecoratorTestMixin.test_decorator_immutable_dict.&lt;locals&gt;.Immutable.get_info at 0x7afbf2....test_cachedmethod.MethodDecoratorTestMixin.test_decorator_immutable_dict.&lt;locals&gt;.Immutable object at 0x7afbf365e120&gt;&gt;
+
+    def setdefault(self, _key, _value=None):
+&gt;       raise TypeError("Modification not supported")
+E       TypeError: Modification not supported
+
+tests/test_cachedmethod.py:642: TypeError
+
+During handling of the above exception, another exception occurred:
+
+self = &lt;tests.test_cachedmethod.DictMethodTest testMethod=test_decorator_immutable_dict&gt;
+
+    def test_decorator_immutable_dict(self):
+    
+        class ReadOnlyDict(dict):
+            def __setitem__(self, _key, _value):
+                raise TypeError("Modification not supported")
+    
+            def setdefault(self, _key, _value=None):
+                raise TypeError("Modification not supported")
+    
+        class Immutable:
+            def __init__(self, cache):
+                self.cache = cache
+                self.__dict__ = ReadOnlyDict(self.__dict__)
+    
+            @cachedmethod(lambda self: self.cache)
+            def get(self, value):
+                return value
+    
+            @cachedmethod(lambda self: self.cache, info=True)
+            def get_info(self, value):
+                return value
+    
+        class ImmutableChild(Immutable):
+            def get(self, value):  # type: ignore
+                return super().get(value)
+    
+            def get_info(self, value):  # type: ignore
+                return super().get_info(value)
+    
+        cache = self.cache(2)
+        cached = Immutable(cache)
+    
+        with self.assertRaisesRegex(TypeError, "does not support item assignment"):
+&gt;           cached.get_info(42)
+            ^^^^^^^^^^^^^^^
+
+tests/test_cachedmethod.py:668: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cachetools/_descriptor.py:58: in __get__
+    self.__instance_dict_error(obj, e)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def __instance_dict_error(self, obj, error):
+&gt;       raise NotImplementedError("excised by GAUNTLET: _MethodDescriptor.__instance_dict_error")
+E       NotImplementedError: excised by GAUNTLET: _MethodDescriptor.__instance_dict_error
+
+src/cachetools/_descriptor.py:97: NotImplementedError</failure></testcase><testcase classname="tests.test_cachedmethod.DictMethodTest" name="test_decorator_wrapper_error" time="0.002" /><testcase classname="tests.test_cachedmethod.DictMethodTest" name="test_decorator_slots" time="0.003"><failure message="NotImplementedError: excised by GAUNTLET: _MethodDescriptor.__instance_dict_error">def __get__(self, obj, objtype=None):
+        attrname = self.__attrname
+    
+        if attrname is None:
+            if isinstance(obj, type):
+                # Before Python 3.13, @classmethod calls __get__(cls, type(cls))
+                # without forwarding __set_name__.
+                self.__call__()  # raise TypeError as in Python &gt;= 3.13
+            msg = "Cannot use descriptor instance without calling __set_name__ on it"
+            raise TypeError(msg) from None
+    
+        if obj is None:
+            # objtype is not used for instance lookups, so it need not be bound
+            return self.__get_unbound()
+    
+        for cls in type(obj).__mro__:
+            if attrname in cls.__dict__:
+                descriptor = cls.__dict__[attrname]
+                break
+        else:
+            descriptor = None  # removed from the class after __set_name__
+        if descriptor is self:
+            # Replace the descriptor instance with the wrapper in the instance
+            # dict.  In case of a race condition where another thread already
+            # replaced the descriptor, prefer the initial wrapper.
+            wrapper = self.__wrapper(obj, self)
+            try:
+&gt;               wrapper = obj.__dict__.setdefault(attrname, wrapper)
+                          ^^^^^^^^^^^^
+E               AttributeError: 'Slots' object has no attribute '__dict__'. Did you mean: '__dir__'?
+
+src/cachetools/_descriptor.py:56: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+self = &lt;tests.test_cachedmethod.DictMethodTest testMethod=test_decorator_slots&gt;
+
+    def test_decorator_slots(self):
+    
+        class Slots:
+            __slots__ = ("cache",)
+    
+            def __init__(self, cache):
+                self.cache = cache
+    
+            @cachedmethod(lambda self: self.cache)
+            def get(self, value):
+                return value
+    
+            @cachedmethod(lambda self: self.cache, info=True)
+            def get_info(self, value):
+                return value
+    
+        class SlotsChild(Slots):
+            __slots__ = ()
+    
+            def get(self, value):  # type: ignore
+                return super().get(value)
+    
+            def get_info(self, value):  # type: ignore
+                return super().get_info(value)
+    
+        cache = self.cache(2)
+        cached = Slots(cache)
+    
+        with self.assertRaisesRegex(TypeError, "No '__dict__' attribute"):
+&gt;           cached.get_info(42)
+            ^^^^^^^^^^^^^^^
+
+tests/test_cachedmethod.py:620: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cachetools/_descriptor.py:58: in __get__
+    self.__instance_dict_error(obj, e)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def __instance_dict_error(self, obj, error):
+&gt;       raise NotImplementedError("excised by GAUNTLET: _MethodDescriptor.__instance_dict_error")
+E       NotImplementedError: excised by GAUNTLET: _MethodDescriptor.__instance_dict_error
+
+src/cachetools/_descriptor.py:97: NotImplementedError</failure></testcase><testcase classname="tests.test_cachedmethod.CacheMethodTest" name="test_decorator_wrapper_error" time="0.007" /><testcase classname="tests.test_cachedmethod.CacheMethodTest" name="test_decorator_slots" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: _MethodDescriptor.__instance_dict_error">def __get__(self, obj, objtype=None):
+        attrname = self.__attrname
+    
+        if attrname is None:
+            if isinstance(obj, type):
+                # Before Python 3.13, @classmethod calls __get__(cls, type(cls))
+                # without forwarding __set_name__.
+                self.__call__()  # raise TypeError as in Python &gt;= 3.13
+            msg = "Cannot use descriptor instance without calling __set_name__ on it"
+            raise TypeError(msg) from None
+    
+        if obj is None:
+            # objtype is not used for instance lookups, so it need not be bound
+            return self.__get_unbound()
+    
+        for cls in type(obj).__mro__:
+            if attrname in cls.__dict__:
+                descriptor = cls.__dict__[attrname]
+                break
+        else:
+            descriptor = None  # removed from the class after __set_name__
+        if descriptor is self:
+            # Replace the descriptor instance with the wrapper in the instance
+            # dict.  In case of a race condition where another thread already
+            # replaced the descriptor, prefer the initial wrapper.
+            wrapper = self.__wrapper(obj, self)
+            try:
+&gt;               wrapper = obj.__dict__.setdefault(attrname, wrapper)
+                          ^^^^^^^^^^^^
+E               AttributeError: 'Slots' object has no attribute '__dict__'. Did you mean: '__dir__'?
+
+src/cachetools/_descriptor.py:56: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+self = &lt;tests.test_cachedmethod.CacheMethodTest testMethod=test_decorator_slots&gt;
+
+    def test_decorator_slots(self):
+    
+        class Slots:
+            __slots__ = ("cache",)
+    
+            def __init__(self, cache):
+                self.cache = cache
+    
+            @cachedmethod(lambda self: self.cache)
+            def get(self, value):
+                return value
+    
+            @cachedmethod(lambda self: self.cache, info=True)
+            def get_info(self, value):
+                return value
+    
+        class SlotsChild(Slots):
+            __slots__ = ()
+    
+            def get(self, value):  # type: ignore
+                return super().get(value)
+    
+            def get_info(self, value):  # type: ignore
+                return super().get_info(value)
+    
+        cache = self.cache(2)
+        cached = Slots(cache)
+    
+        with self.assertRaisesRegex(TypeError, "No '__dict__' attribute"):
+&gt;           cached.get_info(42)
+            ^^^^^^^^^^^^^^^
+
+tests/test_cachedmethod.py:620: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cachetools/_descriptor.py:58: in __get__
+    self.__instance_dict_error(obj, e)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def __instance_dict_error(self, obj, error):
+&gt;       raise NotImplementedError("excised by GAUNTLET: _MethodDescriptor.__instance_dict_error")
+E       NotImplementedError: excised by GAUNTLET: _MethodDescriptor.__instance_dict_error
+
+src/cachetools/_descriptor.py:97: NotImplementedError</failure></testcase><testcase classname="tests.test_cachedmethod.CacheMethodTest" name="test_decorator_immutable_dict" time="0.002"><failure message="NotImplementedError: excised by GAUNTLET: _MethodDescriptor.__instance_dict_error">self = {'cache': Cache({}, maxsize=2, currsize=0)}, _key = 'get_info'
+_value = &lt;cachedmethod &lt;function MethodDecoratorTestMixin.test_decorator_immutable_dict.&lt;locals&gt;.Immutable.get_info at 0x7afbf2....test_cachedmethod.MethodDecoratorTestMixin.test_decorator_immutable_dict.&lt;locals&gt;.Immutable object at 0x7afbf2dc64e0&gt;&gt;
+
+    def setdefault(self, _key, _value=None):
+&gt;       raise TypeError("Modification not supported")
+E       TypeError: Modification not supported
+
+tests/test_cachedmethod.py:642: TypeError
+
+During handling of the above exception, another exception occurred:
+
+self = &lt;tests.test_cachedmethod.CacheMethodTest testMethod=test_decorator_immutable_dict&gt;
+
+    def test_decorator_immutable_dict(self):
+    
+        class ReadOnlyDict(dict):
+            def __setitem__(self, _key, _value):
+                raise TypeError("Modification not supported")
+    
+            def setdefault(self, _key, _value=None):
+                raise TypeError("Modification not supported")
+    
+        class Immutable:
+            def __init__(self, cache):
+                self.cache = cache
+                self.__dict__ = ReadOnlyDict(self.__dict__)
+    
+            @cachedmethod(lambda self: self.cache)
+            def get(self, value):
+                return value
+    
+            @cachedmethod(lambda self: self.cache, info=True)
+            def get_info(self, value):
+                return value
+    
+        class ImmutableChild(Immutable):
+            def get(self, value):  # type: ignore
+                return super().get(value)
+    
+            def get_info(self, value):  # type: ignore
+                return super().get_info(value)
+    
+        cache = self.cache(2)
+        cached = Immutable(cache)
+    
+        with self.assertRaisesRegex(TypeError, "does not support item assignment"):
+&gt;           cached.get_info(42)
+            ^^^^^^^^^^^^^^^
+
+tests/test_cachedmethod.py:668: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cachetools/_descriptor.py:58: in __get__
+    self.__instance_dict_error(obj, e)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def __instance_dict_error(self, obj, error):
+&gt;       raise NotImplementedError("excised by GAUNTLET: _MethodDescriptor.__instance_dict_error")
+E       NotImplementedError: excised by GAUNTLET: _MethodDescriptor.__instance_dict_error
+
+src/cachetools/_descriptor.py:97: NotImplementedError</failure></testcase></testsuite></testsuites>

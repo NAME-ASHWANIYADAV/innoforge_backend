@@ -1,0 +1,3 @@
+target_file: src/click/prefix_resolver.py
+reason: UNDERSPECIFIED
+detail: blind agreement: tests failing on reference: test_function_is_pure_and_deterministic, test_matching_is_case_sensitive, test_multiple_matches_raises_ambiguous_prefix_error

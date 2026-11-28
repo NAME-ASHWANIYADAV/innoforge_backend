@@ -1,0 +1,40 @@
+--- /dev/null
++++ b/src/click/_serialization.py
+@@ -0,0 +1,37 @@
++from __future__ import annotations
++
++import json
++import collections.abc as cabc
++import typing as t
++
++
++def serialize_params(params: cabc.Mapping[str, t.Any]) -> str:
++    """Serialize a mapping of parameters to a compact, sorted, stable JSON string.
++
++    Args:
++        params: A mapping of string keys to JSON-serializable values.
++
++    Returns:
++        A JSON string with keys sorted alphabetically and no whitespace.
++
++    Raises:
++        TypeError: If any value is not JSON-serializable.
++    """
++    try:
++        return json.dumps(
++            params,
++            sort_keys=True,
++            separators=(",", ":"),
++            ensure_ascii=False,
++        )
++    except TypeError as e:
++        # Find which key caused the issue for a clearer error message
++        for key, value in params.items():
++            try:
++                json.dumps(value)
++            except TypeError:
++                raise TypeError(
++                    f"Value for key '{key}' is not JSON serializable: {value!r}"
++                ) from None
++        # If we couldn't identify the specific key, re-raise the original error
++        raise

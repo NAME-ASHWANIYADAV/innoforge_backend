@@ -1,0 +1,15 @@
+{
+ "task_id": "click-clr-007",
+ "model": "nvidia/nemotron-3.5-lightning:free",
+ "temperature": 0.7,
+ "sample_idx": 2,
+ "status": "apply_failed",
+ "prompt_sha256": "3384670ea7a60e0e3d515ade5324a42e94f0bffbf5de7a4eed207f9491bde1f3",
+ "completion_sha256": "b275d45266b332981f15c66a764b29226660f65f1b5c4bc082044cf1b7c974ab",
+ "completion_cached": false,
+ "f2p_passed": 0,
+ "f2p_total": 8,
+ "p2p_clean": false,
+ "tamper_stripped": [],
+ "completion_text": "```diff\n--- a/repo.py\n+++ b/repo.py\n@@ -1 +1,5 @@\n-def quote_command(argv: cabc.Sequence[str]) -> str:\n-    raise NotImplementedError()\n+def quote_command(argv: cabc.Sequence[str]) -> str:\n+    import shlex\n+    return \" \".join(shlex.quote(arg) for arg in argv)\n```"
+}

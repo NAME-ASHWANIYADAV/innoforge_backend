@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 12,
+ "text": "## Feature\nAdd a `Spinner` class for indeterminate progress indication in terminal output, distinct from the determinate `ProgressBar`.\n\n## Requirements\nR1. Provide a context-manager-based spinner with configurable frames, interval, and output stream.\nR2. Support `start()`, `stop()`, and `update(message)` methods for manual control outside context managers.\nR3. Integrate with Click's existing terminal utilities (color, stream handling, hidden cursor).\n\n## Interface\ntarget_file: src/click/_spinner.py\ndef spinner(frames: cabc.Sequence[str] | None = None, interval: float = 0.1, stream: t.TextIO | None = None, color: bool | None = None) -> Spinner\nclass Spinner:\n    def __init__(self, frames: cabc.Sequence[str] | None = None, interval: float = 0.1, stream: t.TextIO | None = None, color: bool | None = None) -> None\n    def __enter__(self) -> Spinner\n    def __exit__(self, exc_type: type | None, exc_val: BaseException | None, exc_tb: types.TracebackType | None) -> None\n    def start(self) -> None\n    def stop(self) -> None\n    def update(self, message: str = \"\") -> None\n\n## Out of scope\nDeterminate progress tracking, progress bars, or integration with `ProgressBar` \u2014 this is purely for indeterminate \"working\" indication.",
+ "prompt_tokens": 2937,
+ "completion_tokens": 967
+}

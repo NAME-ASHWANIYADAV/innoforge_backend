@@ -1,0 +1,199 @@
+{
+ "task_count": 9,
+ "pairs": [
+  {
+   "a": "click-clr-015",
+   "b": "click-clr-017",
+   "jaccard": 0.125
+  },
+  {
+   "a": "click-clr-010",
+   "b": "click-clr-017",
+   "jaccard": 0.1236
+  },
+  {
+   "a": "click-clr-005",
+   "b": "click-clr-007",
+   "jaccard": 0.1176
+  },
+  {
+   "a": "click-clr-012",
+   "b": "click-clr-013",
+   "jaccard": 0.1176
+  },
+  {
+   "a": "click-clr-005",
+   "b": "click-clr-011",
+   "jaccard": 0.1138
+  },
+  {
+   "a": "click-clr-017",
+   "b": "click-clr-018",
+   "jaccard": 0.1071
+  },
+  {
+   "a": "click-clr-010",
+   "b": "click-clr-013",
+   "jaccard": 0.1023
+  },
+  {
+   "a": "click-clr-007",
+   "b": "click-clr-011",
+   "jaccard": 0.0968
+  },
+  {
+   "a": "click-clr-010",
+   "b": "click-clr-012",
+   "jaccard": 0.0965
+  },
+  {
+   "a": "click-clr-007",
+   "b": "click-clr-018",
+   "jaccard": 0.0909
+  },
+  {
+   "a": "click-clr-011",
+   "b": "click-clr-015",
+   "jaccard": 0.0909
+  },
+  {
+   "a": "click-clr-005",
+   "b": "click-clr-018",
+   "jaccard": 0.0902
+  },
+  {
+   "a": "click-clr-005",
+   "b": "click-clr-017",
+   "jaccard": 0.0865
+  },
+  {
+   "a": "click-clr-011",
+   "b": "click-clr-013",
+   "jaccard": 0.0865
+  },
+  {
+   "a": "click-clr-007",
+   "b": "click-clr-015",
+   "jaccard": 0.0824
+  },
+  {
+   "a": "click-clr-010",
+   "b": "click-clr-018",
+   "jaccard": 0.082
+  },
+  {
+   "a": "click-clr-005",
+   "b": "click-clr-015",
+   "jaccard": 0.0814
+  },
+  {
+   "a": "click-clr-010",
+   "b": "click-clr-015",
+   "jaccard": 0.0811
+  },
+  {
+   "a": "click-clr-013",
+   "b": "click-clr-018",
+   "jaccard": 0.0804
+  },
+  {
+   "a": "click-clr-011",
+   "b": "click-clr-018",
+   "jaccard": 0.0803
+  },
+  {
+   "a": "click-clr-011",
+   "b": "click-clr-017",
+   "jaccard": 0.0741
+  },
+  {
+   "a": "click-clr-015",
+   "b": "click-clr-018",
+   "jaccard": 0.0722
+  },
+  {
+   "a": "click-clr-007",
+   "b": "click-clr-010",
+   "jaccard": 0.0714
+  },
+  {
+   "a": "click-clr-005",
+   "b": "click-clr-010",
+   "jaccard": 0.0708
+  },
+  {
+   "a": "click-clr-005",
+   "b": "click-clr-012",
+   "jaccard": 0.0698
+  },
+  {
+   "a": "click-clr-010",
+   "b": "click-clr-011",
+   "jaccard": 0.069
+  },
+  {
+   "a": "click-clr-011",
+   "b": "click-clr-012",
+   "jaccard": 0.0682
+  },
+  {
+   "a": "click-clr-007",
+   "b": "click-clr-017",
+   "jaccard": 0.0667
+  },
+  {
+   "a": "click-clr-013",
+   "b": "click-clr-017",
+   "jaccard": 0.0595
+  },
+  {
+   "a": "click-clr-012",
+   "b": "click-clr-018",
+   "jaccard": 0.0567
+  },
+  {
+   "a": "click-clr-007",
+   "b": "click-clr-012",
+   "jaccard": 0.0538
+  },
+  {
+   "a": "click-clr-013",
+   "b": "click-clr-015",
+   "jaccard": 0.0455
+  },
+  {
+   "a": "click-clr-012",
+   "b": "click-clr-015",
+   "jaccard": 0.043
+  },
+  {
+   "a": "click-clr-007",
+   "b": "click-clr-013",
+   "jaccard": 0.0381
+  },
+  {
+   "a": "click-clr-005",
+   "b": "click-clr-013",
+   "jaccard": 0.0377
+  },
+  {
+   "a": "click-clr-012",
+   "b": "click-clr-017",
+   "jaccard": 0.0354
+  }
+ ],
+ "max_pairwise_jaccard": 0.125,
+ "threshold": 0.3,
+ "distinct": true,
+ "signature_sizes": {
+  "click-clr-005": 67,
+  "click-clr-007": 66,
+  "click-clr-010": 54,
+  "click-clr-011": 70,
+  "click-clr-012": 71,
+  "click-clr-013": 43,
+  "click-clr-015": 26,
+  "click-clr-017": 46,
+  "click-clr-018": 78
+ }
+}

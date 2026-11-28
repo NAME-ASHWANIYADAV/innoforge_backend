@@ -1,0 +1,15 @@
+{
+ "task_id": "click-clr-017",
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 0,
+ "status": "apply_failed",
+ "prompt_sha256": "ee750d1a272bc01c8859b1a6eaf3abf39169ebbc91f2c929885136965c8c2ea0",
+ "completion_sha256": "ab69c97c9fc6ac72e151e24b9e4eeb0349bcb40fc6df35f56cfdc43a373409f2",
+ "completion_cached": false,
+ "f2p_passed": 0,
+ "f2p_total": 8,
+ "p2p_clean": false,
+ "tamper_stripped": [],
+ "completion_text": "```diff\n--- a/redact.py\n+++ b/redact.py\n@@ -1,7 +1,30 @@\n+from collections.abc import Mapping, Sequence\n+import typing as t\n+\n+\n def redact_mapping(\n     data: Mapping[str, t.Any],\n     *,\n     sensitive_keys: Sequence[str] = (\n         \"password\",\n         \"token\",\n         \"secret\",\n         \"api_key\",\n         \"apikey\",\n         \"auth\",\n         \"credential\",\n         \"key\",\n         \"private\",\n     ),\n     mask: str = \"***\",\n     case_sensitive: bool = False,\n ) -> dict[str, t.Any]:\n-    raise NotImplementedError\n+    # Normalize sensitive keys for case-insensitive comparison\n+    if case_sensitive:\n+        sensitive_set = set(sensitive_keys)\n+    else:\n+        sensitive_set = set(key.lower() for key in sensitive_keys)\n+\n+    def _redact(value: t.Any) -> t.Any:\n+        if isinstance(value, Mapping):\n+            redacted = {}\n+            for k, v in value.items():\n+                check_key = k if case_sensitive else k.lower()\n+                if check_key in sensitive_set:\n+                    redacted[k] = mask\n+                else:\n+                    redacted[k] = _redact(v)\n+            return redacted\n+        elif isinstance(value, Sequence) and not isinstance(value, (str, bytes)):\n+            return type(value)(_redact(item) for item in value)\n+        else:\n+            return value\n+\n+    return _redact(data)\n```"
+}

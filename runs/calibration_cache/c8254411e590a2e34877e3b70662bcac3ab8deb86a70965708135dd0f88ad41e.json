@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 27,
+ "text": "## Feature\nPure helper to diff two argument vectors and emit a stable, line-oriented textual diff.\n\n## Requirements\nR1. Accept two sequences of strings representing argument vectors (e.g., `sys.argv[1:]`) and return a single string showing added, removed, and unchanged arguments.  \nR2. Output must be deterministic: identical inputs always produce byte-identical output; no timestamps, randomness, or external state.  \nR3. Format uses a simple, stable line-oriented convention: unchanged lines prefixed with two spaces, removed with `- `, added with `+ `; no ANSI colour, no headers, no context lines.\n\n## Interface\ntarget_file: src/click/argdiff.py\ndef diff_argv(old: cabc.Sequence[str], new: cabc.Sequence[str]) -> str\n\n## Examples\n>>> diff_argv([], [])\n''\n>>> diff_argv(['a', 'b'], ['a', 'b'])\n'  a\\n  b'\n>>> diff_argv(['a', 'b'], ['a', 'c', 'b'])\n'  a\\n- b\\n+ c\\n+ b'\n>>> diff_argv(['--verbose', 'input.txt'], ['input.txt', '--quiet'])\n'- --verbose\\n  input.txt\\n+ --quiet'\n>>> diff_argv(['cmd', 'arg1', 'arg2'], ['cmd', 'arg1'])\n'  cmd\\n  arg1\\n- arg2'\n\n## Out of scope\nNo semantic awareness of flags vs. positional arguments; no unified-diff headers; no colourisation.",
+ "prompt_tokens": 3177,
+ "completion_tokens": 637
+}

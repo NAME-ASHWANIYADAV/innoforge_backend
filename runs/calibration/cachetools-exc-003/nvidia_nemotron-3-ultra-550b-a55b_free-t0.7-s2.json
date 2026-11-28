@@ -1,0 +1,15 @@
+{
+ "task_id": "cachetools-exc-003",
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 2,
+ "status": "apply_failed",
+ "prompt_sha256": "0587c95a5a4e73430fe0cf8dc363e48ec6704c9a5108fdc7b121af92f68e1c4b",
+ "completion_sha256": "bbb54e326dfff32109fbfd961b54fea794499f7f08872cbd8a9d68161ad67c90",
+ "completion_cached": true,
+ "f2p_passed": 0,
+ "f2p_total": 12,
+ "p2p_clean": false,
+ "tamper_stripped": [],
+ "completion_text": "```diff\n--- a/src/cachetools/func.py\n+++ b/src/cachetools/func.py\n@@ -1,6 +1,7 @@\n \"\"\"\"functools.lru_cache` compatible memoizing function decorators.\"\"\"\n \n __all__ = (\"fifo_cache\", \"lfu_cache\", \"lru_cache\", \"rr_cache\", \"ttl_cache\")\n \n+import sys\n import math\n import random\n import time\n@@ -14,14 +15,16 @@ from . import FIFOCache, LFUCache, LRUCache, RRCache, TTLCache, cached, keys\n \n \n class _UnboundTTLCache(TTLCache):\n-    def __init__(self, ttl, timer):\n-        raise NotImplementedError(\"excised by GAUNTLET: _UnboundTTLCache.__init__\")\n+    def __init__(self, ttl, timer):\n+        super().__init__(sys.maxsize, ttl, timer)\n \n     @property\n     def maxsize(self):  # type: ignore\n-        raise NotImplementedError(\"excised by GAUNTLET: _UnboundTTLCache.maxsize\")\n+        return None\n \n \n def _cache(cache, maxsize, typed):\n@@ -76,5 +79,15 @@ def rr_cache(maxsize=128, choice=random.choice, typed=False):\n         else:\n             return _cache(RRCache(maxsize, choice), maxsize, typed)\n \n \n-def ttl_cache(maxsize=128, ttl=600, timer=time.monotonic, typed=False):\n-    raise NotImplementedError(\"excised by GAUNTLET: ttl_cache\")\n+def ttl_cache(maxsize=128, ttl=600, timer=time.monotonic, typed=False):\n+    if maxsize is None:\n+        cache = _UnboundTTLCache(ttl, timer)\n+        return _cache(cache, None, typed)\n+    elif callable(maxsize):\n+        cache = TTLCache(128, ttl, timer)\n+        return _cache(cache, 128, typed)(maxsize)\n+    else:\n+        cache = TTLCache(maxsize, ttl, timer)\n+        return _cache(cache, maxsize, typed)\n \n```"
+}

@@ -1,0 +1,17 @@
+{
+ "R1": [
+  "tests/test_cleanroom_hidden_4274d2.py::TestSerializeParams::test_deterministic_output_across_runs"
+ ],
+ "R2": [
+  "tests/test_cleanroom_hidden_4274d2.py::TestSerializeParams::test_empty_mapping_returns_empty_object"
+ ],
+ "R3": [
+  "tests/test_cleanroom_hidden_4274d2.py::TestSerializeParams::test_keys_sorted_alphabetically"
+ ],
+ "R4": [
+  "tests/test_cleanroom_hidden_4274d2.py::TestSerializeParams::test_raises_typeerror_for_non_serializable_value"
+ ],
+ "R5": [
+  "tests/test_cleanroom_hidden_4274d2.py::TestSerializeParams::test_supports_standard_json_types"
+ ]
+}

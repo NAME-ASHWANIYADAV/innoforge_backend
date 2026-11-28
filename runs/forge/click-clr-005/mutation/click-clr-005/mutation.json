@@ -1,0 +1,114 @@
+{
+ "block": {
+  "mutants": 9,
+  "nonequiv": 9,
+  "denominator_method": "executable",
+  "killed": 7,
+  "rate": 0.7778,
+  "rescues": 0
+ },
+ "survivors": [
+  "m001-bool_flip:redact",
+  "m007-arith_swap:redact"
+ ],
+ "per_mutant": [
+  {
+   "id": "m000-early_return",
+   "fn": "redact",
+   "op": "early_return",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_multiple_patterns_each_replaced",
+    "tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_no_match_returns_original_text",
+    "tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_single_pattern_replaces_all_occurrences"
+   ]
+  },
+  {
+   "id": "m001-bool_flip",
+   "fn": "redact",
+   "op": "bool_flip",
+   "compiled": true,
+   "killed": false,
+   "killers": []
+  },
+  {
+   "id": "m002-const_int",
+   "fn": "redact",
+   "op": "const_int",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_multiple_patterns_each_replaced",
+    "tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_no_match_returns_original_text",
+    "tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_single_pattern_replaces_all_occurrences"
+   ]
+  },
+  {
+   "id": "m003-const_int",
+   "fn": "redact",
+   "op": "const_int",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_a16914.py::TestRedactConfigurableMask::test_default_mask_is_three_asterisks"
+   ]
+  },
+  {
+   "id": "m004-cmp_flip",
+   "fn": "redact",
+   "op": "cmp_flip",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_multiple_patterns_each_replaced",
+    "tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_no_match_returns_original_text",
+    "tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_single_pattern_replaces_all_occurrences"
+   ]
+  },
+  {
+   "id": "m005-const_int",
+   "fn": "redact",
+   "op": "const_int",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_multiple_patterns_each_replaced",
+    "tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_no_match_returns_original_text",
+    "tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_single_pattern_replaces_all_occurrences"
+   ]
+  },
+  {
+   "id": "m006-arith_swap",
+   "fn": "redact",
+   "op": "arith_swap",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_multiple_patterns_each_replaced",
+    "tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_single_pattern_replaces_all_occurrences",
+    "tests/test_cleanroom_hidden_a16914.py::TestRedactConfigurableMask::test_custom_mask_token_used"
+   ]
+  },
+  {
+   "id": "m007-arith_swap",
+   "fn": "redact",
+   "op": "arith_swap",
+   "compiled": true,
+   "killed": false,
+   "killers": []
+  },
+  {
+   "id": "m008-arith_swap",
+   "fn": "redact",
+   "op": "arith_swap",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_multiple_patterns_each_replaced",
+    "tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_single_pattern_replaces_all_occurrences",
+    "tests/test_cleanroom_hidden_a16914.py::TestRedactConfigurableMask::test_custom_mask_token_used"
+   ]
+  }
+ ]
+}

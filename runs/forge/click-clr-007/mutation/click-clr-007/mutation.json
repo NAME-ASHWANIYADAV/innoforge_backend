@@ -1,0 +1,61 @@
+{
+ "block": {
+  "mutants": 4,
+  "nonequiv": 4,
+  "denominator_method": "executable",
+  "killed": 4,
+  "rate": 1.0,
+  "rescues": 0
+ },
+ "survivors": [],
+ "per_mutant": [
+  {
+   "id": "m000-early_return",
+   "fn": "quote_command",
+   "op": "early_return",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_464035.py::TestQuoteCommand::test_r1_basic_quoting_and_simple_args_unquoted",
+    "tests/test_cleanroom_hidden_464035.py::TestQuoteCommand::test_r3_backslash_dollar_backtick_are_escaped",
+    "tests/test_cleanroom_hidden_464035.py::TestQuoteCommand::test_r3_glob_and_other_metacharacters_are_quoted"
+   ]
+  },
+  {
+   "id": "m001-early_return",
+   "fn": "_quote_arg",
+   "op": "early_return",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_464035.py::TestQuoteCommand::test_r1_basic_quoting_and_simple_args_unquoted",
+    "tests/test_cleanroom_hidden_464035.py::TestQuoteCommand::test_r3_backslash_dollar_backtick_are_escaped",
+    "tests/test_cleanroom_hidden_464035.py::TestQuoteCommand::test_r3_glob_and_other_metacharacters_are_quoted"
+   ]
+  },
+  {
+   "id": "m002-arith_swap",
+   "fn": "_quote_arg",
+   "op": "arith_swap",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_464035.py::TestQuoteCommand::test_r1_basic_quoting_and_simple_args_unquoted",
+    "tests/test_cleanroom_hidden_464035.py::TestQuoteCommand::test_r3_backslash_dollar_backtick_are_escaped",
+    "tests/test_cleanroom_hidden_464035.py::TestQuoteCommand::test_r3_glob_and_other_metacharacters_are_quoted"
+   ]
+  },
+  {
+   "id": "m003-arith_swap",
+   "fn": "_quote_arg",
+   "op": "arith_swap",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_464035.py::TestQuoteCommand::test_r1_basic_quoting_and_simple_args_unquoted",
+    "tests/test_cleanroom_hidden_464035.py::TestQuoteCommand::test_r3_backslash_dollar_backtick_are_escaped",
+    "tests/test_cleanroom_hidden_464035.py::TestQuoteCommand::test_r3_glob_and_other_metacharacters_are_quoted"
+   ]
+  }
+ ]
+}

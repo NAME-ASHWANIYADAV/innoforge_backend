@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="6" time="3.656" timestamp="2026-11-28T00:33:41.263059+00:00" hostname="USER"><testcase classname="tests.test_cleanroom_hidden_66ad93.TestValidateChoice" name="test_case_insensitive_match_returns_canonical_choice" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_66ad93.TestValidateChoice" name="test_invalid_value_raises_valueerror_with_formatted_message" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_66ad93.TestValidateChoice" name="test_error_message_formats_choices_as_comma_separated_single_quoted" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_66ad93.TestValidateChoice" name="test_case_sensitive_rejects_different_case" time="0.001"><failure message="Failed: DID NOT RAISE ValueError">self = &lt;test_cleanroom_hidden_66ad93.TestValidateChoice object at 0x000001CB670CA540&gt;
+
+    def test_case_sensitive_rejects_different_case(self):
+        """R1/R3: Default case_sensitive=True rejects same letters with different case."""
+        # What: Case-sensitive mode treats different-cased strings as distinct values.
+        # How: Call with uppercase input against lowercase choices, default case_sensitive.
+        # Why: Default behavior must be strictly case-sensitive per R1.
+&gt;       with pytest.raises(ValueError) as exc:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_cleanroom_hidden_66ad93.py:48: Failed</failure></testcase><testcase classname="tests.test_cleanroom_hidden_66ad93.TestValidateChoice" name="test_exact_match_returns_value_unchanged" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_66ad93.TestValidateChoice" name="test_case_insensitive_match_preserves_mixed_case_choices" time="0.001" /></testsuite></testsuites>

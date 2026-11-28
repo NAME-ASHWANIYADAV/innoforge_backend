@@ -1,0 +1,34 @@
+{
+ "block": {
+  "mutants": 2,
+  "nonequiv": 2,
+  "denominator_method": "executable",
+  "killed": 2,
+  "rate": 1.0,
+  "rescues": 0
+ },
+ "survivors": [],
+ "per_mutant": [
+  {
+   "id": "m000-const_bool",
+   "fn": "validate_choice",
+   "op": "const_bool",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_66ad93.py::TestValidateChoice::test_case_sensitive_rejects_different_case"
+   ]
+  },
+  {
+   "id": "m001-cmp_flip",
+   "fn": "validate_choice",
+   "op": "cmp_flip",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_66ad93.py::TestValidateChoice::test_case_insensitive_match_preserves_mixed_case_choices",
+    "tests/test_cleanroom_hidden_66ad93.py::TestValidateChoice::test_case_insensitive_match_returns_canonical_choice"
+   ]
+  }
+ ]
+}

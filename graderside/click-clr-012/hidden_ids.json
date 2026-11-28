@@ -1,0 +1,16 @@
+{
+ "visible": [
+  "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_case_sensitive_units",
+  "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_decimal_numbers",
+  "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_malformed_number_raises",
+  "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_missing_unit_raises",
+  "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_unknown_unit_raises",
+  "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_with_whitespace"
+ ],
+ "hidden": [
+  "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_duplicate_units_last_wins",
+  "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_empty_string_raises",
+  "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_missing_unit_after_number_raises",
+  "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_units_any_order"
+ ]
+}

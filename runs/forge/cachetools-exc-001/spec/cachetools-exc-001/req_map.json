@@ -1,0 +1,62 @@
+{
+ "R1": [
+  "tests/test_func.py::FIFODecoratorTest::test_decorator",
+  "tests/test_func.py::LFUDecoratorTest::test_decorator",
+  "tests/test_func.py::LRUDecoratorTest::test_decorator",
+  "tests/test_func.py::RRDecoratorTest::test_decorator"
+ ],
+ "R10": [
+  "tests/test_func.py::RRDecoratorTest::test_rr_choice"
+ ],
+ "R11": [
+  "tests/test_func.py::FIFODecoratorTest::test_method_typed"
+ ],
+ "R2": [
+  "tests/test_func.py::FIFODecoratorTest::test_decorator_clear",
+  "tests/test_func.py::LFUDecoratorTest::test_decorator_clear",
+  "tests/test_func.py::LRUDecoratorTest::test_decorator_clear",
+  "tests/test_func.py::RRDecoratorTest::test_decorator_clear"
+ ],
+ "R3": [
+  "tests/test_func.py::FIFODecoratorTest::test_decorator_nocache",
+  "tests/test_func.py::LFUDecoratorTest::test_decorator_nocache",
+  "tests/test_func.py::LRUDecoratorTest::test_decorator_nocache",
+  "tests/test_func.py::RRDecoratorTest::test_decorator_nocache"
+ ],
+ "R4": [
+  "tests/test_func.py::FIFODecoratorTest::test_decorator_unbound",
+  "tests/test_func.py::LFUDecoratorTest::test_decorator_unbound",
+  "tests/test_func.py::LRUDecoratorTest::test_decorator_unbound",
+  "tests/test_func.py::RRDecoratorTest::test_decorator_unbound"
+ ],
+ "R5": [
+  "tests/test_func.py::FIFODecoratorTest::test_decorator_typed",
+  "tests/test_func.py::LFUDecoratorTest::test_decorator_typed",
+  "tests/test_func.py::LRUDecoratorTest::test_decorator_typed",
+  "tests/test_func.py::RRDecoratorTest::test_decorator_typed"
+ ],
+ "R6": [
+  "tests/test_func.py::FIFODecoratorTest::test_decorator_user_function",
+  "tests/test_func.py::LFUDecoratorTest::test_decorator_user_function",
+  "tests/test_func.py::LRUDecoratorTest::test_decorator_user_function",
+  "tests/test_func.py::RRDecoratorTest::test_decorator_user_function"
+ ],
+ "R7": [
+  "tests/test_func.py::FIFODecoratorTest::test_decorator_needs_rlock",
+  "tests/test_func.py::LFUDecoratorTest::test_decorator_needs_rlock",
+  "tests/test_func.py::LRUDecoratorTest::test_decorator_needs_rlock",
+  "tests/test_func.py::RRDecoratorTest::test_decorator_needs_rlock"
+ ],
+ "R8": [
+  "tests/test_func.py::FIFODecoratorTest::test_decorator_method",
+  "tests/test_func.py::LFUDecoratorTest::test_decorator_method",
+  "tests/test_func.py::LRUDecoratorTest::test_decorator_method",
+  "tests/test_func.py::RRDecoratorTest::test_decorator_method"
+ ],
+ "R9": [
+  "tests/test_func.py::FIFODecoratorTest::test_stacked_decorators",
+  "tests/test_func.py::LFUDecoratorTest::test_stacked_decorators",
+  "tests/test_func.py::LRUDecoratorTest::test_stacked_decorators",
+  "tests/test_func.py::RRDecoratorTest::test_stacked_decorators"
+ ]
+}

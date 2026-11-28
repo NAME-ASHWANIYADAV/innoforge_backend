@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 6,
+ "text": "## Feature\nNew `CommaSeparated` parameter type for parsing comma-delimited values into a list with optional per-element type conversion.\n\n## Requirements\nR1. Accept a single string value containing comma-separated items (e.g., `--tags=foo,bar,baz` \u2192 `['foo', 'bar', 'baz']`).\nR2. Support an optional `item_type` parameter (a `click.ParamType` instance) to convert each split element.\nR3. Handle whitespace around delimiters (strip each item) and ignore empty items.\nR4. Integrate with Click's validation and shell-completion machinery via `ParamType` subclass.\n\n## Interface\ntarget_file: src/click/paramtypes.py\nclass CommaSeparated(click.ParamType):\n    def __init__(self, item_type: click.ParamType | None = None) -> None:\n    def convert(self, value: str, param: click.Parameter | None, ctx: click.Context | None) -> list[str]:\n    def shell_complete(self, ctx: click.Context, param: click.Parameter, incomplete: str) -> list[click.shell_completion.CompletionItem]:\n\n## Out of scope\nSupport for quoted commas, escaped delimiters, or custom separator characters.",
+ "prompt_tokens": 2948,
+ "completion_tokens": 1443
+}

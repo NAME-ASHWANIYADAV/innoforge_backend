@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3.5-lightning:free",
+ "temperature": 0.0,
+ "sample_idx": 0,
+ "text": "```diff\n--- a/redact.py\n+++ b/redact.py\n@@ -1,6 +1,13 @@\n  from typing import Any, Mapping, Sequence\n  import collections.abc as cabc\n \n  def redact_mapping(data: cabc.Mapping[str, Any], *, sensitive_keys: cabc.Sequence[str] = (\"password\", \"token\", \"secret\", \"api_key\", \"apikey\", \"auth\", \"credential\", \"key\", \"private\"), mask: str = \"***\", case_sensitive: bool = False) -> dict[str, Any]:\n-        raise NotImplementedError\n+        if not case_sensitive:\n+            sensitive_keys = {k.lower() for k in sensitive_keys}\n+        result = {}\n+        for key, value in data.items():\n+            check_key = key if case_sensitive else key.lower()\n+            if check_key in sensitive_keys:\n+                result[key] = mask\n+            else:\n+                result[key] = value\n+        return result\n```",
+ "prompt_tokens": 152,
+ "completion_tokens": 2452
+}

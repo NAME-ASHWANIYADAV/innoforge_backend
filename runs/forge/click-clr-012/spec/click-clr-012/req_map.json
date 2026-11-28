@@ -1,0 +1,32 @@
+{
+ "R1": [
+  "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_units_any_order"
+ ],
+ "R10": [
+  "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_unknown_unit_raises"
+ ],
+ "R2": [
+  "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_decimal_numbers"
+ ],
+ "R3": [
+  "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_case_sensitive_units"
+ ],
+ "R4": [
+  "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_duplicate_units_last_wins"
+ ],
+ "R5": [
+  "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_with_whitespace"
+ ],
+ "R6": [
+  "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_empty_string_raises"
+ ],
+ "R7": [
+  "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_missing_unit_after_number_raises"
+ ],
+ "R8": [
+  "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_missing_unit_raises"
+ ],
+ "R9": [
+  "tests/test_cleanroom_hidden_d9f21e.py::TestParseDuration::test_parse_malformed_number_raises"
+ ]
+}

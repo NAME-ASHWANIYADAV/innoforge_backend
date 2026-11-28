@@ -1,0 +1,25 @@
+
+==================================== ERRORS ====================================
+_______________ ERROR collecting test_cleanroom_hidden_577d1d.py _______________
+ImportError while importing test module '/tests/tests/test_cleanroom_hidden_577d1d.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/tests/test_cleanroom_hidden_577d1d.py:2: in <module>
+    from click.slugify import slugify_command
+E   ModuleNotFoundError: No module named 'click.slugify'
+=========================== short test summary info ============================
+ERROR ../tests/tests/test_cleanroom_hidden_577d1d.py
+1 error in 0.03s
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_577d1d.py::TestSlugifyCommand::test_r1_accepts_string_or_sequence_returns_safe_chars
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_577d1d.py::TestSlugifyCommand::test_r2_replaces_non_safe_chars_collapses_hyphens
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_577d1d.py::TestSlugifyCommand::test_r3_strips_leading_trailing_hyphens
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_577d1d.py::TestSlugifyCommand::test_r3_truncates_at_hyphen_boundary_max_length
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_577d1d.py::TestSlugifyCommand::test_r4_semantic_equivalence_string_vs_argv
+

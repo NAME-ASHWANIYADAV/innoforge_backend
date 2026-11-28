@@ -1,0 +1,35 @@
+
+==================================== ERRORS ====================================
+_______________ ERROR collecting test_cleanroom_hidden_9f5dc1.py _______________
+ImportError while importing test module '/tests/tests/test_cleanroom_hidden_9f5dc1.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/tests/test_cleanroom_hidden_9f5dc1.py:2: in <module>
+    from click.envvar import parse_envvar_mapping, EnvVarError
+E   ModuleNotFoundError: No module named 'click.envvar'
+=========================== short test summary info ============================
+ERROR ../tests/tests/test_cleanroom_hidden_9f5dc1.py
+1 error in 0.31s
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_9f5dc1.py::TestParseEnvvarMapping::test_accepts_string_and_sequence_input
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_9f5dc1.py::TestParseEnvvarMapping::test_allow_duplicates_last_wins
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_9f5dc1.py::TestParseEnvvarMapping::test_bare_key_means_empty_value
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_9f5dc1.py::TestParseEnvvarMapping::test_custom_separator_configurable
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_9f5dc1.py::TestParseEnvvarMapping::test_duplicate_keys_reported_by_default
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_9f5dc1.py::TestParseEnvvarMapping::test_error_structure_is_namedtuple_with_fields
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_9f5dc1.py::TestParseEnvvarMapping::test_invalid_names_rejected
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_9f5dc1.py::TestParseEnvvarMapping::test_missing_required_reported_index_minus_one
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_9f5dc1.py::TestParseEnvvarMapping::test_trailing_separator_means_empty_value
+
+ERROR: found no collectors for /tests/tests/test_cleanroom_hidden_9f5dc1.py::TestParseEnvvarMapping::test_valid_names_accepted
+

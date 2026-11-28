@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\HP\\OneDrive\\Desktop\\innodata\\runs\\harbor\\probe\\probe-shared-verifier"
+    },
+    "trial_name": "probe-shared-verifier__sd82Qoy",
+    "trials_dir": "C:\\Users\\HP\\OneDrive\\Desktop\\innodata\\runs\\harbor\\probe-oracle\\2026-11-27__21-30-28",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "3e5a9439-b2e9-4294-ac8c-608232df064e"
+}

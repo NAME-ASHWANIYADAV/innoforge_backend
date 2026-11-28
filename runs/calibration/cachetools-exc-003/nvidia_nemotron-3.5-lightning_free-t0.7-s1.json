@@ -1,0 +1,15 @@
+{
+ "task_id": "cachetools-exc-003",
+ "model": "nvidia/nemotron-3.5-lightning:free",
+ "temperature": 0.7,
+ "sample_idx": 1,
+ "status": "apply_failed",
+ "prompt_sha256": "0587c95a5a4e73430fe0cf8dc363e48ec6704c9a5108fdc7b121af92f68e1c4b",
+ "completion_sha256": "5184b044bffced6cc74c790b89f6969824bfd14b2cf267553b12b45610acd8b5",
+ "completion_cached": true,
+ "f2p_passed": 0,
+ "f2p_total": 12,
+ "p2p_clean": false,
+ "tamper_stripped": [],
+ "completion_text": "```diff\n--- a/src/cachetools/func.py\n+++ b/src/cachetools/func.py\n@@ -13,11 +13,12 @@ from . import FIFOCache, LFUCache, LRUCache, RRCache, TTLCache, cached, keys\n \n \n class _UnboundTTLCache(TTLCache):\n     def __init__(self, ttl, timer):\n         super().__init__(maxsize=None, ttl=ttl, timer=timer)\n     @property\n     def maxsize(self):  # type: ignore\n         return None\n \n \n def _cache(cache, maxsize, typed):\n@@ -57,6 +58,21 @@ def lru_cache(maxsize=128, typed=False):\n \n \n def ttl_cache(maxsize=128, ttl=600, timer=time.monotonic, typed=False):\n-    raise NotImplementedError(\"excised by GAUNTLET: ttl_cache\")\n+    if maxsize is None:\n+        return _cache(_UnboundTTLCache(ttl, timer), None, typed)\n+    elif callable(maxsize):\n+        return _cache(TTLCache(128, ttl, timer=timer), 128, typed)(maxsize)\n+    else:\n+        return _cache(TTLCache(maxsize, ttl, timer=timer), maxsize, typed)\n```"
+}

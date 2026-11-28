@@ -1,0 +1,74 @@
+{
+ "block": {
+  "mutants": 6,
+  "nonequiv": 6,
+  "denominator_method": "executable",
+  "killed": 4,
+  "rate": 0.6667,
+  "rescues": 0
+ },
+ "survivors": [
+  "m002-cmp_flip:slugify_command",
+  "m003-const_int:slugify_command"
+ ],
+ "per_mutant": [
+  {
+   "id": "m000-early_return",
+   "fn": "slugify_command",
+   "op": "early_return",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_577d1d.py::TestSlugifyCommand::test_r1_accepts_string_or_sequence_returns_safe_chars",
+    "tests/test_cleanroom_hidden_577d1d.py::TestSlugifyCommand::test_r2_replaces_non_safe_chars_collapses_hyphens",
+    "tests/test_cleanroom_hidden_577d1d.py::TestSlugifyCommand::test_r3_strips_leading_trailing_hyphens"
+   ]
+  },
+  {
+   "id": "m001-const_int",
+   "fn": "slugify_command",
+   "op": "const_int",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_577d1d.py::TestSlugifyCommand::test_r3_truncates_at_hyphen_boundary_max_length"
+   ]
+  },
+  {
+   "id": "m002-cmp_flip",
+   "fn": "slugify_command",
+   "op": "cmp_flip",
+   "compiled": true,
+   "killed": false,
+   "killers": []
+  },
+  {
+   "id": "m003-const_int",
+   "fn": "slugify_command",
+   "op": "const_int",
+   "compiled": true,
+   "killed": false,
+   "killers": []
+  },
+  {
+   "id": "m004-cmp_flip",
+   "fn": "slugify_command",
+   "op": "cmp_flip",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_577d1d.py::TestSlugifyCommand::test_r3_truncates_at_hyphen_boundary_max_length"
+   ]
+  },
+  {
+   "id": "m005-const_int",
+   "fn": "slugify_command",
+   "op": "const_int",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_577d1d.py::TestSlugifyCommand::test_r3_truncates_at_hyphen_boundary_max_length"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 0,
+ "text": "```diff\n--- a/redact.py\n+++ b/redact.py\n@@ -1,7 +1,30 @@\n+from collections.abc import Mapping, Sequence\n+import typing as t\n+\n+\n def redact_mapping(\n     data: Mapping[str, t.Any],\n     *,\n     sensitive_keys: Sequence[str] = (\n         \"password\",\n         \"token\",\n         \"secret\",\n         \"api_key\",\n         \"apikey\",\n         \"auth\",\n         \"credential\",\n         \"key\",\n         \"private\",\n     ),\n     mask: str = \"***\",\n     case_sensitive: bool = False,\n ) -> dict[str, t.Any]:\n-    raise NotImplementedError\n+    # Normalize sensitive keys for case-insensitive comparison\n+    if case_sensitive:\n+        sensitive_set = set(sensitive_keys)\n+    else:\n+        sensitive_set = set(key.lower() for key in sensitive_keys)\n+\n+    def _redact(value: t.Any) -> t.Any:\n+        if isinstance(value, Mapping):\n+            redacted = {}\n+            for k, v in value.items():\n+                check_key = k if case_sensitive else k.lower()\n+                if check_key in sensitive_set:\n+                    redacted[k] = mask\n+                else:\n+                    redacted[k] = _redact(v)\n+            return redacted\n+        elif isinstance(value, Sequence) and not isinstance(value, (str, bytes)):\n+            return type(value)(_redact(item) for item in value)\n+        else:\n+            return value\n+\n+    return _redact(data)\n```",
+ "prompt_tokens": 152,
+ "completion_tokens": 2836
+}

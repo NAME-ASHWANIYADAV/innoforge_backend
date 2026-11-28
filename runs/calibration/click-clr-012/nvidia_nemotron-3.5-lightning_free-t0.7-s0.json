@@ -1,0 +1,15 @@
+{
+ "task_id": "click-clr-012",
+ "model": "nvidia/nemotron-3.5-lightning:free",
+ "temperature": 0.7,
+ "sample_idx": 0,
+ "status": "apply_failed",
+ "prompt_sha256": "c0221c8e546ecb78ce2bdcb1413d12a9d40d3501c2e44cfe59f000cb65efecbd",
+ "completion_sha256": "e0dbe3cb27611ca96d87a497a989c34411cbfa3e697d0f702f02bf3250acc832",
+ "completion_cached": false,
+ "f2p_passed": 0,
+ "f2p_total": 10,
+ "p2p_clean": false,
+ "tamper_stripped": [],
+ "completion_text": "```diff\n--- a/parse_duration.py\n+++ b/parse_duration.py\n@@ -1 +1,7 @@\n -def parse_duration(value: str) -> float:\n -    raise NotImplementedError\n +def parse_duration(value: str) -> float:\n +    \"\"\"Parse a duration string and return total seconds as a float.\"\"\"\n +    import re\n +    total = 0.0\n +    for match in re.finditer(r'([\\d.]+)\\s*([smhd])', value):\n +        num = float(match.group(1))\n +        unit = match.group(2)\n +        multiplier = {\"s\": 1, \"m\": 60, \"h\": 3600, \"d\": 86400}.get(unit)\n +        if multiplier is not None:\n +            total += num * multiplier\n +    if total == 0:\n +        try:\n +            total = float(value)\n +        except ValueError:\n +            total = 0.0\n +    return total\n```"
+}

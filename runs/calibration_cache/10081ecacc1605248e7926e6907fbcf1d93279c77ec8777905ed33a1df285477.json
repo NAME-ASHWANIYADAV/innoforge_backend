@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3.5-lightning:free",
+ "temperature": 0.7,
+ "sample_idx": 2,
+ "text": "```diff\n--- a/repo.py\n+++ b/repo.py\n@@ -1 +1,5 @@\n-def quote_command(argv: cabc.Sequence[str]) -> str:\n-    raise NotImplementedError()\n+def quote_command(argv: cabc.Sequence[str]) -> str:\n+    import shlex\n+    return \" \".join(shlex.quote(arg) for arg in argv)\n```",
+ "prompt_tokens": 88,
+ "completion_tokens": 3452
+}

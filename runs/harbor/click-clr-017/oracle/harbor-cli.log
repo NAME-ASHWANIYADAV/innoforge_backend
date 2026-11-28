@@ -1,0 +1,27 @@
+  1/1 Mean: 1.000 ---------------------------------------- 0:02:58 0:00:00
+adhoc � oracle
++-----------------------------+
+| Trials | Exceptions |  Mean |
+|--------+------------+-------|
+|      1 |          0 | 1.000 |
++-----------------------------+
+
++----------------+
+| Reward | Count |
+|--------+-------|
+| 1.0    |     1 |
++----------------+
+
+Job Info
+Total runtime: 2m 58s
+Results written to 
+C:\Users\HP\OneDrive\Desktop\innodata\runs\harbor\click-clr-017\oracle\2026-11-
+28__13-24-42\result.json
+Inspect results by running `harbor view 
+C:\Users\HP\OneDrive\Desktop\innodata\runs\harbor\click-clr-017\oracle`
+Share results by running `harbor upload 
+C:\Users\HP\OneDrive\Desktop\innodata\runs\harbor\click-clr-017\oracle\2026-11-
+28__13-24-42`
+
+
+--- stderr ---

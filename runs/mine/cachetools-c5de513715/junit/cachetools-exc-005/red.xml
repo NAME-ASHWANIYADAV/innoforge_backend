@@ -1,0 +1,933 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="37" skipped="0" tests="42" time="6.297" timestamp="2026-11-26T13:42:10.936786+00:00" hostname="0911d003cf96"><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_pickle_maxsize" time="0.040"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__iter__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_pickle_maxsize&gt;
+
+    def test_pickle_maxsize(self):
+        import pickle
+        import sys
+    
+        # test empty cache, single element, large cache (recursion limit)
+        for n in [0, 1, sys.getrecursionlimit() * 2]:
+            source = self.Cache(maxsize=n)
+            source.update((i, i) for i in range(n))
+            cache = pickle.loads(pickle.dumps(source))
+            self.assertEqual(n, len(cache))
+&gt;           self.assertEqual(source, cache)
+
+tests/__init__.py:512: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+&lt;frozen _collections_abc&gt;:834: in __eq__
+    ???
+&lt;frozen _collections_abc&gt;:893: in __iter__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUTestCache({}, maxsize=0, currsize=0)
+
+    def __iter__(self):
+        # Iterate over a snapshot of keys, in insertion order.  Inserting or
+        # deleting items while iterating does not raise RuntimeError as for
+        # dict, since items may also expire meanwhile.
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__iter__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__iter__
+
+src/cachetools/__init__.py:753: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_ttu_tuple_key" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_ttu_tuple_key&gt;
+
+    def test_ttu_tuple_key(self):
+        cache = TLRUCache[tuple[int, ...], int, int](
+            maxsize=1, ttu=lambda k, v, t: t + 1, timer=Timer()
+        )
+    
+        cache[(1, 2, 3)] = 42
+&gt;       self.assertEqual(42, cache[(1, 2, 3)])
+                             ^^^^^^^^^^^^^^^^
+
+tests/test_tlru.py:272: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUCache({(1, 2, 3): 42}, maxsize=1, currsize=1), key = (1, 2, 3)
+cache_getitem = &lt;function Cache.__getitem__ at 0x7252311b5a80&gt;
+
+    def __getitem__(self, key, cache_getitem=Cache.__getitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__getitem__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__
+
+src/cachetools/__init__.py:719: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_deepcopy" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__iter__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_deepcopy&gt;
+
+    def test_deepcopy(self):
+        import copy
+    
+        source = self.Cache(maxsize=2)
+        source.update({1: 1, 2: 2})
+    
+        cache = copy.deepcopy(source)
+        self.assertIsNot(source, cache)
+&gt;       self.assertEqual(source, cache)
+
+tests/__init__.py:619: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+&lt;frozen _collections_abc&gt;:834: in __eq__
+    ???
+&lt;frozen _collections_abc&gt;:893: in __iter__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUTestCache({1: 1, 2: 2}, maxsize=2, currsize=2)
+
+    def __iter__(self):
+        # Iterate over a snapshot of keys, in insertion order.  Inserting or
+        # deleting items while iterating does not raise RuntimeError as for
+        # dict, since items may also expire meanwhile.
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__iter__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__iter__
+
+src/cachetools/__init__.py:753: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_ttu" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.ttu">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_ttu&gt;
+
+    def test_ttu(self):
+        cache = TLRUCache[int, int, int](
+            maxsize=6, ttu=lambda _, v, t: t + v + 1, timer=Timer()
+        )
+        self.assertEqual(0, cache.timer())
+&gt;       self.assertEqual(3, cache.ttu(0, 1, 1))
+                            ^^^^^^^^^
+
+tests/test_tlru.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUCache({}, maxsize=6, currsize=0)
+
+    @property
+    def ttu(self):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.ttu")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.ttu
+
+src/cachetools/__init__.py:769: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_clear_getsizeof" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.clear">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_clear_getsizeof&gt;
+
+    def test_clear_getsizeof(self):
+        cache = self.Cache(maxsize=10, getsizeof=lambda x: x)
+        cache[1] = 1
+        cache[2] = 2
+        cache[3] = 3
+    
+        self.assertEqual(3, len(cache))
+        self.assertEqual(6, cache.currsize)
+    
+&gt;       cache.clear()
+
+tests/__init__.py:450: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUTestCache({1: 1, 2: 2, 3: 3}, maxsize=10, currsize=6)
+
+    def clear(self):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.clear")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.clear
+
+src/cachetools/__init__.py:814: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_tlru_iter_modify" time="0.004"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__iter__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_tlru_iter_modify&gt;
+
+    def test_tlru_iter_modify(self):
+        cache = TLRUCache[int, int, int](
+            maxsize=6, ttu=lambda _, v, t: t + 2, timer=Timer()
+        )
+        cache.update({1: 1, 2: 2, 3: 3})
+    
+        # items inserted while iterating are not visited
+        keys = []
+&gt;       for key in cache:
+                   ^^^^^
+
+tests/test_tlru.py:480: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUCache({1: 1, 2: 2, 3: 3}, maxsize=6, currsize=3)
+
+    def __iter__(self):
+        # Iterate over a snapshot of keys, in insertion order.  Inserting or
+        # deleting items while iterating does not raise RuntimeError as for
+        # dict, since items may also expire meanwhile.
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__iter__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__iter__
+
+src/cachetools/__init__.py:753: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_ttu_atomic" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_ttu_atomic&gt;
+
+    def test_ttu_atomic(self):
+        cache = TLRUCache[int, int | None, int](
+            maxsize=1, ttu=lambda k, v, t: t + 2, timer=Timer(auto=True)
+        )
+        cache[1] = 1
+&gt;       self.assertEqual(1, cache[1])
+                            ^^^^^^^^
+
+tests/test_tlru.py:255: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUCache({1: 1}, maxsize=1, currsize=1), key = 1
+cache_getitem = &lt;function Cache.__getitem__ at 0x7252311b5a80&gt;
+
+    def __getitem__(self, key, cache_getitem=Cache.__getitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__getitem__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__
+
+src/cachetools/__init__.py:719: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_ttu_lru" time="0.004"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.ttu">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_ttu_lru&gt;
+
+    def test_ttu_lru(self):
+        def ttu(_k, _v, t):
+            return t + 1
+    
+        cache = TLRUCache[int, int, int](maxsize=2, ttu=ttu, timer=Timer())
+        self.assertEqual(0, cache.timer())
+&gt;       self.assertEqual(2, cache.ttu(0, 0, 1))
+                            ^^^^^^^^^
+
+tests/test_tlru.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUCache({}, maxsize=2, currsize=0)
+
+    @property
+    def ttu(self):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.ttu")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.ttu
+
+src/cachetools/__init__.py:769: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_ttu_expired" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_ttu_expired&gt;
+
+    def test_ttu_expired(self):
+        cache = TLRUCache[int, None, int](
+            maxsize=1, ttu=lambda k, _, t: t + k, timer=Timer()
+        )
+        cache[1] = None
+&gt;       self.assertEqual(cache[1], None)
+                         ^^^^^^^^
+
+tests/test_tlru.py:238: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUCache({1: None}, maxsize=1, currsize=1), key = 1
+cache_getitem = &lt;function Cache.__getitem__ at 0x7252311b5a80&gt;
+
+    def __getitem__(self, key, cache_getitem=Cache.__getitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__getitem__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__
+
+src/cachetools/__init__.py:719: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_ttu_expire" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__iter__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_ttu_expire&gt;
+
+    def test_ttu_expire(self):
+        def ttu(_k, _v, t):
+            return t + 3
+    
+        cache = TLRUCache[int, int, int](maxsize=3, ttu=ttu, timer=Timer())
+        with cache.timer as time:
+            self.assertEqual(time, cache.timer())
+    
+        cache[1] = 1
+        cache.timer.tick()
+        cache[2] = 2
+        cache.timer.tick()
+        cache[3] = 3
+        self.assertEqual(2, cache.timer())
+    
+&gt;       self.assertEqual({1, 2, 3}, set(cache))
+                                    ^^^^^^^^^^
+
+tests/test_tlru.py:182: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUCache({1: 1, 2: 2, 3: 3}, maxsize=3, currsize=3)
+
+    def __iter__(self):
+        # Iterate over a snapshot of keys, in insertion order.  Inserting or
+        # deleting items while iterating does not raise RuntimeError as for
+        # dict, since items may also expire meanwhile.
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__iter__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__iter__
+
+src/cachetools/__init__.py:753: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_tlru_datetime" time="0.001" /><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_missing" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_missing&gt;
+
+    def test_missing(self):
+        class DefaultCache(self.Cache):
+            def __missing__(self, key):
+                self[key] = key
+                return key
+    
+        cache = DefaultCache(maxsize=2)
+    
+        self.assertEqual(0, cache.currsize)
+        self.assertEqual(2, cache.maxsize)
+        self.assertEqual(0, len(cache))
+&gt;       self.assertEqual(1, cache[1])
+                            ^^^^^^^^
+
+tests/__init__.py:216: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = DefaultCache({}, maxsize=2, currsize=0), key = 1
+cache_getitem = &lt;function Cache.__getitem__ at 0x7252311b5a80&gt;
+
+    def __getitem__(self, key, cache_getitem=Cache.__getitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__getitem__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__
+
+src/cachetools/__init__.py:719: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_tlru_default_timer_stubs" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_tlru_default_timer_stubs&gt;
+
+    def test_tlru_default_timer_stubs(self):
+        # type stubs must infer key and value types with the default timer
+        def ttu(_key: str, value: int, now: float) -&gt; float:
+            return now + value
+    
+        cache: TLRUCache[str, int] = TLRUCache(maxsize=2, ttu=ttu)
+    
+        cache["a"] = 3600
+&gt;       self.assertEqual(3600, cache["a"])
+                               ^^^^^^^^^^
+
+tests/test_tlru.py:412: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUCache({'a': 3600}, maxsize=2, currsize=1), key = 'a'
+cache_getitem = &lt;function Cache.__getitem__ at 0x7252311b5a80&gt;
+
+    def __getitem__(self, key, cache_getitem=Cache.__getitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__getitem__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__
+
+src/cachetools/__init__.py:719: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_tlru_clear" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.clear">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_tlru_clear&gt;
+
+    def test_tlru_clear(self):
+        def ttu(_k, _v, t):
+            return t + 2
+    
+        cache = TLRUCache[int, int, int](maxsize=2, ttu=ttu, timer=Timer())
+    
+        cache[1] = 1
+        cache[2] = 2
+&gt;       cache.clear()
+
+tests/test_tlru.py:381: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUCache({1: 1, 2: 2}, maxsize=2, currsize=2)
+
+    def clear(self):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.clear")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.clear
+
+src/cachetools/__init__.py:814: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_getsizeof_subclass" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_getsizeof_subclass&gt;
+
+    def test_getsizeof_subclass(self):
+        class Cache(self.Cache):
+            @staticmethod
+            def getsizeof(value):
+                return value
+    
+&gt;       self._test_getsizeof(Cache(maxsize=3))
+
+tests/__init__.py:407: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/__init__.py:307: in _test_getsizeof
+    self.assertEqual(1, cache[1])
+                        ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Cache({1: 1, 2: 2}, maxsize=3, currsize=3), key = 1
+cache_getitem = &lt;function Cache.__getitem__ at 0x7252311b5a80&gt;
+
+    def __getitem__(self, key, cache_getitem=Cache.__getitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__getitem__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__
+
+src/cachetools/__init__.py:719: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_getsizeof_param" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_getsizeof_param&gt;
+
+    def test_getsizeof_param(self):
+&gt;       self._test_getsizeof(self.Cache(maxsize=3, getsizeof=lambda x: x))
+
+tests/__init__.py:342: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/__init__.py:307: in _test_getsizeof
+    self.assertEqual(1, cache[1])
+                        ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUTestCache({1: 1, 2: 2}, maxsize=3, currsize=3), key = 1
+cache_getitem = &lt;function Cache.__getitem__ at 0x7252311b5a80&gt;
+
+    def __getitem__(self, key, cache_getitem=Cache.__getitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__getitem__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__
+
+src/cachetools/__init__.py:719: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_delete" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_delete&gt;
+
+    def test_delete(self):
+        cache = self.Cache(maxsize=2)
+    
+        cache.update({1: 1, 2: 2})
+        self.assertEqual(2, len(cache))
+&gt;       self.assertEqual(1, cache[1])
+                            ^^^^^^^^
+
+tests/__init__.py:142: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUTestCache({1: 1, 2: 2}, maxsize=2, currsize=2), key = 1
+cache_getitem = &lt;function Cache.__getitem__ at 0x7252311b5a80&gt;
+
+    def __getitem__(self, key, cache_getitem=Cache.__getitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__getitem__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__
+
+src/cachetools/__init__.py:719: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_clear_empty" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.clear">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_clear_empty&gt;
+
+    def test_clear_empty(self):
+        cache = self.Cache(maxsize=2)
+&gt;       cache.clear()  # should not raise
+        ^^^^^^^^^^^^^
+
+tests/__init__.py:437: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUTestCache({}, maxsize=2, currsize=0)
+
+    def clear(self):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.clear")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.clear
+
+src/cachetools/__init__.py:814: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_maxsize_infinite" time="0.001" /><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_insert" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_insert&gt;
+
+    def test_insert(self):
+        cache = self.Cache(maxsize=2)
+    
+        cache.update({1: 1, 2: 2})
+        self.assertEqual(2, len(cache))
+&gt;       self.assertEqual(1, cache[1])
+                            ^^^^^^^^
+
+tests/__init__.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUTestCache({1: 1, 2: 2}, maxsize=2, currsize=2), key = 1
+cache_getitem = &lt;function Cache.__getitem__ at 0x7252311b5a80&gt;
+
+    def __getitem__(self, key, cache_getitem=Cache.__getitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__getitem__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__
+
+src/cachetools/__init__.py:719: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_iter_update" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__iter__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_iter_update&gt;
+
+    def test_iter_update(self):
+        cache = self.Cache(maxsize=3)
+        cache.update({1: 1, 2: 2, 3: 3})
+    
+        # updating items while iterating visits each key once, in order
+        keys = []
+&gt;       for key in cache:
+                   ^^^^^
+
+tests/__init__.py:466: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUTestCache({1: 1, 2: 2, 3: 3}, maxsize=3, currsize=3)
+
+    def __iter__(self):
+        # Iterate over a snapshot of keys, in insertion order.  Inserting or
+        # deleting items while iterating does not raise RuntimeError as for
+        # dict, since items may also expire meanwhile.
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__iter__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__iter__
+
+src/cachetools/__init__.py:753: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_getsizeof_replace_grow" time="0.002"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_getsizeof_replace_grow&gt;
+
+    def test_getsizeof_replace_grow(self):
+        cache = self.Cache(maxsize=10, getsizeof=lambda x: x)
+    
+        cache[3] = 3
+        cache[4] = 4
+        self.assertEqual(2, len(cache))
+        self.assertEqual(7, cache.currsize)
+    
+        # growing an existing entry must only reserve the additional size
+        cache[4] = 7
+        self.assertEqual(2, len(cache))
+        self.assertEqual(10, cache.currsize)
+&gt;       self.assertEqual(3, cache[3])
+                            ^^^^^^^^
+
+tests/__init__.py:356: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUTestCache({3: 3, 4: 7}, maxsize=10, currsize=10), key = 3
+cache_getitem = &lt;function Cache.__getitem__ at 0x7252311b5a80&gt;
+
+    def __getitem__(self, key, cache_getitem=Cache.__getitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__getitem__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__
+
+src/cachetools/__init__.py:719: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_copy_attributes" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_copy_attributes&gt;
+
+    def test_copy_attributes(self):
+        import copy
+        import threading
+    
+        class Cache(self.Cache):
+            def __init__(self, maxsize, **kwargs):
+                super().__init__(maxsize, **kwargs)
+                self.lock = threading.Lock()  # cannot be deep-copied
+                self.stats = {"hits": 0}
+    
+        source = Cache(maxsize=2)
+        source.update({1: [1], 2: [2]})
+    
+        cache = copy.copy(source)
+        self.assertIs(type(source), type(cache))
+        # a shallow copy shares attributes and values with its source
+        self.assertIs(source.lock, cache.lock)
+        self.assertIs(source.stats, cache.stats)
+&gt;       self.assertIs(source[1], cache[1])
+                      ^^^^^^^^^
+
+tests/__init__.py:574: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Cache({1: [1], 2: [2]}, maxsize=2, currsize=2), key = 1
+cache_getitem = &lt;function Cache.__getitem__ at 0x7252311b5a80&gt;
+
+    def __getitem__(self, key, cache_getitem=Cache.__getitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__getitem__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__
+
+src/cachetools/__init__.py:719: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_maxsize_zero" time="0.001" /><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_deepcopy_maxsize" time="0.002"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__iter__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_deepcopy_maxsize&gt;
+
+    def test_deepcopy_maxsize(self):
+        import copy
+        import sys
+    
+        # test empty cache, single element, large cache (recursion limit)
+        for n in [0, 1, sys.getrecursionlimit() * 2]:
+            source = self.Cache(maxsize=n)
+            source.update((i, i) for i in range(n))
+            cache = copy.deepcopy(source)
+            self.assertEqual(n, len(cache))
+&gt;           self.assertEqual(source, cache)
+
+tests/__init__.py:651: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+&lt;frozen _collections_abc&gt;:834: in __eq__
+    ???
+&lt;frozen _collections_abc&gt;:893: in __iter__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUTestCache({}, maxsize=0, currsize=0)
+
+    def __iter__(self):
+        # Iterate over a snapshot of keys, in insertion order.  Inserting or
+        # deleting items while iterating does not raise RuntimeError as for
+        # dict, since items may also expire meanwhile.
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__iter__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__iter__
+
+src/cachetools/__init__.py:753: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_overwrite_existing_with_expired" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_overwrite_existing_with_expired&gt;
+
+    def test_overwrite_existing_with_expired(self):
+        # Overwriting an existing key with an already-expired value must not
+        # silently retain the previous value: the assignment cannot store the
+        # new (dead-on-arrival) value, so the key has to be evicted instead.
+        def ttu(_k, value, t):
+            return t + value
+    
+        cache = TLRUCache[int, int, int](maxsize=2, ttu=ttu, timer=Timer())
+        cache[1] = 5
+&gt;       self.assertEqual(cache[1], 5)
+                         ^^^^^^^^
+
+tests/test_tlru.py:156: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUCache({1: 5}, maxsize=2, currsize=1), key = 1
+cache_getitem = &lt;function Cache.__getitem__ at 0x7252311b5a80&gt;
+
+    def __getitem__(self, key, cache_getitem=Cache.__getitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__getitem__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__
+
+src/cachetools/__init__.py:719: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_copy_maxsize" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__iter__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_copy_maxsize&gt;
+
+    def test_copy_maxsize(self):
+        import copy
+        import sys
+    
+        # test empty cache, single element, large cache (recursion limit)
+        for n in [0, 1, sys.getrecursionlimit() * 2]:
+            source = self.Cache(maxsize=n)
+            source.update((i, i) for i in range(n))
+            cache = copy.copy(source)
+            self.assertEqual(n, len(cache))
+&gt;           self.assertEqual(source, cache)
+
+tests/__init__.py:554: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+&lt;frozen _collections_abc&gt;:834: in __eq__
+    ???
+&lt;frozen _collections_abc&gt;:893: in __iter__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUTestCache({}, maxsize=0, currsize=0)
+
+    def __iter__(self):
+        # Iterate over a snapshot of keys, in insertion order.  Inserting or
+        # deleting items while iterating does not raise RuntimeError as for
+        # dict, since items may also expire meanwhile.
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__iter__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__iter__
+
+src/cachetools/__init__.py:753: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_getsizeof_negative" time="0.001" /><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_getsizeof_replace_same_size" time="0.002"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_getsizeof_replace_same_size&gt;
+
+    def test_getsizeof_replace_same_size(self):
+        cache = self.Cache(maxsize=10, getsizeof=lambda x: x)
+    
+        cache[3] = 3
+        cache[4] = 4
+        self.assertEqual(7, cache.currsize)
+    
+        cache[4] = 4
+        self.assertEqual(2, len(cache))
+        self.assertEqual(7, cache.currsize)
+&gt;       self.assertEqual(3, cache[3])
+                            ^^^^^^^^
+
+tests/__init__.py:376: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUTestCache({3: 3, 4: 4}, maxsize=10, currsize=7), key = 3
+cache_getitem = &lt;function Cache.__getitem__ at 0x7252311b5a80&gt;
+
+    def __getitem__(self, key, cache_getitem=Cache.__getitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__getitem__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__
+
+src/cachetools/__init__.py:719: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_ttu_heap_cleanup" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_ttu_heap_cleanup&gt;
+
+    def test_ttu_heap_cleanup(self):
+        def ttu(_k, _v, t):
+            return t + 1
+    
+        cache = TLRUCache[int, int, int](maxsize=4, ttu=ttu, timer=Timer())
+        self.assertEqual(0, cache.timer())
+    
+        cache[1] = 1
+        cache[2] = 2
+    
+        # replace items to accumulate removed entries in the internal heap
+        for i in range(5):
+            cache[1] = 10 + i
+            cache[2] = 20 + i
+    
+        # this should compact the internal heap
+        expired = cache.expire()
+        self.assertEqual([], expired)
+    
+        # verify cache is functional after cleanup
+        self.assertEqual(2, len(cache))
+&gt;       self.assertEqual(14, cache[1])
+                             ^^^^^^^^
+
+tests/test_tlru.py:345: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUCache({1: 14, 2: 24}, maxsize=4, currsize=2), key = 1
+cache_getitem = &lt;function Cache.__getitem__ at 0x7252311b5a80&gt;
+
+    def __getitem__(self, key, cache_getitem=Cache.__getitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__getitem__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__
+
+src/cachetools/__init__.py:719: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_ttu_iter_expired" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__iter__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_ttu_iter_expired&gt;
+
+    def test_ttu_iter_expired(self):
+        cache = TLRUCache[int, int, int](
+            maxsize=2, ttu=lambda _k, _v, t: t + 2, timer=Timer()
+        )
+        cache[1] = 1
+        cache.timer.tick()
+        cache[2] = 2
+        cache.timer.tick()
+        # a bare for loop skips expired items without removing them
+&gt;       self.assertEqual([2], [key for key in cache])
+                                              ^^^^^
+
+tests/test_tlru.py:229: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUCache({2: 2}, maxsize=2, currsize=1)
+
+    def __iter__(self):
+        # Iterate over a snapshot of keys, in insertion order.  Inserting or
+        # deleting items while iterating does not raise RuntimeError as for
+        # dict, since items may also expire meanwhile.
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__iter__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__iter__
+
+src/cachetools/__init__.py:753: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_missing_getsizeof" time="0.002"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_missing_getsizeof&gt;
+
+    def test_missing_getsizeof(self):
+        class DefaultCache(self.Cache):
+            def __missing__(self, key):
+                try:
+                    self[key] = key
+                except ValueError:
+                    pass  # not stored
+                return key
+    
+        cache = DefaultCache(maxsize=2, getsizeof=lambda x: x)
+    
+        self.assertEqual(0, cache.currsize)
+        self.assertEqual(2, cache.maxsize)
+    
+&gt;       self.assertEqual(1, cache[1])
+                            ^^^^^^^^
+
+tests/__init__.py:278: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = DefaultCache({}, maxsize=2, currsize=0), key = 1
+cache_getitem = &lt;function Cache.__getitem__ at 0x7252311b5a80&gt;
+
+    def __getitem__(self, key, cache_getitem=Cache.__getitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__getitem__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__
+
+src/cachetools/__init__.py:719: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_update" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_update&gt;
+
+    def test_update(self):
+        cache = self.Cache(maxsize=2)
+    
+        cache.update({1: 1, 2: 2})
+        self.assertEqual(2, len(cache))
+&gt;       self.assertEqual(1, cache[1])
+                            ^^^^^^^^
+
+tests/__init__.py:124: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUTestCache({1: 1, 2: 2}, maxsize=2, currsize=2), key = 1
+cache_getitem = &lt;function Cache.__getitem__ at 0x7252311b5a80&gt;
+
+    def __getitem__(self, key, cache_getitem=Cache.__getitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__getitem__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__
+
+src/cachetools/__init__.py:719: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_clear" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.clear">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_clear&gt;
+
+    def test_clear(self):
+        cache = self.Cache(maxsize=2)
+        cache.update({1: 1, 2: 2})
+    
+        self.assertEqual(2, len(cache))
+        self.assertEqual(2, cache.currsize)
+    
+&gt;       cache.clear()
+
+tests/__init__.py:416: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUTestCache({1: 1, 2: 2}, maxsize=2, currsize=2)
+
+    def clear(self):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.clear")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.clear
+
+src/cachetools/__init__.py:814: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_tlru_copy" time="0.002"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__iter__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_tlru_copy&gt;
+
+    def test_tlru_copy(self):
+        import copy
+    
+        source = TLRUCache[int, int, int](
+            maxsize=3, ttu=lambda _key, value, time: time + value, timer=Timer()
+        )
+        source[1] = 3
+        source[2] = 1
+        source[3] = 2
+        source[1] = 2  # leaves a removed item behind, least recently used is 2
+    
+        cache = copy.copy(source)
+&gt;       self.assertEqual(list(source), list(cache))
+                         ^^^^^^^^^^^^
+
+tests/test_tlru.py:436: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUCache({1: 2, 2: 1, 3: 2}, maxsize=3, currsize=3)
+
+    def __iter__(self):
+        # Iterate over a snapshot of keys, in insertion order.  Inserting or
+        # deleting items while iterating does not raise RuntimeError as for
+        # dict, since items may also expire meanwhile.
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__iter__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__iter__
+
+src/cachetools/__init__.py:753: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_popitem" time="0.001" /><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_ttu_reverse_insert" time="0.003"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__delitem">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_ttu_reverse_insert&gt;
+
+    def test_ttu_reverse_insert(self):
+        def ttu(_k, v, t):
+            return t + v
+    
+        cache = TLRUCache[int, int, int](maxsize=4, ttu=ttu, timer=Timer())
+        self.assertEqual(0, cache.timer())
+    
+        cache[3] = 3
+        cache[2] = 2
+        cache[1] = 1
+&gt;       cache[0] = 0
+        ^^^^^^^^
+
+tests/test_tlru.py:288: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cachetools/__init__.py:728: in __setitem__
+    return self.__delitem(key)
+           ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUCache({3: 3, 2: 2, 1: 1}, maxsize=4, currsize=3), key = 0
+cache_delitem = &lt;function Cache.__delitem__ at 0x7252311b5bc0&gt;
+
+    def __delitem(self, key, cache_delitem=Cache.__delitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__delitem")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__delitem
+
+src/cachetools/__init__.py:817: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_pop" time="0.011"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__contains__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_pop&gt;
+
+    def test_pop(self):
+        cache = self.Cache(maxsize=2)
+    
+        cache.update({1: 1, 2: 2})
+&gt;       self.assertEqual(2, cache.pop(2))
+                            ^^^^^^^^^^^^
+
+tests/__init__.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cachetools/__init__.py:517: in pop
+    return Cache.pop(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cachetools/__init__.py:142: in pop
+    if key in self:
+       ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUTestCache({1: 1, 2: 2}, maxsize=2, currsize=2), key = 2
+
+    def __contains__(self, key):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__contains__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__contains__
+
+src/cachetools/__init__.py:716: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_getsizeof_replace_shrink" time="0.002"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_getsizeof_replace_shrink&gt;
+
+    def test_getsizeof_replace_shrink(self):
+        cache = self.Cache(maxsize=10, getsizeof=lambda x: x)
+    
+        cache[3] = 3
+        cache[4] = 4
+        self.assertEqual(7, cache.currsize)
+    
+        cache[4] = 1
+        self.assertEqual(2, len(cache))
+        self.assertEqual(4, cache.currsize)
+&gt;       self.assertEqual(3, cache[3])
+                            ^^^^^^^^
+
+tests/__init__.py:389: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUTestCache({3: 3, 4: 1}, maxsize=10, currsize=4), key = 3
+cache_getitem = &lt;function Cache.__getitem__ at 0x7252311b5a80&gt;
+
+    def __getitem__(self, key, cache_getitem=Cache.__getitem__):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__getitem__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__getitem__
+
+src/cachetools/__init__.py:719: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_tlru_deepcopy_timer" time="0.008"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__iter__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_tlru_deepcopy_timer&gt;
+
+    def test_tlru_deepcopy_timer(self):
+        import copy
+    
+        class DeepCopyTimer(Timer):
+            def __deepcopy__(self, memo):
+                return copy.copy(self)
+    
+        source = TLRUCache[int, int, int](
+            maxsize=2, ttu=lambda _, v, t: t + v, timer=DeepCopyTimer()
+        )
+        source[1] = 1
+    
+        # a timer may define __deepcopy__ itself
+        cache = copy.deepcopy(source)
+&gt;       self.assertEqual([1], list(cache))
+                              ^^^^^^^^^^^
+
+tests/test_tlru.py:465: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUCache({1: 1}, maxsize=2, currsize=1)
+
+    def __iter__(self):
+        # Iterate over a snapshot of keys, in insertion order.  Inserting or
+        # deleting items while iterating does not raise RuntimeError as for
+        # dict, since items may also expire meanwhile.
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__iter__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__iter__
+
+src/cachetools/__init__.py:753: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_copy" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__iter__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_copy&gt;
+
+    def test_copy(self):
+        import copy
+    
+        source = self.Cache(maxsize=2)
+        source.update({1: 1, 2: 2})
+    
+        cache = copy.copy(source)
+        self.assertIsNot(source, cache)
+&gt;       self.assertEqual(source, cache)
+
+tests/__init__.py:522: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+&lt;frozen _collections_abc&gt;:834: in __eq__
+    ???
+&lt;frozen _collections_abc&gt;:893: in __iter__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUTestCache({1: 1, 2: 2}, maxsize=2, currsize=2)
+
+    def __iter__(self):
+        # Iterate over a snapshot of keys, in insertion order.  Inserting or
+        # deleting items while iterating does not raise RuntimeError as for
+        # dict, since items may also expire meanwhile.
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__iter__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__iter__
+
+src/cachetools/__init__.py:753: NotImplementedError</failure></testcase><testcase classname="tests.test_tlru.TLRUCacheTest" name="test_pickle" time="0.002"><failure message="NotImplementedError: excised by GAUNTLET: TLRUCache.__iter__">self = &lt;tests.test_tlru.TLRUCacheTest testMethod=test_pickle&gt;
+
+    def test_pickle(self):
+        import pickle
+    
+        source = self.Cache(maxsize=2)
+        source.update({1: 1, 2: 2})
+    
+        cache = pickle.loads(pickle.dumps(source))
+        self.assertIsNot(source, cache)
+&gt;       self.assertEqual(source, cache)
+
+tests/__init__.py:480: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+&lt;frozen _collections_abc&gt;:834: in __eq__
+    ???
+&lt;frozen _collections_abc&gt;:893: in __iter__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TLRUTestCache({1: 1, 2: 2}, maxsize=2, currsize=2)
+
+    def __iter__(self):
+        # Iterate over a snapshot of keys, in insertion order.  Inserting or
+        # deleting items while iterating does not raise RuntimeError as for
+        # dict, since items may also expire meanwhile.
+&gt;       raise NotImplementedError("excised by GAUNTLET: TLRUCache.__iter__")
+E       NotImplementedError: excised by GAUNTLET: TLRUCache.__iter__
+
+src/cachetools/__init__.py:753: NotImplementedError</failure></testcase></testsuite></testsuites>

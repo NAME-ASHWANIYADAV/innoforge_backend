@@ -1,0 +1,60 @@
+from __future__ import annotations
+from difflib import SequenceMatcher
+
+
+def diff_argv(old_argv: list[str], new_argv: list[str], *, context: int = 3) -> str:
+    if old_argv == new_argv:
+        return ""
+
+    matcher = SequenceMatcher(None, old_argv, new_argv)
+    opcodes = matcher.get_opcodes()
+
+    hunks: list[tuple[int, int, int, int]] = []
+    for tag, i1, i2, j1, j2 in opcodes:
+        if tag != "equal":
+            old_start = max(0, i1 - context)
+            old_end = min(len(old_argv), i2 + context)
+            new_start = max(0, j1 - context)
+            new_end = min(len(new_argv), j2 + context)
+            hunks.append((old_start, old_end, new_start, new_end))
+
+    if not hunks:
+        return ""
+
+    hunks.sort()
+    merged: list[tuple[int, int, int, int]] = [hunks[0]]
+    for h in hunks[1:]:
+        last = merged[-1]
+        if h[0] <= last[1] or h[2] <= last[3]:
+            merged[-1] = (
+                min(last[0], h[0]),
+                max(last[1], h[1]),
+                min(last[2], h[2]),
+                max(last[3], h[3]),
+            )
+        else:
+            merged.append(h)
+
+    output_lines: list[str] = []
+    for old_start, old_end, new_start, new_end in merged:
+        old_slice = old_argv[old_start:old_end]
+        new_slice = new_argv[new_start:new_end]
+
+        sub_matcher = SequenceMatcher(None, old_slice, new_slice)
+        for tag, si1, si2, sj1, sj2 in sub_matcher.get_opcodes():
+            if tag == "equal":
+                for k in range(si1, si2):
+                    output_lines.append("  " + old_slice[k])
+            elif tag == "delete":
+                for k in range(si1, si2):
+                    output_lines.append("- " + old_slice[k])
+            elif tag == "insert":
+                for k in range(sj1, sj2):
+                    output_lines.append("+ " + new_slice[k])
+            elif tag == "replace":
+                for k in range(si1, si2):
+                    output_lines.append("- " + old_slice[k])
+                for k in range(sj1, sj2):
+                    output_lines.append("+ " + new_slice[k])
+
+    return "\n".join(output_lines)

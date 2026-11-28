@@ -1,0 +1,64 @@
+{
+ "block": {
+  "mutants": 5,
+  "nonequiv": 5,
+  "denominator_method": "executable",
+  "killed": 3,
+  "rate": 0.6,
+  "rescues": 0
+ },
+ "survivors": [
+  "m000-const_int:ttl_cache",
+  "m001-const_int:ttl_cache"
+ ],
+ "per_mutant": [
+  {
+   "id": "m000-const_int",
+   "fn": "ttl_cache",
+   "op": "const_int",
+   "compiled": true,
+   "killed": false,
+   "killers": []
+  },
+  {
+   "id": "m001-const_int",
+   "fn": "ttl_cache",
+   "op": "const_int",
+   "compiled": true,
+   "killed": false,
+   "killers": []
+  },
+  {
+   "id": "m002-const_bool",
+   "fn": "ttl_cache",
+   "op": "const_bool",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_func.py::TTLDecoratorTest::test_decorator",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_clear",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_nocache"
+   ]
+  },
+  {
+   "id": "m003-const_int",
+   "fn": "ttl_cache",
+   "op": "const_int",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_user_function"
+   ]
+  },
+  {
+   "id": "m004-const_int",
+   "fn": "ttl_cache",
+   "op": "const_int",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_user_function"
+   ]
+  }
+ ]
+}

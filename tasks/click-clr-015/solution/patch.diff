@@ -1,0 +1,19 @@
+--- /dev/null
++++ b/src/click/validation.py
+@@ -0,0 +1,16 @@
++from __future__ import annotations
++import collections.abc as cabc
++
++
++def validate_choice(value: str, choices: cabc.Sequence[str], *, case_sensitive: bool = True) -> str:
++    if case_sensitive:
++        if value in choices:
++            return value
++    else:
++        value_lower = value.lower()
++        for choice in choices:
++            if choice.lower() == value_lower:
++                return choice
++
++    choices_str = ", ".join(f"'{c}'" for c in choices)
++    raise ValueError(f"Invalid value '{value}'. Allowed choices: {choices_str}.")

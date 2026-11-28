@@ -1,0 +1,4 @@
+[
+ "/tests/tests/test_lru.py::LRUCacheTest::test_lru",
+ "/tests/tests/test_ttl.py::TTLCacheTest::test_ttl"
+]

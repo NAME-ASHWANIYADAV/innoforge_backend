@@ -1,0 +1,15 @@
+{
+ "visible": [
+  "tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_empty_text_returns_empty_string",
+  "tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_no_match_returns_original_text",
+  "tests/test_cleanroom_hidden_a16914.py::TestRedactConfigurableMask::test_function_is_pure_no_side_effects",
+  "tests/test_cleanroom_hidden_a16914.py::TestRedactOrderAndCaseSensitivity::test_case_sensitive_matching",
+  "tests/test_cleanroom_hidden_a16914.py::TestRedactOrderAndCaseSensitivity::test_earlier_pattern_takes_precedence_over_later"
+ ],
+ "hidden": [
+  "tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_multiple_patterns_each_replaced",
+  "tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_single_pattern_replaces_all_occurrences",
+  "tests/test_cleanroom_hidden_a16914.py::TestRedactConfigurableMask::test_custom_mask_token_used",
+  "tests/test_cleanroom_hidden_a16914.py::TestRedactConfigurableMask::test_default_mask_is_three_asterisks"
+ ]
+}

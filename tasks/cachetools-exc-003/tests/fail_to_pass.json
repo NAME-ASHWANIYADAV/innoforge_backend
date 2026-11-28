@@ -1,0 +1,14 @@
+[
+ "/tests/tests/test_func.py::TTLDecoratorTest::test_decorator",
+ "/tests/tests/test_func.py::TTLDecoratorTest::test_decorator_clear",
+ "/tests/tests/test_func.py::TTLDecoratorTest::test_decorator_method",
+ "/tests/tests/test_func.py::TTLDecoratorTest::test_decorator_needs_rlock",
+ "/tests/tests/test_func.py::TTLDecoratorTest::test_decorator_nocache",
+ "/tests/tests/test_func.py::TTLDecoratorTest::test_decorator_typed",
+ "/tests/tests/test_func.py::TTLDecoratorTest::test_decorator_unbound",
+ "/tests/tests/test_func.py::TTLDecoratorTest::test_decorator_user_function",
+ "/tests/tests/test_func.py::TTLDecoratorTest::test_stacked_decorators",
+ "/tests/tests/test_func.py::TTLDecoratorTest::test_ttl_datetime",
+ "/tests/tests/test_func.py::TTLDecoratorTest::test_ttl_expire",
+ "/tests/tests/test_func.py::TTLDecoratorTest::test_ttl_expire_unbound"
+]

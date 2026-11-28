@@ -1,0 +1,39 @@
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/tests/test_func.py ___________________
+ImportError while importing test module '/tests/tests/test_func.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/tests/test_func.py:5: in <module>
+    import cachetools.func
+E   ModuleNotFoundError: No module named 'cachetools'
+=========================== short test summary info ============================
+ERROR ../tests/tests/test_func.py
+1 error in 0.10s
+ERROR: found no collectors for /tests/tests/test_func.py::TTLDecoratorTest::test_decorator
+
+ERROR: found no collectors for /tests/tests/test_func.py::TTLDecoratorTest::test_decorator_clear
+
+ERROR: found no collectors for /tests/tests/test_func.py::TTLDecoratorTest::test_decorator_method
+
+ERROR: found no collectors for /tests/tests/test_func.py::TTLDecoratorTest::test_decorator_needs_rlock
+
+ERROR: found no collectors for /tests/tests/test_func.py::TTLDecoratorTest::test_decorator_nocache
+
+ERROR: found no collectors for /tests/tests/test_func.py::TTLDecoratorTest::test_decorator_typed
+
+ERROR: found no collectors for /tests/tests/test_func.py::TTLDecoratorTest::test_decorator_unbound
+
+ERROR: found no collectors for /tests/tests/test_func.py::TTLDecoratorTest::test_decorator_user_function
+
+ERROR: found no collectors for /tests/tests/test_func.py::TTLDecoratorTest::test_stacked_decorators
+
+ERROR: found no collectors for /tests/tests/test_func.py::TTLDecoratorTest::test_ttl_datetime
+
+ERROR: found no collectors for /tests/tests/test_func.py::TTLDecoratorTest::test_ttl_expire
+
+ERROR: found no collectors for /tests/tests/test_func.py::TTLDecoratorTest::test_ttl_expire_unbound
+

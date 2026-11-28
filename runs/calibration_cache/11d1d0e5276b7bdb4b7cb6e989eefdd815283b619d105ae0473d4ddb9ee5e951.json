@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 21,
+ "text": "## Feature\nAdd a `format_columns` utility for aligning key-value pairs into readable terminal columns with automatic width detection.\n\n## Requirements\nR1. Accept a list of (key, value) string pairs and return a single formatted string with aligned columns.\nR2. Automatically detect terminal width via `click.get_terminal_size()` and wrap/truncate long values.\nR3. Support configurable column spacing and optional maximum width override for testing or non-TTY output.\nR4. Handle empty input, single-column data, and keys/values containing newlines gracefully.\n\n## Interface\ntarget_file: src/click/_columns.py\ndef format_columns(items: list[tuple[str, str]], *, spacing: int = 2, max_width: int | None = None) -> str:\n\n## Out of scope\nTable rendering with borders, multi-row cells, or markdown/HTML output formats.",
+ "prompt_tokens": 2937,
+ "completion_tokens": 1587
+}

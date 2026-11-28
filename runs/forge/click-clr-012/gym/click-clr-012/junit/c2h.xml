@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="6.356" timestamp="2026-11-28T07:00:10.703130+00:00" hostname="USER"><testcase classname="" name="tests.test_cleanroom_hidden_d9f21e" time="0.000"><error message="collection failure">ImportError while importing test module 'C:\Users\HP\AppData\Local\Temp\gauntlet-scratch\gym-click-clr-012-c2h\tests\test_cleanroom_hidden_d9f21e.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+..\..\..\..\Roaming\uv\python\cpython-3.12.9-windows-x86_64-none\Lib\importlib\__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_cleanroom_hidden_d9f21e.py:4: in &lt;module&gt;
+    from src.click.duration import parse_duration
+E   ModuleNotFoundError: No module named 'src.click.duration'</error></testcase></testsuite></testsuites>

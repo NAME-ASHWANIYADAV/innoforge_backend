@@ -1,0 +1,29 @@
+{
+ "R1": [
+  "tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_empty_text_returns_empty_string"
+ ],
+ "R2": [
+  "tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_single_pattern_replaces_all_occurrences"
+ ],
+ "R3": [
+  "tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_multiple_patterns_each_replaced"
+ ],
+ "R4": [
+  "tests/test_cleanroom_hidden_a16914.py::TestRedactBasicFunctionality::test_no_match_returns_original_text"
+ ],
+ "R5": [
+  "tests/test_cleanroom_hidden_a16914.py::TestRedactConfigurableMask::test_default_mask_is_three_asterisks"
+ ],
+ "R6": [
+  "tests/test_cleanroom_hidden_a16914.py::TestRedactConfigurableMask::test_custom_mask_token_used"
+ ],
+ "R7": [
+  "tests/test_cleanroom_hidden_a16914.py::TestRedactConfigurableMask::test_function_is_pure_no_side_effects"
+ ],
+ "R8": [
+  "tests/test_cleanroom_hidden_a16914.py::TestRedactOrderAndCaseSensitivity::test_case_sensitive_matching"
+ ],
+ "R9": [
+  "tests/test_cleanroom_hidden_a16914.py::TestRedactOrderAndCaseSensitivity::test_earlier_pattern_takes_precedence_over_later"
+ ]
+}

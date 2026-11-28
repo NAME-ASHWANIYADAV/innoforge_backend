@@ -1,0 +1,26 @@
+{
+ "R1": [
+  "tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_default_sensitive_keys_redacted_without_configuration"
+ ],
+ "R2": [
+  "tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_case_insensitive_matching_by_default"
+ ],
+ "R3": [
+  "tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_case_sensitive_matching_when_enabled"
+ ],
+ "R4": [
+  "tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_custom_mask_string_used_for_redaction"
+ ],
+ "R5": [
+  "tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_custom_sensitive_keys_override_defaults"
+ ],
+ "R6": [
+  "tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_recursive_traversal_redacts_nested_sensitive_keys"
+ ],
+ "R7": [
+  "tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_original_structure_preserved_and_input_immutable"
+ ],
+ "R8": [
+  "tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_sequence_types_preserved_in_nested_structures"
+ ]
+}

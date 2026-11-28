@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 25,
+ "text": "from __future__ import annotations\nimport collections.abc as cabc\nimport click.exceptions\n\n\nclass AmbiguousPrefixError(click.exceptions.ClickException):\n    pass\n\n\nclass NoMatchPrefixError(click.exceptions.ClickException):\n    pass\n\n\ndef resolve_command_prefix(prefix: str, commands: cabc.Sequence[str]) -> str:\n    matches = [cmd for cmd in commands if cmd.startswith(prefix)]\n    \n    if len(matches) == 0:\n        raise NoMatchPrefixError(f\"No command matches prefix {prefix!r}\")\n    elif len(matches) > 1:\n        sorted_matches = sorted(matches)\n        raise AmbiguousPrefixError(f\"Ambiguous prefix {prefix!r}: matches {sorted_matches}\")\n    else:\n        return matches[0]",
+ "prompt_tokens": 596,
+ "completion_tokens": 677
+}

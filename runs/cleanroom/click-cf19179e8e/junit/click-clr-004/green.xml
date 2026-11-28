@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="5" time="6.959" timestamp="2026-11-27T18:59:49.567811+00:00" hostname="USER"><testcase classname="tests.test_cleanroom_hidden_90e45f.TestRenderOptionsMarkdown" name="test_r2_option_rendered_as_level3_heading_with_details" time="0.013"><failure message="AssertionError: assert '### `--count...` `&lt;integer&gt;`' == ''&#10;  &#10;  #x1B[0m#x1B[92m+ ### `--count` / `-c` `&lt;integer&gt;`#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_90e45f.TestRenderOptionsMarkdown object at 0x0000018C4E2AECF0&gt;
+
+    def test_r2_option_rendered_as_level3_heading_with_details(self):
+        """What: Each option rendered as level-3 heading with strings, description, default, type.
+        How: Create command with typed option, verify heading level and all detail lines present.
+        Why: R2 specifies exact structure: level-3 heading, then description, default, type."""
+        @click.command()
+        @click.option("--count", "-c", type=int, default=3, help="Number of repetitions")
+        def cmd(count):
+            pass
+    
+        ctx = click.Context(cmd)
+        result = render_options_markdown(cmd, ctx)
+    
+        lines = result.splitlines()
+        assert lines[0] == "## Options"
+&gt;       assert lines[1] == ""
+E       AssertionError: assert '### `--count...` `&lt;integer&gt;`' == ''
+E         
+E         #x1B[0m#x1B[92m+ ### `--count` / `-c` `&lt;integer&gt;`#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_90e45f.py:43: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_90e45f.TestRenderOptionsMarkdown" name="test_r2_option_without_help_text_renders_without_description" time="0.027"><failure message="AssertionError: assert '### `--quiet` `&lt;text&gt;`' == ''&#10;  &#10;  #x1B[0m#x1B[92m+ ### `--quiet` `&lt;text&gt;`#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_90e45f.TestRenderOptionsMarkdown object at 0x0000026324C62E70&gt;
+
+    def test_r2_option_without_help_text_renders_without_description(self):
+        """What: Options without help text still render but without description line.
+        How: Create option with empty help, verify heading/default/type present, no empty description.
+        Why: Example shows option with help=\"\" renders heading, default, type but no blank description."""
+        @click.command()
+        @click.option("--quiet", help="")
+        def cmd(quiet):
+            pass
+    
+        ctx = click.Context(cmd)
+        result = render_options_markdown(cmd, ctx)
+    
+        lines = result.splitlines()
+        assert lines[0] == "## Options"
+&gt;       assert lines[1] == ""
+E       AssertionError: assert '### `--quiet` `&lt;text&gt;`' == ''
+E         
+E         #x1B[0m#x1B[92m+ ### `--quiet` `&lt;text&gt;`#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_90e45f.py:63: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_90e45f.TestRenderOptionsMarkdown" name="test_r3_deterministic_output_identical_inputs_byte_identical" time="0.008" /><testcase classname="tests.test_cleanroom_hidden_90e45f.TestRenderOptionsMarkdown" name="test_r1_accepts_command_returns_markdown_with_options" time="0.011"><failure message="AssertionError: assert '**Default:** `False`' in '## Options\n### `--verbose` / `-v`\nEnable verbose output\n**Default:** `Sentinel.UNSET`\n**Type:** `flag`'">self = &lt;test_cleanroom_hidden_90e45f.TestRenderOptionsMarkdown object at 0x000001D1F22AAB10&gt;
+
+    def test_r1_accepts_command_returns_markdown_with_options(self):
+        """What: Function accepts a Command and returns Markdown string.
+        How: Create a command with options, call function, verify string output.
+        Why: R1 requires accepting Command instance and returning Markdown documenting options."""
+        @click.command()
+        @click.option("--verbose", "-v", is_flag=True, help="Enable verbose output")
+        def cmd(verbose):
+            pass
+    
+        ctx = click.Context(cmd)
+        result = render_options_markdown(cmd, ctx)
+    
+        assert isinstance(result, str)
+        assert "## Options" in result
+        assert "`--verbose` / `-v`" in result
+        assert "Enable verbose output" in result
+&gt;       assert "**Default:** `False`" in result
+E       AssertionError: assert '**Default:** `False`' in '## Options\n### `--verbose` / `-v`\nEnable verbose output\n**Default:** `Sentinel.UNSET`\n**Type:** `flag`'
+
+tests\test_cleanroom_hidden_90e45f.py:26: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_90e45f.TestRenderOptionsMarkdown" name="test_r2_arguments_excluded_only_options_included" time="0.004" /></testsuite></testsuites>

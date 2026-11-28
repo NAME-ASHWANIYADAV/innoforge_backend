@@ -1,0 +1,71 @@
+{
+ "block": {
+  "mutants": 5,
+  "nonequiv": 5,
+  "denominator_method": "executable",
+  "killed": 5,
+  "rate": 1.0,
+  "rescues": 0
+ },
+ "survivors": [],
+ "per_mutant": [
+  {
+   "id": "m000-early_return",
+   "fn": "redact_mapping",
+   "op": "early_return",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_case_insensitive_matching_by_default",
+    "tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_case_sensitive_matching_when_enabled",
+    "tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_custom_mask_string_used_for_redaction"
+   ]
+  },
+  {
+   "id": "m001-const_bool",
+   "fn": "redact_mapping",
+   "op": "const_bool",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_case_insensitive_matching_by_default"
+   ]
+  },
+  {
+   "id": "m002-early_return",
+   "fn": "is_sensitive",
+   "op": "early_return",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_case_insensitive_matching_by_default",
+    "tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_custom_mask_string_used_for_redaction",
+    "tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_custom_sensitive_keys_override_defaults"
+   ]
+  },
+  {
+   "id": "m003-early_return",
+   "fn": "process_value",
+   "op": "early_return",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_case_sensitive_matching_when_enabled",
+    "tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_custom_sensitive_keys_override_defaults",
+    "tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_default_sensitive_keys_redacted_without_configuration"
+   ]
+  },
+  {
+   "id": "m004-early_return",
+   "fn": "process_mapping",
+   "op": "early_return",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_case_insensitive_matching_by_default",
+    "tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_case_sensitive_matching_when_enabled",
+    "tests/test_cleanroom_hidden_66abde.py::TestRedactMapping::test_custom_mask_string_used_for_redaction"
+   ]
+  }
+ ]
+}

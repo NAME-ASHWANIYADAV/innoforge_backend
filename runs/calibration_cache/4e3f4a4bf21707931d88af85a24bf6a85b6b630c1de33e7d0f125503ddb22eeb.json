@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 15,
+ "text": "## Feature\nAdd a `Spinner` context manager for indeterminate progress indication in terminal output.\n\n## Requirements\nR1. Provide a context manager that displays an animated spinner while a block of code executes.\nR2. Support custom spinner frames, message prefix/suffix, and output stream.\nR3. Automatically hide cursor during animation and restore on exit (success or exception).\nR4. Work on both Unix and Windows terminals without external dependencies.\n\n## Interface\ntarget_file: src/click/_spinner.py\ndef spinner(message: str = \"\", frames: list[str] | None = None, interval: float = 0.1, stream: t.TextIO | None = None) -> t.Generator[None, None, None]:\n\n## Out of scope\nDeterminate progress bars (already covered by ProgressBar), async/await support, and integration with logging frameworks.",
+ "prompt_tokens": 2937,
+ "completion_tokens": 632
+}

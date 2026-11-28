@@ -1,0 +1,67 @@
+{
+ "block": {
+  "mutants": 5,
+  "nonequiv": 5,
+  "denominator_method": "executable",
+  "killed": 4,
+  "rate": 0.8,
+  "rescues": 0
+ },
+ "survivors": [
+  "m002-const_int:parse_envvar_mapping"
+ ],
+ "per_mutant": [
+  {
+   "id": "m000-early_return",
+   "fn": "parse_envvar_mapping",
+   "op": "early_return",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_9f5dc1.py::TestParseEnvvarMapping::test_accepts_string_and_sequence_input",
+    "tests/test_cleanroom_hidden_9f5dc1.py::TestParseEnvvarMapping::test_allow_duplicates_last_wins",
+    "tests/test_cleanroom_hidden_9f5dc1.py::TestParseEnvvarMapping::test_bare_key_means_empty_value"
+   ]
+  },
+  {
+   "id": "m001-const_bool",
+   "fn": "parse_envvar_mapping",
+   "op": "const_bool",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_9f5dc1.py::TestParseEnvvarMapping::test_duplicate_keys_reported_by_default"
+   ]
+  },
+  {
+   "id": "m002-const_int",
+   "fn": "parse_envvar_mapping",
+   "op": "const_int",
+   "compiled": true,
+   "killed": false,
+   "killers": []
+  },
+  {
+   "id": "m003-bool_flip",
+   "fn": "parse_envvar_mapping",
+   "op": "bool_flip",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_9f5dc1.py::TestParseEnvvarMapping::test_accepts_string_and_sequence_input",
+    "tests/test_cleanroom_hidden_9f5dc1.py::TestParseEnvvarMapping::test_allow_duplicates_last_wins",
+    "tests/test_cleanroom_hidden_9f5dc1.py::TestParseEnvvarMapping::test_bare_key_means_empty_value"
+   ]
+  },
+  {
+   "id": "m004-const_int",
+   "fn": "parse_envvar_mapping",
+   "op": "const_int",
+   "compiled": true,
+   "killed": true,
+   "killers": [
+    "tests/test_cleanroom_hidden_9f5dc1.py::TestParseEnvvarMapping::test_missing_required_reported_index_minus_one"
+   ]
+  }
+ ]
+}

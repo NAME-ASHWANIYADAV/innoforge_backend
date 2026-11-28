@@ -1,0 +1,92 @@
+diff --git a/src/click/envvar.py b/src/click/envvar.py
+new file mode 100644
+index 0000000..b2e2c10
+--- /dev/null
++++ b/src/click/envvar.py
+@@ -0,0 +1,86 @@
++from __future__ import annotations
++
++import collections.abc as cabc
++import re
++from typing import NamedTuple
++
++
++class EnvVarError(NamedTuple):
++    index: int
++    code: str
++    message: str
++    declaration: str
++
++
++def parse_envvar_mapping(
++    declarations: str | cabc.Sequence[str],
++    *,
++    required: cabc.Sequence[str] = (),
++    allow_duplicates: bool = False,
++    sep: str = "=",
++) -> tuple[dict[str, str], list[EnvVarError]]:
++    # Normalize input to list of strings
++    if isinstance(declarations, str):
++        decl_list = declarations.splitlines()
++    else:
++        decl_list = list(declarations)
++
++    mapping: dict[str, str] = {}
++    errors: list[EnvVarError] = []
++    seen_keys: set[str] = set()
++
++    # POSIX variable name pattern: starts with letter or underscore, followed by alphanumeric/underscore
++    name_pattern = re.compile(r'^[A-Za-z_][A-Za-z0-9_]*$')
++
++    for index, decl in enumerate(decl_list):
++        # Split on first occurrence of separator
++        if sep in decl:
++            key, value = decl.split(sep, 1)
++        else:
++            # Bare key - no separator found
++            key = decl
++            value = ""
++
++        # Validate key
++        if not key:
++            errors.append(EnvVarError(
++                index=index,
++                code='INVALID_NAME',
++                message='Invalid variable name: (empty)',
++                declaration=decl
++            ))
++            continue
++
++        if not name_pattern.match(key):
++            errors.append(EnvVarError(
++                index=index,
++                code='INVALID_NAME',
++                message=f"Invalid variable name: {key} (must start with letter or underscore)",
++                declaration=decl
++            ))
++            continue
++
++        # Check for duplicates
++        if key in seen_keys and not allow_duplicates:
++            errors.append(EnvVarError(
++                index=index,
++                code='DUPLICATE',
++                message=f'Duplicate key: {key}',
++                declaration=decl
++            ))
++            continue
++
++        seen_keys.add(key)
++        mapping[key] = value
++
++    # Check required variables
++    for req in required:
++        if req not in mapping:
++            errors.append(EnvVarError(
++                index=-1,
++                code='MISSING_REQUIRED',
++                message=f'Required variable not provided: {req}',
++                declaration=''
++            ))
++
++    return mapping, errors

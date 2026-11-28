@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="9" time="8.361" timestamp="2026-11-27T19:00:29.729906+00:00" hostname="USER"><testcase classname="tests.test_cleanroom_hidden_9123b1.TestParseDeclaration" name="test_valid_declaration_multiple_references" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_9123b1.TestParseDeclaration" name="test_empty_key_error" time="0.002" /><testcase classname="tests.test_cleanroom_hidden_9123b1.TestParseDeclaration" name="test_invalid_key_start_character" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_9123b1.TestParseDeclaration" name="test_empty_variable_reference" time="0.041"><failure message="AssertionError: assert {'key': 'KEY'... reference'}]} == {'key': 'KEY'... reference'}]}&#10;  &#10;  Omitting 3 identical items, use -vv to show&#10;  Differing items:&#10;[+3 more lines; full report in element text]">self = &lt;test_cleanroom_hidden_9123b1.TestParseDeclaration object at 0x0000019BD5C46870&gt;
+
+    def test_empty_variable_reference(self):
+        """What: Reject empty reference ${} in value.
+        How: Call parse_declaration with empty brace reference.
+        Why: R2/R3 - must report empty variable reference at brace position."""
+        result = parse_declaration("KEY=value${}")
+&gt;       assert result == {
+            "key": "KEY",
+            "raw_value": "value${}",
+            "references": [],
+            "errors": [{"line": 1, "column": 7, "message": "empty variable reference"}],
+        }
+E       AssertionError: assert {'key': 'KEY'... reference'}]} == {'key': 'KEY'... reference'}]}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         #x1B[0m{#x1B[33m'#x1B[39;49;00m#x1B[33merrors#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: [{#x1B[33m'#x1B[39;49;00m#x1B[33mline#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[94m1#x1B[39;49;00m, #x1B[33m'#x1B[39;49;00m#x1B[33mcolumn#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[94m10#x1B[39;49;00m, #x1B[33m'#x1B[39;49;00m#x1B[33mmessage#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[33m'#x1B[39;49;00m#x1B[33mempty variable reference#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m}]}#x1B[90m#x1B[39;49;00m != #x1B[0m{#x1B[33m'#x1B[39;49;00m#x1B[33merrors#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: [{#x1B[33m'#x1B[39;49;00m#x1B[33mline#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[94m1#x1B[39;49;00m, #x1B[3...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests\test_cleanroom_hidden_9123b1.py:76: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_9123b1.TestParseDeclarations" name="test_multiple_declarations_with_errors" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_9123b1.TestParseDeclaration" name="test_valid_declaration_single_reference" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_9123b1.TestParseDeclaration" name="test_valid_declaration_no_references" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_9123b1.TestParseDeclaration" name="test_unclosed_variable_reference" time="0.042"><failure message="AssertionError: assert {'key': 'KEY'... reference'}]} == {'key': 'KEY'... reference'}]}&#10;  &#10;  Omitting 2 identical items, use -vv to show&#10;  Differing items:&#10;[+3 more lines; full report in element text]">self = &lt;test_cleanroom_hidden_9123b1.TestParseDeclaration object at 0x0000016AE0F25760&gt;
+
+    def test_unclosed_variable_reference(self):
+        """What: Reject unclosed reference (${UNCLOSED).
+        How: Call parse_declaration with missing closing brace.
+        Why: R2/R3 - must report unclosed variable reference at opening brace."""
+        result = parse_declaration("KEY=value${UNCLOSED")
+&gt;       assert result == {
+            "key": "KEY",
+            "raw_value": "value${UNCLOSED}",
+            "references": [],
+            "errors": [{"line": 1, "column": 7, "message": "unclosed variable reference"}],
+        }
+E       AssertionError: assert {'key': 'KEY'... reference'}]} == {'key': 'KEY'... reference'}]}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         #x1B[0m{#x1B[33m'#x1B[39;49;00m#x1B[33merrors#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: [{#x1B[33m'#x1B[39;49;00m#x1B[33mline#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[94m1#x1B[39;49;00m, #x1B[33m'#x1B[39;49;00m#x1B[33mcolumn#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[94m10#x1B[39;49;00m, #x1B[33m'#x1B[39;49;00m#x1B[33mmessage#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[33m'#x1B[39;49;00m#x1B[33munclosed variable reference#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m}]}#x1B[90m#x1B[39;49;00m != #x1B[0m{#x1B[33m'#x1B[39;49;00m#x1B[33merrors#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: [{#x1B[33m'#x1B[39;49;00m#x1B[33mline#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[94m1#x1B[39;49;00m, ...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests\test_cleanroom_hidden_9123b1.py:106: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_9123b1.TestParseDeclaration" name="test_invalid_reference_start_character" time="0.051"><failure message="AssertionError: assert {'key': 'KEY'...underscore'}]} == {'key': 'KEY'...underscore'}]}&#10;  &#10;  Omitting 3 identical items, use -vv to show&#10;  Differing items:&#10;[+3 more lines; full report in element text]">self = &lt;test_cleanroom_hidden_9123b1.TestParseDeclaration object at 0x0000013D99A05460&gt;
+
+    def test_invalid_reference_start_character(self):
+        """What: Reject reference starting with digit (${123}).
+        How: Call parse_declaration with invalid reference name.
+        Why: R2/R3 - must report variable reference must start with letter/underscore."""
+        result = parse_declaration("KEY=value${123}")
+&gt;       assert result == {
+            "key": "KEY",
+            "raw_value": "value${123}",
+            "references": [],
+            "errors": [
+                {
+                    "line": 1,
+                    "column": 7,
+                    "message": "variable reference must start with letter or underscore",
+                }
+            ],
+        }
+E       AssertionError: assert {'key': 'KEY'...underscore'}]} == {'key': 'KEY'...underscore'}]}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         #x1B[0m{#x1B[33m'#x1B[39;49;00m#x1B[33merrors#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: [{#x1B[33m'#x1B[39;49;00m#x1B[33mline#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[94m1#x1B[39;49;00m, #x1B[33m'#x1B[39;49;00m#x1B[33mcolumn#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[94m12#x1B[39;49;00m, #x1B[33m'#x1B[39;49;00m#x1B[33mmessage#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[33m'#x1B[39;49;00m#x1B[33mvariable reference must start with letter or underscore#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m}]}#x1B[90m#x1B[39;49;00m != #x1B[0m{#x1B[33m'#x1B[39;49;00m#x1B[33merrors#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: [{#x1B[33m'#x1B[39;49;00m#x1B[33mline#x1B[39;49;00m#x1B[33m'#x1B[39...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests\test_cleanroom_hidden_9123b1.py:88: AssertionError</failure></testcase></testsuite></testsuites>

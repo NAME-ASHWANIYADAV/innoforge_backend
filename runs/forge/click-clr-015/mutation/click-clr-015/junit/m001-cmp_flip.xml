@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="6" time="3.387" timestamp="2026-11-28T00:33:46.542940+00:00" hostname="USER"><testcase classname="tests.test_cleanroom_hidden_66ad93.TestValidateChoice" name="test_exact_match_returns_value_unchanged" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_66ad93.TestValidateChoice" name="test_error_message_formats_choices_as_comma_separated_single_quoted" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_66ad93.TestValidateChoice" name="test_case_sensitive_rejects_different_case" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_66ad93.TestValidateChoice" name="test_case_insensitive_match_returns_canonical_choice" time="0.003"><failure message="AssertionError: assert 'bar' == 'foo'&#10;  &#10;  #x1B[0m#x1B[91m- foo#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ bar#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_66ad93.TestValidateChoice object at 0x000002925B59A3F0&gt;
+
+    def test_case_insensitive_match_returns_canonical_choice(self):
+        """R3: case_sensitive=False matches case-insensitively but returns canonical choice."""
+        # What: Case-insensitive match returns the choice from the list with its original casing.
+        # How: Call with uppercase input against lowercase choices, case_sensitive=False.
+        # Why: Canonical casing from the allowed list must be preserved on match.
+&gt;       assert validate_choice("FOO", ["foo", "bar", "baz"], case_sensitive=False) == "foo"
+E       AssertionError: assert 'bar' == 'foo'
+E         
+E         #x1B[0m#x1B[91m- foo#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[92m+ bar#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_66ad93.py:32: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_66ad93.TestValidateChoice" name="test_case_insensitive_match_preserves_mixed_case_choices" time="0.003"><failure message="AssertionError: assert 'Bar' == 'Foo'&#10;  &#10;  #x1B[0m#x1B[91m- Foo#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ Bar#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_66ad93.TestValidateChoice object at 0x000001890014A3F0&gt;
+
+    def test_case_insensitive_match_preserves_mixed_case_choices(self):
+        """R3: Canonical choice preserves original casing when choices have mixed case."""
+        # What: When choices contain mixed case, the matched choice's exact casing is returned.
+        # How: Call with lowercase input against mixed-case choices, case_sensitive=False.
+        # Why: The function must return the choice as provided, not normalized to lower/upper.
+&gt;       assert validate_choice("foo", ["Foo", "Bar", "Baz"], case_sensitive=False) == "Foo"
+E       AssertionError: assert 'Bar' == 'Foo'
+E         
+E         #x1B[0m#x1B[91m- Foo#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[92m+ Bar#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_66ad93.py:40: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_66ad93.TestValidateChoice" name="test_invalid_value_raises_valueerror_with_formatted_message" time="0.001" /></testsuite></testsuites>

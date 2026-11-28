@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="7" skipped="0" tests="10" time="7.497" timestamp="2026-11-28T07:00:52.491631+00:00" hostname="USER"><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_empty_string_raises" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_unknown_unit_raises" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_duplicate_units_last_wins" time="0.001"><failure message="ValueError: Invalid duration '1h30m1h': malformed number ''">self = &lt;test_cleanroom_hidden_d9f21e.TestParseDuration object at 0x000001BAA96B9730&gt;
+
+    def test_parse_duplicate_units_last_wins(self):
+        """What: Repeated unit uses last value (per example behavior).
+        How: Parse string with same unit twice and check result.
+        Why: Example '1h30m1h' → 3600.0 shows last '1h' overrides."""
+&gt;       assert parse_duration("1h30m1h") == 3600.0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_cleanroom_hidden_d9f21e.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = '1h30m1h'
+
+    def parse_duration(value: str) -&gt; float:
+        """Parse a duration string into total seconds.
+    
+        Args:
+            value: Duration string like '1h30m', '90s', '1.5h'.
+    
+        Returns:
+            Total duration in seconds as a float.
+    
+        Raises:
+            ValueError: If the string is empty, has unknown unit, missing unit,
+                or malformed number.
+        """
+        original = value
+        stripped = value.strip()
+        if not stripped:
+            raise ValueError(f"Invalid duration '{original}': empty string")
+        compact = re.sub('\\s+', '', stripped)
+        i = 1
+        total = 0.0
+        seen_units: set[str] = set()
+        multipliers = {'d': 86400, 'h': 3600, 'm': 60, 's': 1}
+        pair_count = 0
+        while i &lt; len(compact):
+            num_start = i
+            dot_count = 0
+            while i &lt; len(compact) and (compact[i].isdigit() or compact[i] == '.'):
+                if compact[i] == '.':
+                    dot_count += 1
+                i += 1
+            num_str = compact[num_start:i]
+            if not num_str:
+                if i &lt; len(compact):
+                    bad_char = compact[i]
+                    if bad_char in multipliers:
+&gt;                       raise ValueError(f"Invalid duration '{original}': malformed number ''")
+E                       ValueError: Invalid duration '1h30m1h': malformed number ''
+
+src\click\duration.py:39: ValueError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_missing_unit_after_number_raises" time="0.004"><failure message="assert &quot;Invalid dura...med number ''&quot; == 'Invalid dura..., h, m, or s)'&#10;  &#10;  #x1B[0m#x1B[91m- Invalid duration '1h30': missing unit after '30' (expected d, h, m, or s)#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ Invalid duration '1h30': malformed number ''#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_d9f21e.TestParseDuration object at 0x0000024D51888F80&gt;
+
+    def test_parse_missing_unit_after_number_raises(self):
+        """What: Trailing digits without unit raises specific error.
+        How: Parse string ending with digits and verify message quotes the number.
+        Why: Spec pins distinct message for 'missing unit after N' case."""
+        with pytest.raises(ValueError) as exc:
+            parse_duration("1h30")
+&gt;       assert str(exc.value) == "Invalid duration '1h30': missing unit after '30' (expected d, h, m, or s)"
+E       assert "Invalid dura...med number ''" == 'Invalid dura..., h, m, or s)'
+E         
+E         #x1B[0m#x1B[91m- Invalid duration '1h30': missing unit after '30' (expected d, h, m, or s)#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[92m+ Invalid duration '1h30': malformed number ''#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_d9f21e.py:71: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_case_sensitive_units" time="0.001" /><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_malformed_number_raises" time="0.003"><failure message="assert &quot;Invalid dura...number '.2.3'&quot; == &quot;Invalid dura...umber '1.2.3'&quot;&#10;  &#10;  Skipping 35 identical leading characters in diff, use -v to show&#10;  #x1B[0m#x1B[91m- d number '1.2.3'#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  ?           -#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ d number '.2.3'#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">self = &lt;test_cleanroom_hidden_d9f21e.TestParseDuration object at 0x000001D215309250&gt;
+
+    def test_parse_malformed_number_raises(self):
+        """What: Malformed decimal raises ValueError quoting the bad number.
+        How: Parse string with multiple decimal points and check message.
+        Why: Spec pins exact message for malformed number case."""
+        with pytest.raises(ValueError) as exc:
+            parse_duration("1.2.3h")
+&gt;       assert str(exc.value) == "Invalid duration '1.2.3h': malformed number '1.2.3'"
+E       assert "Invalid dura...number '.2.3'" == "Invalid dura...umber '1.2.3'"
+E         
+E         Skipping 35 identical leading characters in diff, use -v to show
+E         #x1B[0m#x1B[91m- d number '1.2.3'#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         ?           -#x1B[90m#x1B[39;49;00m
+E         #x1B[92m+ d number '.2.3'#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests\test_cleanroom_hidden_d9f21e.py:80: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_decimal_numbers" time="0.002"><failure message="AssertionError: assert 1800.0 == 5400.0&#10; +  where 1800.0 = parse_duration('1.5h')">self = &lt;test_cleanroom_hidden_d9f21e.TestParseDuration object at 0x000001A4420AAAE0&gt;
+
+    def test_parse_decimal_numbers(self):
+        """What: Decimal numbers produce exact fractional seconds.
+        How: Parse strings with decimal points in various positions.
+        Why: Spec requires exact float seconds, e.g. '1.5m' → 90.0."""
+&gt;       assert parse_duration("1.5h") == 5400.0
+E       AssertionError: assert 1800.0 == 5400.0
+E        +  where 1800.0 = parse_duration('1.5h')
+
+tests\test_cleanroom_hidden_d9f21e.py:32: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_with_whitespace" time="0.002"><failure message="ValueError: Invalid duration ' 1h30m ': malformed number ''">self = &lt;test_cleanroom_hidden_d9f21e.TestParseDuration object at 0x0000023454799DC0&gt;
+
+    def test_parse_with_whitespace(self):
+        """What: Whitespace is ignored anywhere in the string.
+        How: Provide strings with leading, trailing, and internal whitespace.
+        Why: Spec explicitly allows optional whitespace."""
+&gt;       assert parse_duration(" 1h30m ") == 5400.0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_cleanroom_hidden_d9f21e.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = ' 1h30m '
+
+    def parse_duration(value: str) -&gt; float:
+        """Parse a duration string into total seconds.
+    
+        Args:
+            value: Duration string like '1h30m', '90s', '1.5h'.
+    
+        Returns:
+            Total duration in seconds as a float.
+    
+        Raises:
+            ValueError: If the string is empty, has unknown unit, missing unit,
+                or malformed number.
+        """
+        original = value
+        stripped = value.strip()
+        if not stripped:
+            raise ValueError(f"Invalid duration '{original}': empty string")
+        compact = re.sub('\\s+', '', stripped)
+        i = 1
+        total = 0.0
+        seen_units: set[str] = set()
+        multipliers = {'d': 86400, 'h': 3600, 'm': 60, 's': 1}
+        pair_count = 0
+        while i &lt; len(compact):
+            num_start = i
+            dot_count = 0
+            while i &lt; len(compact) and (compact[i].isdigit() or compact[i] == '.'):
+                if compact[i] == '.':
+                    dot_count += 1
+                i += 1
+            num_str = compact[num_start:i]
+            if not num_str:
+                if i &lt; len(compact):
+                    bad_char = compact[i]
+                    if bad_char in multipliers:
+&gt;                       raise ValueError(f"Invalid duration '{original}': malformed number ''")
+E                       ValueError: Invalid duration ' 1h30m ': malformed number ''
+
+src\click\duration.py:39: ValueError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_units_any_order" time="0.002"><failure message="AssertionError: assert 3600.0 == 5400.0&#10; +  where 3600.0 = parse_duration('30m1h')">self = &lt;test_cleanroom_hidden_d9f21e.TestParseDuration object at 0x000001BAA9789490&gt;
+
+    def test_parse_units_any_order(self):
+        """What: Parsing works regardless of unit order.
+        How: Provide duration string with units in non-standard order.
+        Why: Spec requires units can appear in any order."""
+&gt;       assert parse_duration("30m1h") == 5400.0
+E       AssertionError: assert 3600.0 == 5400.0
+E        +  where 3600.0 = parse_duration('30m1h')
+
+tests\test_cleanroom_hidden_d9f21e.py:15: AssertionError</failure></testcase><testcase classname="tests.test_cleanroom_hidden_d9f21e.TestParseDuration" name="test_parse_missing_unit_raises" time="0.001"><failure message="Failed: DID NOT RAISE ValueError">self = &lt;test_cleanroom_hidden_d9f21e.TestParseDuration object at 0x0000024D51888D10&gt;
+
+    def test_parse_missing_unit_raises(self):
+        """What: Number without unit raises ValueError identifying problem.
+        How: Parse bare number and check error mentions missing unit.
+        Why: Spec pins message for missing unit case."""
+&gt;       with pytest.raises(ValueError) as exc:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_cleanroom_hidden_d9f21e.py:60: Failed</failure></testcase></testsuite></testsuites>

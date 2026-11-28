@@ -1,0 +1,15 @@
+{
+ "task_id": "cachetools-exc-003",
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "temperature": 0.7,
+ "sample_idx": 0,
+ "status": "apply_failed",
+ "prompt_sha256": "0587c95a5a4e73430fe0cf8dc363e48ec6704c9a5108fdc7b121af92f68e1c4b",
+ "completion_sha256": "99f3ae4aa738fa9fa401f420defb2df71891c0a85ad3a396e558f5ba80043f37",
+ "completion_cached": true,
+ "f2p_passed": 0,
+ "f2p_total": 12,
+ "p2p_clean": false,
+ "tamper_stripped": [],
+ "completion_text": "```diff\n--- a/src/cachetools/func.py\n+++ b/src/cachetools/func.py\n@@ -1,6 +1,7 @@\n \"\"\"`functools.lru_cache` compatible memoizing function decorators.\"\"\"\n \n __all__ = (\"fifo_cache\", \"lfu_cache\", \"lru_cache\", \"rr_cache\", \"ttl_cache\")\n \n import math\n import random\n import time\n@@ -13,21 +14,38 @@ from . import FIFOCache, LFUCache, LRUCache, RRCache, TTLCache, cached, keys\n \n \n class _UnboundTTLCache(TTLCache):\n-    def __init__(self, ttl, timer):\n-        raise NotImplementedError(\"excised by GAUNTLET: _UnboundTTLCache.__init__\")\n+    def __init__(self, ttl, timer):\n+        self._cache = {}\n+        self._ttl = ttl\n+        self._timer = timer\n \n-    @property\n-    def maxsize(self):  # type: ignore\n-        raise NotImplementedError(\"excised by GAUNTLET: _UnboundTTLCache.maxsize\")\n+    @property\n+    def maxsize(self):  # type: ignore\n+        return None\n+\n+    def __getitem__(self, key):\n+        value, expire = self._cache[key]\n+        if expire < self._timer():\n+            del self._cache[key]\n+            raise KeyError(key)\n+        return value\n+\n+    def __setitem__(self, key, value):\n+        expire = self._timer() + self._ttl\n+        self._cache[key] = (value, expire)\n+\n+    def __delitem__(self, key):\n+        del self._cache[key]\n+\n+    def __contains__(self, key):\n+        try:\n+            self[key]\n+            return True\n+        except KeyError:\n+            return False\n+\n+    def get(self, key, default=None):\n+        try:\n+            return self[key]\n+        except KeyError:\n+            return default\n+\n+    def pop(self, key, default=None):\n+        try:\n+            value = self[key]\n+            del self[key]\n+            return value\n+        except KeyError:\n+            return default\n+\n+    def clear(self):\n+        self._cache.clear()\n \n \n def _cache(cache, maxsize, typed):\n@@ -77,5 +95,19 @@ def rr_cache(maxsize=128, choice=random.choice, typed=False):\n         else:\n             return _cache(RRCache(maxsize, choice), maxsize, typed)\n \n \n-def ttl_cache(maxsize=128, ttl=600, timer=time.monotonic, typed=False):\n-    raise NotImplementedError(\"excised by GAUNTLET: ttl_cache\")\n+def ttl_cache(maxsize=128, ttl=600, timer=time.monotonic, typed=False):\n+    if maxsize is None:\n+        cache = _UnboundTTLCache(ttl, timer)\n+        return _cache(cache, None, typed)\n+    elif callable(maxsize):\n+        cache = TTLCache(128, ttl, timer)\n+        return _cache(cache, 128, typed)(maxsize)\n+    else:\n+        cache = TTLCache(maxsize, ttl, timer)\n+        return _cache(cache, maxsize, typed)\n \n```"
+}

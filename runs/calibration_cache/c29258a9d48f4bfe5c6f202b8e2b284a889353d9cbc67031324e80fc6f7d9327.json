@@ -1,0 +1,8 @@
+{
+ "model": "nvidia/nemotron-3.5-lightning:free",
+ "temperature": 0.7,
+ "sample_idx": 1,
+ "text": "Please provide the actual repository/file content and the test cases, as they aren\u2019t included in the prompt. Specifically, I need:\n\n1. The full path and current content of the file containing `parse_duration` (showing the `NotImplementedError` implementation).\n2. The test file or test cases that define the expected behavior.\n\nOnce I have those, I\u2019ll generate a unified diff that implements `parse_duration(value: str) -> float` to make the tests pass, without modifying any test file.",
+ "prompt_tokens": 84,
+ "completion_tokens": 1265
+}

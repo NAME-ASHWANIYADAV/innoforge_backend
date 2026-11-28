@@ -1,0 +1,757 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="30" skipped="0" tests="40" time="13.509" timestamp="2026-11-26T13:42:50.581450+00:00" hostname="7637b56a3630"><testcase classname="tests.test_ttl.TTLCacheTest" name="test_ttl_default_timer_stubs" time="0.008"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.__contains__">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_ttl_default_timer_stubs&gt;
+
+    def test_ttl_default_timer_stubs(self):
+        # type stubs must infer key and value types with the default timer
+        cache: TTLCache[str, int] = TTLCache(maxsize=2, ttl=math.inf)
+    
+        cache["a"] = 1
+        self.assertEqual(1, cache["a"])
+        self.assertEqual(1, len(cache))
+&gt;       self.assertIn("a", cache)
+
+tests/test_ttl.py:283: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TTLCache({'a': 1}, maxsize=2, currsize=1), key = 'a'
+
+    def __contains__(self, key):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.__contains__")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.__contains__
+
+src/cachetools/__init__.py:565: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_getsizeof_param" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.__contains__">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_getsizeof_param&gt;
+
+    def test_getsizeof_param(self):
+&gt;       self._test_getsizeof(self.Cache(maxsize=3, getsizeof=lambda x: x))
+
+tests/__init__.py:342: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/__init__.py:314: in _test_getsizeof
+    self.assertNotIn(2, cache)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TTLTestCache({1: 2}, maxsize=3, currsize=2), key = 2
+
+    def __contains__(self, key):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.__contains__")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.__contains__
+
+src/cachetools/__init__.py:565: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_maxsize_infinite" time="0.001" /><testcase classname="tests.test_ttl.TTLCacheTest" name="test_iter_update" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.__iter__">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_iter_update&gt;
+
+    def test_iter_update(self):
+        cache = self.Cache(maxsize=3)
+        cache.update({1: 1, 2: 2, 3: 3})
+    
+        # updating items while iterating visits each key once, in order
+        keys = []
+&gt;       for key in cache:
+                   ^^^^^
+
+tests/__init__.py:466: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TTLTestCache({1: 1, 2: 2, 3: 3}, maxsize=3, currsize=3)
+
+    def __iter__(self):
+        # Iterate over a snapshot of keys, in insertion order.  Inserting or
+        # deleting items while iterating does not raise RuntimeError as for
+        # dict, since items may also expire meanwhile.
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.__iter__")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.__iter__
+
+src/cachetools/__init__.py:605: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_maxsize_zero" time="0.001" /><testcase classname="tests.test_ttl.TTLCacheTest" name="test_deepcopy_maxsize" time="0.002"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.__setstate__">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_deepcopy_maxsize&gt;
+
+    def test_deepcopy_maxsize(self):
+        import copy
+        import sys
+    
+        # test empty cache, single element, large cache (recursion limit)
+        for n in [0, 1, sys.getrecursionlimit() * 2]:
+            source = self.Cache(maxsize=n)
+            source.update((i, i) for i in range(n))
+&gt;           cache = copy.deepcopy(source)
+                    ^^^^^^^^^^^^^^^^^^^^^
+
+tests/__init__.py:649: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/copy.py:162: in deepcopy
+    y = _reconstruct(x, memo, *rv)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/copy.py:261: in _reconstruct
+    y.__setstate__(state)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'TTLTestCache' object has no attribute '_TimedCache__timer'") raised in repr()] TTLTestCache object at 0x76d078f3a5a0&gt;
+state = {'_Cache__data': {}, '_Cache__currsize': 0, '_Cache__maxsize': 0, '_TimedCache__timer': &lt;cachetools._TimedCache._Timer object at 0x76d0797098b0&gt;, ...}
+
+    def __setstate__(self, state):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.__setstate__")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.__setstate__
+
+src/cachetools/__init__.py:623: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_getsizeof_replace_grow" time="0.003"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.__contains__">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_getsizeof_replace_grow&gt;
+
+    def test_getsizeof_replace_grow(self):
+        cache = self.Cache(maxsize=10, getsizeof=lambda x: x)
+    
+        cache[3] = 3
+        cache[4] = 4
+        self.assertEqual(2, len(cache))
+        self.assertEqual(7, cache.currsize)
+    
+        # growing an existing entry must only reserve the additional size
+        cache[4] = 7
+        self.assertEqual(2, len(cache))
+        self.assertEqual(10, cache.currsize)
+        self.assertEqual(3, cache[3])
+        self.assertEqual(7, cache[4])
+    
+        # growing an existing entry may have to evict other entries
+        cache[4] = 9
+        self.assertEqual(1, len(cache))
+        self.assertEqual(9, cache.currsize)
+&gt;       self.assertNotIn(3, cache)
+
+tests/__init__.py:363: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TTLTestCache({4: 9}, maxsize=10, currsize=9), key = 3
+
+    def __contains__(self, key):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.__contains__")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.__contains__
+
+src/cachetools/__init__.py:565: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_ttl_datetime" time="0.001" /><testcase classname="tests.test_ttl.TTLCacheTest" name="test_ttl_iter_modify" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.__iter__">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_ttl_iter_modify&gt;
+
+    def test_ttl_iter_modify(self):
+        cache = TTLCache[int, int, int](maxsize=6, ttl=2, timer=Timer())
+        cache.update({1: 1, 2: 2, 3: 3})
+    
+        # items inserted while iterating are not visited
+        keys = []
+&gt;       for key in cache:
+                   ^^^^^
+
+tests/test_ttl.py:346: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TTLCache({1: 1, 2: 2, 3: 3}, maxsize=6, currsize=3)
+
+    def __iter__(self):
+        # Iterate over a snapshot of keys, in insertion order.  Inserting or
+        # deleting items while iterating does not raise RuntimeError as for
+        # dict, since items may also expire meanwhile.
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.__iter__")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.__iter__
+
+src/cachetools/__init__.py:605: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_ttl_copy" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.__iter__">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_ttl_copy&gt;
+
+    def test_ttl_copy(self):
+        import copy
+    
+        source = TTLCache[int, int, int](maxsize=3, ttl=2, timer=Timer())
+        source[1] = 1
+        source[2] = 2
+        source.timer.tick()
+        source[3] = 3
+        self.assertEqual(1, source[1])  # least recently used is now 2
+    
+        cache = copy.copy(source)
+&gt;       self.assertEqual([1, 2, 3], list(cache))
+                                    ^^^^^^^^^^^
+
+tests/test_ttl.py:302: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TTLCache({1: 1, 2: 2, 3: 3}, maxsize=3, currsize=3)
+
+    def __iter__(self):
+        # Iterate over a snapshot of keys, in insertion order.  Inserting or
+        # deleting items while iterating does not raise RuntimeError as for
+        # dict, since items may also expire meanwhile.
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.__iter__")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.__iter__
+
+src/cachetools/__init__.py:605: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_clear_getsizeof" time="0.001" /><testcase classname="tests.test_ttl.TTLCacheTest" name="test_ttl_clear" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.__contains__">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_ttl_clear&gt;
+
+    def test_ttl_clear(self):
+        cache = TTLCache[int, int, int](maxsize=2, ttl=2, timer=Timer())
+    
+        cache[1] = 1
+        cache[2] = 2
+        cache.clear()
+    
+        self.assertEqual(0, len(cache))
+        self.assertEqual(0, cache.currsize)
+    
+        # verify LRU eviction order is reset after clear
+        cache[3] = 3
+        cache[4] = 4
+        cache[3]  # access 3 to make it most recently used
+        cache[5] = 5  # should evict 4 (least recently used)
+    
+        self.assertEqual(2, len(cache))
+&gt;       self.assertIn(3, cache)
+
+tests/test_ttl.py:265: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TTLCache({3: 3, 5: 5}, maxsize=2, currsize=2), key = 3
+
+    def __contains__(self, key):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.__contains__")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.__contains__
+
+src/cachetools/__init__.py:565: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_copy_maxsize" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.__iter__">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_copy_maxsize&gt;
+
+    def test_copy_maxsize(self):
+        import copy
+        import sys
+    
+        # test empty cache, single element, large cache (recursion limit)
+        for n in [0, 1, sys.getrecursionlimit() * 2]:
+            source = self.Cache(maxsize=n)
+            source.update((i, i) for i in range(n))
+            cache = copy.copy(source)
+            self.assertEqual(n, len(cache))
+&gt;           self.assertEqual(source, cache)
+
+tests/__init__.py:554: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+&lt;frozen _collections_abc&gt;:834: in __eq__
+    ???
+&lt;frozen _collections_abc&gt;:893: in __iter__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TTLTestCache({}, maxsize=0, currsize=0)
+
+    def __iter__(self):
+        # Iterate over a snapshot of keys, in insertion order.  Inserting or
+        # deleting items while iterating does not raise RuntimeError as for
+        # dict, since items may also expire meanwhile.
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.__iter__")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.__iter__
+
+src/cachetools/__init__.py:605: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_ttl_expire" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.ttl">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_ttl_expire&gt;
+
+    def test_ttl_expire(self):
+        cache = TTLCache[int, int, int](maxsize=3, ttl=3, timer=Timer())
+        with cache.timer as time:
+            self.assertEqual(time, cache.timer())
+&gt;       self.assertEqual(3, cache.ttl)
+                            ^^^^^^^^^
+
+tests/test_ttl.py:133: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TTLCache({}, maxsize=3, currsize=0)
+
+    @property
+    def ttl(self):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.ttl")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.ttl
+
+src/cachetools/__init__.py:627: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_getsizeof_negative" time="0.001" /><testcase classname="tests.test_ttl.TTLCacheTest" name="test_delete" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.__contains__">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_delete&gt;
+
+    def test_delete(self):
+        cache = self.Cache(maxsize=2)
+    
+        cache.update({1: 1, 2: 2})
+        self.assertEqual(2, len(cache))
+        self.assertEqual(1, cache[1])
+        self.assertEqual(2, cache[2])
+    
+        del cache[2]
+        self.assertEqual(1, len(cache))
+        self.assertEqual(1, cache[1])
+&gt;       self.assertNotIn(2, cache)
+
+tests/__init__.py:148: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TTLTestCache({1: 1}, maxsize=2, currsize=1), key = 2
+
+    def __contains__(self, key):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.__contains__")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.__contains__
+
+src/cachetools/__init__.py:565: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_ttl_atomic" time="0.007"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.__contains__">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_ttl_atomic&gt;
+
+    def test_ttl_atomic(self):
+        cache = TTLCache[int, int | None, int](maxsize=1, ttl=2, timer=Timer(auto=True))
+        cache[1] = 1
+        self.assertEqual(1, cache[1])
+        cache[1] = 1
+&gt;       self.assertEqual(1, cache.get(1))
+                            ^^^^^^^^^^^^
+
+tests/test_ttl.py:196: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cachetools/__init__.py:513: in get
+    return Cache.get(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cachetools/__init__.py:136: in get
+    if key in self:
+       ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TTLCache({}, maxsize=1, currsize=0), key = 1
+
+    def __contains__(self, key):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.__contains__")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.__contains__
+
+src/cachetools/__init__.py:565: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_ttl_deepcopy_timer" time="0.002"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.__setstate__">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_ttl_deepcopy_timer&gt;
+
+    def test_ttl_deepcopy_timer(self):
+        import copy
+    
+        class DeepCopyTimer(Timer):
+            def __deepcopy__(self, memo):
+                return copy.copy(self)
+    
+        source = TTLCache[int, int, int](maxsize=2, ttl=1, timer=DeepCopyTimer())
+        source[1] = 1
+    
+        # a timer may define __deepcopy__ itself
+&gt;       cache = copy.deepcopy(source)
+                ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ttl.py:332: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/copy.py:162: in deepcopy
+    y = _reconstruct(x, memo, *rv)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/copy.py:261: in _reconstruct
+    y.__setstate__(state)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'TTLCache' object has no attribute '_TimedCache__timer'") raised in repr()] TTLCache object at 0x76d0786a4290&gt;
+state = {'_Cache__data': {1: 1}, '_Cache__currsize': 1, '_Cache__maxsize': 2, '_TimedCache__timer': &lt;cachetools._TimedCache._Timer object at 0x76d0786a41d0&gt;, ...}
+
+    def __setstate__(self, state):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.__setstate__")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.__setstate__
+
+src/cachetools/__init__.py:623: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_popitem" time="0.002" /><testcase classname="tests.test_ttl.TTLCacheTest" name="test_ttl" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.ttl">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_ttl&gt;
+
+    def test_ttl(self):
+        cache = TTLCache[int, int, int](maxsize=2, ttl=2, timer=Timer())
+        self.assertEqual(0, cache.timer())
+&gt;       self.assertEqual(2, cache.ttl)
+                            ^^^^^^^^^
+
+tests/test_ttl.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TTLCache({}, maxsize=2, currsize=0)
+
+    @property
+    def ttl(self):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.ttl")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.ttl
+
+src/cachetools/__init__.py:627: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_ttl_datetime_overflow" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.__contains__">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_ttl_datetime_overflow&gt;
+
+    def test_ttl_datetime_overflow(self):
+        from datetime import datetime, timedelta
+    
+        cache = TTLCache[str, int, datetime](
+            maxsize=1, ttl=timedelta(days=1), timer=lambda: datetime.max
+        )
+    
+        with self.assertRaises(OverflowError):
+            cache["overflow"] = 1
+    
+&gt;       self.assertNotIn("overflow", cache)
+
+tests/test_ttl.py:242: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TTLCache({}, maxsize=1, currsize=0), key = 'overflow'
+
+    def __contains__(self, key):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.__contains__")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.__contains__
+
+src/cachetools/__init__.py:565: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_ttl_iter_expired" time="0.002"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.__iter__">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_ttl_iter_expired&gt;
+
+    def test_ttl_iter_expired(self):
+        cache = TTLCache[int, int, int](maxsize=2, ttl=2, timer=Timer())
+        cache[1] = 1
+        cache.timer.tick()
+        cache[2] = 2
+        cache.timer.tick()
+        # a bare for loop skips expired items without removing them
+&gt;       self.assertEqual([2], [key for key in cache])
+                                              ^^^^^
+
+tests/test_ttl.py:187: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TTLCache({2: 2}, maxsize=2, currsize=1)
+
+    def __iter__(self):
+        # Iterate over a snapshot of keys, in insertion order.  Inserting or
+        # deleting items while iterating does not raise RuntimeError as for
+        # dict, since items may also expire meanwhile.
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.__iter__")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.__iter__
+
+src/cachetools/__init__.py:605: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_ttl_lru" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.__contains__">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_ttl_lru&gt;
+
+    def test_ttl_lru(self):
+        cache = TTLCache[int, int, int](maxsize=2, ttl=1, timer=Timer())
+    
+        cache[1] = 1
+        cache[2] = 2
+        cache[3] = 3
+    
+        self.assertEqual(len(cache), 2)
+&gt;       self.assertNotIn(1, cache)
+
+tests/test_ttl.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TTLCache({2: 2, 3: 3}, maxsize=2, currsize=2), key = 1
+
+    def __contains__(self, key):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.__contains__")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.__contains__
+
+src/cachetools/__init__.py:565: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_insert" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.__contains__">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_insert&gt;
+
+    def test_insert(self):
+        cache = self.Cache(maxsize=2)
+    
+        cache.update({1: 1, 2: 2})
+        self.assertEqual(2, len(cache))
+        self.assertEqual(1, cache[1])
+        self.assertEqual(2, cache[2])
+    
+        cache[3] = 3
+        self.assertEqual(2, len(cache))
+        self.assertEqual(3, cache[3])
+&gt;       self.assertTrue(1 in cache or 2 in cache)
+                        ^^^^^^^^^^
+
+tests/__init__.py:112: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TTLTestCache({2: 2, 3: 3}, maxsize=2, currsize=2), key = 1
+
+    def __contains__(self, key):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.__contains__")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.__contains__
+
+src/cachetools/__init__.py:565: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_missing_getsizeof" time="0.003"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.__contains__">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_missing_getsizeof&gt;
+
+    def test_missing_getsizeof(self):
+        class DefaultCache(self.Cache):
+            def __missing__(self, key):
+                try:
+                    self[key] = key
+                except ValueError:
+                    pass  # not stored
+                return key
+    
+        cache = DefaultCache(maxsize=2, getsizeof=lambda x: x)
+    
+        self.assertEqual(0, cache.currsize)
+        self.assertEqual(2, cache.maxsize)
+    
+        self.assertEqual(1, cache[1])
+        self.assertEqual(1, len(cache))
+        self.assertEqual(1, cache.currsize)
+&gt;       self.assertIn(1, cache)
+
+tests/__init__.py:281: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = DefaultCache({1: 1}, maxsize=2, currsize=1), key = 1
+
+    def __contains__(self, key):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.__contains__")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.__contains__
+
+src/cachetools/__init__.py:565: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_deepcopy" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.__setstate__">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_deepcopy&gt;
+
+    def test_deepcopy(self):
+        import copy
+    
+        source = self.Cache(maxsize=2)
+        source.update({1: 1, 2: 2})
+    
+&gt;       cache = copy.deepcopy(source)
+                ^^^^^^^^^^^^^^^^^^^^^
+
+tests/__init__.py:617: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/copy.py:162: in deepcopy
+    y = _reconstruct(x, memo, *rv)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/copy.py:261: in _reconstruct
+    y.__setstate__(state)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'TTLTestCache' object has no attribute '_TimedCache__timer'") raised in repr()] TTLTestCache object at 0x76d0786a6840&gt;
+state = {'_Cache__data': {1: 1, 2: 2}, '_Cache__currsize': 2, '_Cache__maxsize': 2, '_TimedCache__timer': &lt;cachetools._TimedCache._Timer object at 0x76d0786a6030&gt;, ...}
+
+    def __setstate__(self, state):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.__setstate__")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.__setstate__
+
+src/cachetools/__init__.py:623: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_copy" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.__iter__">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_copy&gt;
+
+    def test_copy(self):
+        import copy
+    
+        source = self.Cache(maxsize=2)
+        source.update({1: 1, 2: 2})
+    
+        cache = copy.copy(source)
+        self.assertIsNot(source, cache)
+&gt;       self.assertEqual(source, cache)
+
+tests/__init__.py:522: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+&lt;frozen _collections_abc&gt;:834: in __eq__
+    ???
+&lt;frozen _collections_abc&gt;:893: in __iter__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TTLTestCache({1: 1, 2: 2}, maxsize=2, currsize=2)
+
+    def __iter__(self):
+        # Iterate over a snapshot of keys, in insertion order.  Inserting or
+        # deleting items while iterating does not raise RuntimeError as for
+        # dict, since items may also expire meanwhile.
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.__iter__")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.__iter__
+
+src/cachetools/__init__.py:605: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_ttl_timer" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.__contains__">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_ttl_timer&gt;
+
+    def test_ttl_timer(self):
+        cache = TTLCache[int, int, int](maxsize=2, ttl=2, timer=Timer())
+        self.assertEqual(cache.timer.time, 0)
+        self.assertFalse(cache.timer.auto)
+    
+        cache[1] = 1
+        cache.timer.tick()
+        self.assertEqual(cache.timer.time, 1)
+        self.assertEqual(1, cache[1])
+    
+        cache.timer.tick()
+        self.assertEqual(cache.timer.time, 2)
+&gt;       self.assertNotIn(1, cache)
+
+tests/test_ttl.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TTLCache({}, maxsize=2, currsize=0), key = 1
+
+    def __contains__(self, key):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.__contains__")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.__contains__
+
+src/cachetools/__init__.py:565: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_pop" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.__contains__">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_pop&gt;
+
+    def test_pop(self):
+        cache = self.Cache(maxsize=2)
+    
+        cache.update({1: 1, 2: 2})
+&gt;       self.assertEqual(2, cache.pop(2))
+                            ^^^^^^^^^^^^
+
+tests/__init__.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cachetools/__init__.py:517: in pop
+    return Cache.pop(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cachetools/__init__.py:142: in pop
+    if key in self:
+       ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TTLTestCache({1: 1, 2: 2}, maxsize=2, currsize=2), key = 2
+
+    def __contains__(self, key):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.__contains__")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.__contains__
+
+src/cachetools/__init__.py:565: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_missing" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.__contains__">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_missing&gt;
+
+    def test_missing(self):
+        class DefaultCache(self.Cache):
+            def __missing__(self, key):
+                self[key] = key
+                return key
+    
+        cache = DefaultCache(maxsize=2)
+    
+        self.assertEqual(0, cache.currsize)
+        self.assertEqual(2, cache.maxsize)
+        self.assertEqual(0, len(cache))
+        self.assertEqual(1, cache[1])
+        self.assertEqual(2, cache[2])
+        self.assertEqual(2, len(cache))
+&gt;       self.assertTrue(1 in cache and 2 in cache)
+                        ^^^^^^^^^^
+
+tests/__init__.py:219: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = DefaultCache({1: 1, 2: 2}, maxsize=2, currsize=2), key = 1
+
+    def __contains__(self, key):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.__contains__")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.__contains__
+
+src/cachetools/__init__.py:565: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_update" time="0.001" /><testcase classname="tests.test_ttl.TTLCacheTest" name="test_clear_empty" time="0.001" /><testcase classname="tests.test_ttl.TTLCacheTest" name="test_getsizeof_subclass" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.__contains__">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_getsizeof_subclass&gt;
+
+    def test_getsizeof_subclass(self):
+        class Cache(self.Cache):
+            @staticmethod
+            def getsizeof(value):
+                return value
+    
+&gt;       self._test_getsizeof(Cache(maxsize=3))
+
+tests/__init__.py:407: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/__init__.py:314: in _test_getsizeof
+    self.assertNotIn(2, cache)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Cache({1: 2}, maxsize=3, currsize=2), key = 2
+
+    def __contains__(self, key):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.__contains__")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.__contains__
+
+src/cachetools/__init__.py:565: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_ttl_tuple_key" time="0.001"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.ttl">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_ttl_tuple_key&gt;
+
+    def test_ttl_tuple_key(self):
+        cache = TTLCache[tuple[int, ...], int, int](maxsize=1, ttl=1, timer=Timer())
+&gt;       self.assertEqual(1, cache.ttl)
+                            ^^^^^^^^^
+
+tests/test_ttl.py:207: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TTLCache({}, maxsize=1, currsize=0)
+
+    @property
+    def ttl(self):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.ttl")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.ttl
+
+src/cachetools/__init__.py:627: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_clear" time="0.002"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.__contains__">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_clear&gt;
+
+    def test_clear(self):
+        cache = self.Cache(maxsize=2)
+        cache.update({1: 1, 2: 2})
+    
+        self.assertEqual(2, len(cache))
+        self.assertEqual(2, cache.currsize)
+    
+        cache.clear()
+    
+        self.assertEqual(0, len(cache))
+        self.assertEqual(0, cache.currsize)
+&gt;       self.assertNotIn(1, cache)
+
+tests/__init__.py:420: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TTLTestCache({}, maxsize=2, currsize=0), key = 1
+
+    def __contains__(self, key):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.__contains__")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.__contains__
+
+src/cachetools/__init__.py:565: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_pickle" time="0.901"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.__setstate__">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_pickle&gt;
+
+    def test_pickle(self):
+        import pickle
+    
+        source = self.Cache(maxsize=2)
+        source.update({1: 1, 2: 2})
+    
+&gt;       cache = pickle.loads(pickle.dumps(source))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/__init__.py:478: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'TTLTestCache' object has no attribute '_TimedCache__timer'") raised in repr()] TTLTestCache object at 0x76d0786b3b60&gt;
+state = {'_Cache__data': {1: 1, 2: 2}, '_Cache__currsize': 2, '_Cache__maxsize': 2, '_TimedCache__timer': &lt;cachetools._TimedCache._Timer object at 0x76d0786b3c80&gt;, ...}
+
+    def __setstate__(self, state):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.__setstate__")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.__setstate__
+
+src/cachetools/__init__.py:623: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_copy_attributes" time="0.022"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.__iter__">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_copy_attributes&gt;
+
+    def test_copy_attributes(self):
+        import copy
+        import threading
+    
+        class Cache(self.Cache):
+            def __init__(self, maxsize, **kwargs):
+                super().__init__(maxsize, **kwargs)
+                self.lock = threading.Lock()  # cannot be deep-copied
+                self.stats = {"hits": 0}
+    
+        source = Cache(maxsize=2)
+        source.update({1: [1], 2: [2]})
+    
+        cache = copy.copy(source)
+        self.assertIs(type(source), type(cache))
+        # a shallow copy shares attributes and values with its source
+        self.assertIs(source.lock, cache.lock)
+        self.assertIs(source.stats, cache.stats)
+        self.assertIs(source[1], cache[1])
+        self.assertIs(source[2], cache[2])
+    
+        # but none of the cache's own state
+        cache[3] = [3]
+&gt;       del cache[next(iter(cache))]
+                       ^^^^^^^^^^^
+
+tests/__init__.py:579: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Cache({2: [2], 3: [3]}, maxsize=2, currsize=2)
+
+    def __iter__(self):
+        # Iterate over a snapshot of keys, in insertion order.  Inserting or
+        # deleting items while iterating does not raise RuntimeError as for
+        # dict, since items may also expire meanwhile.
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.__iter__")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.__iter__
+
+src/cachetools/__init__.py:605: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_pickle_maxsize" time="0.101"><failure message="NotImplementedError: excised by GAUNTLET: TTLCache.__setstate__">self = &lt;tests.test_ttl.TTLCacheTest testMethod=test_pickle_maxsize&gt;
+
+    def test_pickle_maxsize(self):
+        import pickle
+        import sys
+    
+        # test empty cache, single element, large cache (recursion limit)
+        for n in [0, 1, sys.getrecursionlimit() * 2]:
+            source = self.Cache(maxsize=n)
+            source.update((i, i) for i in range(n))
+&gt;           cache = pickle.loads(pickle.dumps(source))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/__init__.py:510: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'TTLTestCache' object has no attribute '_TimedCache__timer'") raised in repr()] TTLTestCache object at 0x76d078734d70&gt;
+state = {'_Cache__data': {}, '_Cache__currsize': 0, '_Cache__maxsize': 0, '_TimedCache__timer': &lt;cachetools._TimedCache._Timer object at 0x76d078734ef0&gt;, ...}
+
+    def __setstate__(self, state):
+&gt;       raise NotImplementedError("excised by GAUNTLET: TTLCache.__setstate__")
+E       NotImplementedError: excised by GAUNTLET: TTLCache.__setstate__
+
+src/cachetools/__init__.py:623: NotImplementedError</failure></testcase><testcase classname="tests.test_ttl.TTLCacheTest" name="test_getsizeof_replace_same_size" time="0.002" /><testcase classname="tests.test_ttl.TTLCacheTest" name="test_getsizeof_replace_shrink" time="0.002" /></testsuite></testsuites>

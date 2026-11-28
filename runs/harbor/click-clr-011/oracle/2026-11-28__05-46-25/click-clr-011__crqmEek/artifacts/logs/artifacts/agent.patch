@@ -1,0 +1,51 @@
+diff --git a/src/click/slugify.py b/src/click/slugify.py
+new file mode 100644
+index 0000000..cb00fc1
+--- /dev/null
++++ b/src/click/slugify.py
+@@ -0,0 +1,45 @@
++from __future__ import annotations
++import re
++import unicodedata
++import collections.abc as cabc
++
++
++def slugify_command(cmd: str | cabc.Sequence[str], *, max_length: int = 200) -> str:
++    """Convert a command into a filesystem-safe slug.
++
++    Args:
++        cmd: Command as string or sequence of strings.
++        max_length: Maximum length of the slug (default 200).
++
++    Returns:
++        Slug containing only lowercase ASCII letters, digits, and hyphens.
++    """
++    # Normalize input to a single string
++    if isinstance(cmd, str):
++        text = cmd
++    else:
++        text = " ".join(cmd)
++
++    # Normalize Unicode to ASCII (decompose and strip non-ASCII)
++    text = unicodedata.normalize("NFKD", text)
++    text = text.encode("ascii", "ignore").decode("ascii")
++
++    # Lowercase
++    text = text.lower()
++
++    # Replace all non-alphanumeric characters with hyphens, collapsing runs
++    text = re.sub(r"[^a-z0-9]+", "-", text)
++
++    # Strip leading/trailing hyphens
++    text = text.strip("-")
++
++    # Truncate at hyphen boundary if needed
++    if len(text) > max_length:
++        # Find the last hyphen at or before max_length
++        cut = text.rfind("-", 0, max_length)
++        if cut != -1:
++            text = text[:cut]
++        else:
++            text = text[:max_length]
++
++    return text

@@ -1,0 +1,11 @@
+{
+  "engine": "pr_mirror",
+  "history_scanned": 300,
+  "feature_commits_found": 4,
+  "attempted": 4,
+  "skipped": {
+    "no_test_or_code_half": 0
+  },
+  "verified": 1,
+  "yield_mode": false
+}
