@@ -527,14 +527,20 @@ _DOCS = {
 
 
 def doc(root: Path, name: str) -> dict[str, Any]:
-    """Whitelisted project documents, rendered by the client."""
+    """Whitelisted project documents, rendered by the client.
+
+    The cloud snapshot keeps its copies under docs/, while the repository has
+    SUBMISSION.md and README.md at the root, so each whitelisted name is
+    looked for in both places. The whitelist is still the only thing that can
+    be served: the fallback varies the directory, never the filename.
+    """
     rel = _DOCS.get(name)
     if rel is None:
         raise ValueError(f"unknown doc (choices: {sorted(_DOCS)})")
-    path = root / rel
-    if not path.exists():
+    path = _first_existing(root / rel, root / "docs" / Path(rel).name)
+    if path is None:
         raise KeyError(rel)
-    return {"name": name, "path": rel,
+    return {"name": name, "path": str(path.relative_to(root)).replace("\\", "/"),
             "content": path.read_text(encoding="utf-8", errors="replace")}
 
 
