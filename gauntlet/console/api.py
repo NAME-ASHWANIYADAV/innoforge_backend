@@ -124,6 +124,13 @@ def pipeline(root: Path) -> dict[str, Any]:
         })
     # Verified-but-unforged candidates live in the mine run artifacts, not the
     # ledger (the ledger records conviction fates; forging writes its row).
+    #
+    # A mined candidate file is written when sourcing produces the candidate and
+    # is never deleted, so it outlives a later rejection. The ledger is the
+    # authority on fate: if a gate rejected this id, it is NOT an open
+    # candidate. Without this the same id appears in two queues at once with
+    # contradictory verdicts, and every total counts it twice.
+    rejected_ids = {r["id"] for r in rejected}
     candidates = []
     for cand_path in sorted((root / "runs" / "mine").glob("*/candidates/*.json")):
         try:
@@ -131,7 +138,7 @@ def pipeline(root: Path) -> dict[str, Any]:
         except (OSError, json.JSONDecodeError):
             continue
         cid = str(c.get("id", ""))
-        if not cid or cid in certified_ids:
+        if not cid or cid in certified_ids or cid in rejected_ids:
             continue
         f2p = c.get("f2p_tests") or []
         candidates.append({
@@ -280,8 +287,42 @@ def task_file(root: Path, task_id: str, name: str) -> dict[str, Any]:
 
 
 def claims(root: Path) -> dict[str, Any]:
+    """Each claim beside its recomputation from artifacts — the audit itself.
+
+    `verify_claims.recompute` is the same pure function the CLI audit uses, so
+    the console shows the real verdict rather than a second implementation of
+    it. A claim with no recomputation is reported honestly as unaudited.
+    """
     data = _claims_dict(root)
-    return {"rows": [{"name": k, "value": data[k]} for k in sorted(data)],
+    try:
+        import verify_claims
+        actual = verify_claims.recompute(root)
+        tol = verify_claims.FLOAT_TOL
+    except Exception:  # noqa: BLE001 - the page must render without the audit
+        actual, tol = {}, 0.005
+
+    def verdict(key: str, claimed: Any) -> tuple[str, Any]:
+        if key not in actual:
+            return "unaudited", None
+        got = actual[key]
+        if isinstance(claimed, (int, float)) and isinstance(got, (int, float)):
+            return ("match" if abs(float(claimed) - float(got)) <= tol
+                    else "mismatch"), got
+        return ("match" if str(claimed) == str(got) else "mismatch"), got
+
+    rows = []
+    for k in sorted(data):
+        status, got = verdict(k, data[k])
+        rows.append({"name": k, "value": data[k],
+                     "recomputed": got, "status": status})
+    for k in sorted(set(actual) - set(data)):
+        rows.append({"name": k, "value": None,
+                     "recomputed": actual[k], "status": "unclaimed"})
+    counts: dict[str, int] = {}
+    for r in rows:
+        counts[r["status"]] = counts.get(r["status"], 0) + 1
+    return {"rows": rows, "summary": counts, "audited": bool(actual),
+            "source": "claims.yaml", "recomputed_from": "ledger.csv + graderside/*/certificate.json",
             "verify_cmd": "python verify_claims.py"}
 
 

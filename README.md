@@ -55,7 +55,7 @@ tests, none seeing the others), then convicted by execution:
 | `GET /api/task/<id>/evidence` | probes, mutant audit, determinism, rollouts |
 | `GET /api/task/<id>/file?name=…` | instruction, task.toml, gold diff, Dockerfile |
 | `GET /api/task/<id>/rollout?name=…` | a live model rollout transcript |
-| `GET /api/claims` | the audited claims table |
+| `GET /api/claims` | every headline claim beside its independent recomputation, with a per-claim verdict (`match` / `mismatch` / `unaudited` / `unclaimed`) |
 | `GET /api/ledger` | every candidate ever tried, taxonomy-coded |
 | `GET /api/config` | live thresholds / models / feature flags |
 

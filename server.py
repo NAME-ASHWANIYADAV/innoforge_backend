@@ -39,6 +39,19 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):  # quiet request log
         pass
 
+    def handle_one_request(self):
+        """Serve one request, treating a client disconnect as routine.
+
+        The console polls /api/jobs every two seconds, so a page reload almost
+        always aborts a request that is mid-flight. The stdlib handler prints
+        a full traceback for that, which buries real errors in the log and is
+        alarming in a demo. A dropped connection is the client's business.
+        """
+        try:
+            super().handle_one_request()
+        except (ConnectionAbortedError, ConnectionResetError, BrokenPipeError):
+            self.close_connection = True
+
     # ------------------------------------------------------------- plumbing
     def _cors(self) -> None:
         self.send_header("Access-Control-Allow-Origin", "*")
@@ -134,8 +147,12 @@ def _keep_alive() -> None:
         try:
             with urllib.request.urlopen(target, timeout=20) as r:
                 r.read(64)
-        except Exception:
-            pass  # transient failures are fine; the next tick retries
+        except Exception as err:  # noqa: BLE001 - a keep-alive must outlive any
+            # transport error. DNS blips, cold starts and 5xx are all expected
+            # here; print rather than swallow so a persistent failure is
+            # visible in the Render log instead of silently letting the
+            # service idle out.
+            print(f"keep-alive ping failed ({type(err).__name__}: {err})", flush=True)
 
 
 def main() -> None:

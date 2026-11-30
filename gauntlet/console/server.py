@@ -25,6 +25,7 @@ _CONTENT_TYPES = {
     ".svg": "image/svg+xml",
     ".png": "image/png",
     ".ico": "image/x-icon",
+    ".woff2": "font/woff2",
 }
 
 
@@ -47,6 +48,19 @@ class _Handler(BaseHTTPRequestHandler):
     # -- plumbing ---------------------------------------------------------
     def log_message(self, fmt, *args):  # silence per-request stderr noise
         pass
+
+    def handle_one_request(self):
+        """Serve one request, treating a client disconnect as routine.
+
+        The console polls /api/jobs every two seconds, so a page reload almost
+        always aborts a request that is mid-flight. The stdlib handler prints
+        a full traceback for that, which buries real errors in the log and is
+        alarming in a demo. A dropped connection is the client's business.
+        """
+        try:
+            super().handle_one_request()
+        except (ConnectionAbortedError, ConnectionResetError, BrokenPipeError):
+            self.close_connection = True
 
     def _send_json(self, payload, status: int = 200) -> None:
         body = json.dumps(payload).encode("utf-8")
